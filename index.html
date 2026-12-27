@@ -34,13 +34,13 @@ p{color:var(--muted);line-height:1.5}
 .hero-top,.hero-bottom{position:relative;z-index:1}
 .hero-label{color:var(--orange2);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
 .hero h1{font-size:29px;max-width:340px;margin-top:8px}
-.scene{display:flex;align-items:center;gap:16px;position:relative;z-index:1;margin:10px 0}
-.character-frame{width:142px;height:190px;flex-shrink:0;border-radius:17px;overflow:hidden;background:linear-gradient(150deg,#282d3d,#10121a);border:1px solid #ffffff30;display:flex;align-items:center;justify-content:center;position:relative}
-.character-frame img{width:100%;height:100%;object-fit:cover}
+.scene{display:flex;flex-direction:column;align-items:stretch;gap:12px;position:relative;z-index:1;margin:14px 0}
+.character-frame{width:100%;height:clamp(320px,68vw,520px);flex-shrink:0;border-radius:20px;overflow:hidden;background:#101521;border:1px solid #ffffff30;display:flex;align-items:center;justify-content:center;position:relative}
+.character-frame img{display:block;width:100%;height:100%;object-fit:contain;object-position:center center;background:#101521}
 .silhouette{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
 .silhouette svg{width:100%;height:100%}
-.scene-info{min-width:0}
-.scene-info strong{font-size:17px;display:block}
+.scene-info{min-width:0;padding:0 2px}
+.scene-info strong{font-size:19px;display:block}
 .scene-info span{font-size:12px;color:#c3c4ce}
 .photo-action{margin-top:10px;border:1px solid #ffffff35;background:#ffffff12;color:white;padding:9px 11px;border-radius:10px;font-size:12px;font-weight:800}
 .hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:10px}
@@ -85,7 +85,7 @@ label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
 @media(min-width:700px){
  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
  .hero{min-height:400px;padding:28px}
- .character-frame{width:180px;height:235px}
+ .character-frame{width:100%;height:min(68vh,560px)}
  .hero h1{font-size:36px}
 }
 </style>
@@ -97,7 +97,6 @@ label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
   <div class="level-pill" id="levelPill">LEVEL 1</div>
  </header>
 
- <!-- HOME / WORLD -->
  <section class="page active" id="world">
   <div class="hero">
    <div class="hero-top">
@@ -149,7 +148,6 @@ label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
   </div>
  </section>
 
- <!-- FITNESS -->
  <section class="page" id="fitness">
   <div class="section-head"><div><div class="hero-label">TRAINING & RECOVERY</div><h1>Fitness Center</h1></div><span class="pill">YOUR PROGRESS</span></div>
   <div class="panel">
@@ -196,21 +194,18 @@ label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
   <div id="workoutHistory"></div>
  </section>
 
- <!-- LOCATIONS -->
  <section class="page" id="locations">
   <div class="hero-label">OPEN WORLD</div><h1>Explore Roseville</h1>
   <p>Travel between real places. Your current location appears on your home screen.</p>
   <div id="locationList"></div>
  </section>
 
- <!-- QUESTS -->
  <section class="page" id="quests">
   <div class="hero-label">MISSIONS & PROGRESSION</div><h1>Your quests</h1>
   <p>Complete real-world activities to earn experience. You can make progress at your own pace.</p>
   <div id="questList"></div>
  </section>
 
- <!-- WALLET -->
  <section class="page" id="wallet">
   <div class="hero-label">PERSONAL FINANCE</div><h1>Your wallet</h1>
   <div class="panel">
@@ -240,7 +235,6 @@ label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
   <div id="moneyHistory"></div>
  </section>
 
- <!-- SHOP -->
  <section class="page" id="shop">
   <div class="hero-label">REAL-WORLD SHOPPING</div><h1>Marketplace</h1>
   <p>Explore real retailers. Product listings and prices are not live inside this app; these links open retailer searches.</p>
@@ -251,13 +245,13 @@ label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
   <div id="shopList"></div>
  </section>
 
- <!-- PROFILE -->
  <section class="page" id="profile">
   <div class="hero-label">YOUR CHARACTER</div><h1>Profile & stats</h1>
   <div class="panel">
-   <div class="row">
-    <div><h2 id="profileName">Your Character</h2><div class="small muted" id="profileLevel">Level 1</div></div>
-    <div class="character-frame" style="width:85px;height:105px" id="profileCharacter"></div>
+   <div>
+    <div class="character-frame" id="profileCharacter"></div>
+    <h2 id="profileName" style="margin-top:14px">Your Character</h2>
+    <div class="small muted" id="profileLevel">Level 1</div>
    </div>
    <label>Character name</label><input id="nameInput" maxlength="24" placeholder="Your name">
    <button class="secondary" style="margin-top:10px" onclick="saveName()">Save name</button>
@@ -373,8 +367,13 @@ function addXP(n){
 function statCard(name,value){
  return `<div class="stat"><div class="stat-head"><span>${name.toUpperCase()}</span><span>${value}/10</span></div><strong>${value}<span class="muted" style="font-size:13px"> / 10</span></strong><div class="bar"><i style="width:${value*10}%"></i></div></div>`;
 }
+
+/* The uploaded image is now the entire character.
+   "contain" keeps the complete photo visible. */
 function characterHTML(){
- if(game.photo)return `<img src="${game.photo}" alt="Your character photo">`;
+ if(game.photo){
+  return `<img src="${game.photo}" alt="Your full character photo">`;
+ }
  return `<div class="silhouette"><svg viewBox="0 0 140 190" aria-label="Character silhouette"><circle cx="70" cy="47" r="27" fill="#777d8c"/><path d="M35 180 Q37 105 70 103 Q103 105 105 180Z" fill="#555c6d"/><path d="M43 28 Q47 8 70 10 Q95 10 98 35 Q85 23 70 25 Q55 25 43 38Z" fill="#353b49"/></svg></div>`;
 }
 function render(){
@@ -544,7 +543,6 @@ function renderShop(){
  <div class="item row"><div><div class="item-title">${p[0]}</div><div class="item-sub">Open retailer search · prices vary</div></div><button class="secondary" onclick="window.open('${p[1]}','_blank','noopener')">Browse ↗</button></div>`).join("")||'<div class="empty">No categories match.</div>';
 }
 
-/* FITNESS SYSTEM */
 const sessions={
  "Strength foundations":[
   ["Dumbbell goblet squat","2 sets · 8–10 reps"],
