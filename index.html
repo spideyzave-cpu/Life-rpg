@@ -1,184 +1,4 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta name="theme-color" content="#090a10">
-<title>Life-RPG</title>
-<style>
-:root{
- --bg:#090a10;--panel:#12141e;--panel2:#191c28;--line:#292d3c;
- --orange:#ff783e;--orange2:#ff9b62;--text:#f4f4f7;--muted:#9296a8;
- --green:#51d6a0;--red:#ff6969;--blue:#6d9cff;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif}
-button,input,select{font:inherit}
-button{cursor:pointer}
-.app{max-width:1100px;margin:auto;padding:14px 14px 100px}
-.top{display:flex;align-items:center;justify-content:space-between;padding:12px 2px 18px}
-.brand{font-weight:950;font-size:21px;letter-spacing:-1px}
-.brand span{color:var(--orange)}
-.level-pill{background:#211b1a;border:1px solid #573326;color:var(--orange2);padding:8px 12px;border-radius:30px;font-size:12px;font-weight:800}
-.page{display:none}.page.active{display:block}
-h1{font-size:27px;letter-spacing:-1px;margin:5px 0}
-h2{font-size:19px;margin:0 0 12px}
-h3{font-size:15px;margin:0 0 8px}
-p{color:var(--muted);line-height:1.5}
-.muted{color:var(--muted)}
-.small{font-size:12px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:13px}
-.hero{position:relative;overflow:hidden;min-height:360px;border-radius:24px;border:1px solid #34303a;background:linear-gradient(130deg,#25202a,#141827 55%,#302018);padding:20px;display:flex;flex-direction:column;justify-content:space-between;margin-bottom:14px}
-.hero:before{content:"";position:absolute;width:270px;height:270px;border-radius:50%;background:#ff783e20;filter:blur(45px);right:-70px;top:-70px}
-.hero-top,.hero-bottom{position:relative;z-index:1}
-.hero-label{color:var(--orange2);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
-.hero h1{font-size:29px;max-width:340px;margin-top:8px}
-.scene{display:flex;flex-direction:column;align-items:stretch;gap:12px;position:relative;z-index:1;margin:14px 0}
-.character-frame{width:100%;height:clamp(320px,68vw,520px);flex-shrink:0;border-radius:20px;overflow:hidden;background:#101521;border:1px solid #ffffff30;display:flex;align-items:center;justify-content:center;position:relative}
-.character-frame img{display:block;width:100%;height:100%;object-fit:contain;object-position:center center;background:#101521}
-.silhouette{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
-.silhouette svg{width:100%;height:100%}
-.scene-info{min-width:0;padding:0 2px}
-.scene-info strong{font-size:19px;display:block}
-.scene-info span{font-size:12px;color:#c3c4ce}
-.photo-action{margin-top:10px;border:1px solid #ffffff35;background:#ffffff12;color:white;padding:9px 11px;border-radius:10px;font-size:12px;font-weight:800}
-.hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:10px}
-.location-tag{font-size:12px;color:#dedee5}
-.primary{background:var(--orange);color:#17100c;border:0;border-radius:12px;padding:12px 15px;font-weight:900}
-.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-weight:750}
-.danger{color:var(--red)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.stat{background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:15px}
-.stat-head{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
-.stat strong{font-size:22px;display:block;margin:7px 0}
-.bar{height:6px;background:#292d3b;border-radius:20px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--orange2));border-radius:20px}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 0 11px}
-.section-head h2{margin:0}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.row-wrap{display:flex;gap:8px;flex-wrap:wrap}
-.item{background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:14px;margin-bottom:9px}
-.item-title{font-weight:850}
-.item-sub{font-size:12px;color:var(--muted);margin-top:4px}
-.location{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.location button{white-space:nowrap}
-input,select{width:100%;background:#0d0f17;border:1px solid var(--line);color:white;padding:12px;border-radius:11px;outline:none}
-input:focus,select:focus{border-color:var(--orange)}
-label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
-.bottom-nav{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#0d0e16f2;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 4px calc(8px + env(safe-area-inset-bottom));}
-.nav-inner{display:flex;max-width:700px;width:100%;justify-content:space-around;gap:3px}
-.nav-btn{border:0;background:transparent;color:#8e92a3;padding:8px 5px;border-radius:12px;min-width:53px;font-size:10px;font-weight:800}
-.nav-btn .ico{display:block;font-size:19px;margin-bottom:3px}
-.nav-btn.active{color:var(--orange2);background:#ff783e15}
-.workout-card{background:linear-gradient(135deg,#1d242b,#171b27);border:1px solid #354039;border-radius:17px;padding:16px;margin-bottom:10px}
-.exercise{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:11px 0;gap:12px}
-.exercise:last-child{border:0}
-.exercise input{width:76px;padding:9px}
-.exercise-name{font-weight:750;font-size:13px}
-.exercise-detail{font-size:11px;color:var(--muted);margin-top:3px}
-.pill{border:1px solid var(--line);border-radius:30px;padding:6px 9px;font-size:11px;color:var(--muted)}
-.toast{position:fixed;left:50%;bottom:85px;transform:translateX(-50%);background:#242735;border:1px solid #45495a;color:white;padding:11px 16px;border-radius:12px;z-index:20;display:none;font-size:13px;max-width:90%;text-align:center}
-.empty{color:var(--muted);text-align:center;padding:20px;font-size:13px}
-.photo-preview{width:100px;height:120px;border-radius:13px;object-fit:cover;border:1px solid var(--line)}
-.hidden{display:none!important}
-@media(min-width:700px){
- .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .hero{min-height:400px;padding:28px}
- .character-frame{width:100%;height:min(68vh,560px)}
- .hero h1{font-size:36px}
-}
-</style>
-</head>
-<body>
-<div class="app">
- <header class="top">
-  <div class="brand">LIFE<span>•</span>RPG</div>
-  <div class="level-pill" id="levelPill">LEVEL 1</div>
- </header>
-
- <section class="page active" id="world">
-  <div class="hero">
-   <div class="hero-top">
-    <div class="hero-label">YOUR WORLD · <span id="dayLabel">DAY 1</span></div>
-    <h1 id="greeting">Build your life.</h1>
-    <div class="location-tag" id="weatherLabel">Your story starts here.</div>
-   </div>
-   <div class="scene">
-    <div class="character-frame" id="heroCharacter">
-     <div class="silhouette">
-      <svg viewBox="0 0 140 190" aria-label="Character placeholder">
-       <circle cx="70" cy="47" r="27" fill="#777d8c"/>
-       <path d="M35 180 Q37 105 70 103 Q103 105 105 180Z" fill="#555c6d"/>
-       <path d="M43 28 Q47 8 70 10 Q95 10 98 35 Q85 23 70 25 Q55 25 43 38Z" fill="#353b49"/>
-      </svg>
-     </div>
-    </div>
-    <div class="scene-info">
-     <strong id="characterName">Your Character</strong>
-     <span id="sceneDescription">Ready to start the day.</span>
-     <br>
-     <button class="photo-action" onclick="openPhoto()">＋ ADD YOUR PHOTO</button>
-    </div>
-   </div>
-   <div class="hero-bottom">
-    <div>
-     <div class="hero-label">CURRENT LOCATION</div>
-     <div class="location-tag" id="currentLocation">Home · Roseville</div>
-    </div>
-    <button class="secondary" onclick="showPage('locations')">Explore world →</button>
-   </div>
-  </div>
-
-  <div class="grid">
-   <div class="stat"><div class="stat-head"><span>LEVEL</span><span>PROGRESS</span></div><strong id="homeLevel">1</strong><div class="bar"><i id="xpBar" style="width:0%"></i></div><div class="small muted" id="xpText">0 / 100 XP</div></div>
-   <div class="stat"><div class="stat-head"><span>WALLET</span><span>YOUR MONEY</span></div><strong id="homeMoney">$0.00</strong><div class="small muted">Manually updated balance</div></div>
-  </div>
-
-  <div class="section-head"><h2>Your stats</h2><button class="secondary" onclick="showPage('profile')">All stats</button></div>
-  <div class="grid" id="homeStats"></div>
-
-  <div class="section-head"><h2>Today's focus</h2><span class="pill" id="focusDate">YOUR JOURNEY</span></div>
-  <div class="panel">
-   <div class="row"><div><strong>Keep building.</strong><div class="small muted">Small real-life actions add up.</div></div><span style="font-size:25px">✦</span></div>
-   <div class="row-wrap" style="margin-top:13px">
-    <button class="primary" onclick="showPage('fitness')">Fitness Center</button>
-    <button class="secondary" onclick="showPage('quests')">View quests</button>
-   </div>
-  </div>
- </section>
-
- <section class="page" id="fitness">
-  <div class="section-head"><div><div class="hero-label">TRAINING & RECOVERY</div><h1>Fitness Center</h1></div><span class="pill">YOUR PROGRESS</span></div>
-  <div class="panel">
-   <div class="row"><div><div class="muted small">WORKOUTS COMPLETED</div><strong style="font-size:30px" id="workoutCount">0</strong></div><div><div class="muted small">FITNESS XP</div><strong style="font-size:30px;color:var(--orange2)" id="fitnessXP">0</strong></div></div>
-   <div class="bar" style="margin-top:12px"><i id="fitnessBar" style="width:0%"></i></div>
-   <p class="small">Build consistency, learn good technique, and give your body time to recover. Rest days count as part of training.</p>
-  </div>
-  <div class="section-head"><h2>Choose a session</h2><span class="pill">HOME EQUIPMENT</span></div>
-  <div class="workout-card">
-   <div class="hero-label">SESSION A · FULL BODY</div>
-   <h2 style="margin-top:8px">Strength foundations</h2>
-   <p class="small">A balanced introduction to strength training. Use comfortable resistance and focus on controlled movement.</p>
-   <div class="exercise"><div><div class="exercise-name">Dumbbell goblet squat</div><div class="exercise-detail">2 sets · 8–10 reps</div></div><span class="pill">LEGS</span></div>
-   <div class="exercise"><div><div class="exercise-name">Dumbbell floor or bench press</div><div class="exercise-detail">2 sets · 8–10 reps</div></div><span class="pill">PUSH</span></div>
-   <div class="exercise"><div><div class="exercise-name">One-arm dumbbell row</div><div class="exercise-detail">2 sets · 8–10 each side</div></div><span class="pill">PULL</span></div>
-   <div class="exercise"><div><div class="exercise-name">Dead bug</div><div class="exercise-detail">2 sets · 6–8 each side</div></div><span class="pill">CORE</span></div>
-   <button class="primary" style="width:100%;margin-top:13px" onclick="startWorkout('Strength foundations','Session A')">Start session</button>
-  </div>
-  <div class="workout-card">
-   <div class="hero-label">SESSION B · FULL BODY</div>
-   <h2 style="margin-top:8px">Movement & stability</h2>
-   <p class="small">A different balanced session. Move smoothly and stop if anything hurts.</p>
-   <div class="exercise"><div><div class="exercise-name">Dumbbell Romanian deadlift</div><div class="exercise-detail">2 sets · 8–10 reps</div></div><span class="pill">LEGS</span></div>
-   <div class="exercise"><div><div class="exercise-name">Incline push-up</div><div class="exercise-detail">2 sets · 6–10 reps</div></div><span class="pill">PUSH</span></div>
-   <div class="exercise"><div><div class="exercise-name">Dumbbell row</div><div class="exercise-detail">2 sets · 8–10 reps</div></div><span class="pill">PULL</span></div>
-   <div class="exercise"><div><div class="exercise-name">Ab roller alternative: plank</div><div class="exercise-detail">2 sets · 15–25 seconds</div></div><span class="pill">CORE</span></div>
-   <button class="primary" style="width:100%;margin-top:13px" onclick="startWorkout('Movement & stability','Session B')">Start session</button>
-  </div>
-  <div class="panel">
-   <div class="hero-label">RECOVERY DAY</div>
-   <h2 style="margin-top:8px">Recovery is training too.</h2>
+```html
    <p class="small">Choose an easy walk, gentle mobility, or a full rest day. You do not lose XP for resting.</p>
    <button class="secondary" onclick="logRecovery()">Log recovery day</button>
   </div>
@@ -186,6 +6,25 @@ label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
    <div class="row"><h2 id="activeTitle">Workout</h2><button class="secondary" onclick="cancelWorkout()">Cancel</button></div>
    <p class="small">Record what you completed. Use comfortable weights and leave room to maintain good form.</p>
    <div id="exerciseInputs"></div>
+
+   <div class="camera-panel">
+    <div class="hero-label">OPTIONAL CAMERA TRACKER</div>
+    <h3 style="margin-top:7px">Squat movement counter</h3>
+    <p class="camera-note">This detects basic squat-like movement only. It does not verify your form or track the other exercises.</p>
+    <div class="camera-screen">
+     <video id="fitnessVideo" autoplay playsinline muted></video>
+    </div>
+    <div class="camera-readout">
+     <div><div class="small muted">DETECTED SQUATS</div><div class="camera-count" id="cameraReps">0</div></div>
+     <div class="camera-status" id="poseStatus">Camera is off. Start it when you're ready.</div>
+    </div>
+    <div class="camera-actions" style="margin-top:10px">
+     <button class="secondary" id="startCameraBtn" onclick="startCameraTracking()">Start camera</button>
+     <button class="secondary" onclick="stopCameraTracking()">Stop camera</button>
+    </div>
+    <p class="camera-note">Your video is processed in this browser and is not saved or uploaded by this app. The tracking model loads from online services. Camera access requires HTTPS and your permission.</p>
+   </div>
+
    <label>How did the session feel?</label>
    <select id="workoutFeeling"><option>Good and controlled</option><option>Challenging but comfortable</option><option>Easy practice</option></select>
    <button class="primary" style="width:100%;margin-top:14px" onclick="finishWorkout()">Complete workout</button>
@@ -336,6 +175,12 @@ function loadGame(){
 }
 let game=loadGame();
 let currentWorkout=null;
+let cameraStream=null;
+let poseLandmarker=null;
+let cameraFrame=null;
+let cameraBusy=false;
+let cameraSquats=0;
+let squatWasDown=false;
 
 function save(){
  try{
@@ -367,10 +212,7 @@ function addXP(n){
 function statCard(name,value){
  return `<div class="stat"><div class="stat-head"><span>${name.toUpperCase()}</span><span>${value}/10</span></div><strong>${value}<span class="muted" style="font-size:13px"> / 10</span></strong><div class="bar"><i style="width:${value*10}%"></i></div></div>`;
 }
-
-/* The uploaded image is now the entire character.
-   "contain" keeps the complete photo visible. */
-function characterHTML(){
+ function characterHTML(){
  if(game.photo){
   return `<img src="${game.photo}" alt="Your full character photo">`;
  }
@@ -421,6 +263,7 @@ function sceneText(place){
  return descriptions[place]||"Exploring your world.";
 }
 function showPage(id){
+ if(id!=="fitness"&&cameraStream)stopCameraTracking();
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
  window.scrollTo({top:0,behavior:"smooth"});
@@ -528,7 +371,7 @@ function renderHistory(){
 function escapeHTML(s){
  return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-const products=[
+ const products=[
  ["Clothing","https://www.target.com/s?searchTerm=clothing"],
  ["Shoes","https://www.nike.com/w?q=shoes"],
  ["Sports equipment","https://www.walmart.com/search?q=sports+equipment"],
@@ -560,6 +403,10 @@ const sessions={
 function startWorkout(name,session){
  if(currentWorkout){toast("Finish or cancel your current session first.");return}
  currentWorkout={name,session,started:Date.now()};
+ cameraSquats=0;
+ squatWasDown=false;
+ document.getElementById("cameraReps").textContent="0";
+ document.getElementById("poseStatus").textContent="Camera is off. Start it when you're ready.";
  document.getElementById("activeTitle").textContent=name;
  document.getElementById("exerciseInputs").innerHTML=sessions[name].map((e,i)=>`
  <div class="exercise">
@@ -570,21 +417,132 @@ function startWorkout(name,session){
  document.getElementById("activeWorkout").scrollIntoView({behavior:"smooth"});
 }
 function cancelWorkout(){
- currentWorkout=null;document.getElementById("activeWorkout").classList.add("hidden");toast("Session cancelled.");
+ stopCameraTracking();
+ currentWorkout=null;
+ document.getElementById("activeWorkout").classList.add("hidden");
+ toast("Session cancelled.");
 }
-function finishWorkout(){
+async function startCameraTracking(){
+ if(!currentWorkout){toast("Start a workout first.");return}
+ if(cameraStream){toast("Camera is already running.");return}
+ const video=document.getElementById("fitnessVideo");
+ const status=document.getElementById("poseStatus");
+ const startBtn=document.getElementById("startCameraBtn");
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+  status.textContent="Camera access is unavailable. Open the app over HTTPS in a supported browser.";return;
+ }
+ try{
+  status.textContent="Requesting camera permission…";
+  cameraStream=await navigator.mediaDevices.getUserMedia({
+   video:{facingMode:"user",width:{ideal:640},height:{ideal:480}},
+   audio:false
+  });
+  video.srcObject=cameraStream;
+  await video.play();
+  status.textContent="Loading movement tracker…";
+  if(!poseLandmarker){
+   const vision=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs");
+   const fileset=await vision.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+   poseLandmarker=await vision.PoseLandmarker.createFromOptions(fileset,{
+    baseOptions:{
+     modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
+     delegate:"CPU"
+    },
+    runningMode:"VIDEO",
+    numPoses:1
+   });
+  }
+  if(!currentWorkout){stopCameraTracking();return}
+  status.textContent="Tracking. Stand in view and move at a comfortable pace.";
+  startBtn.textContent="Camera running";
+  cameraBusy=false;
+  trackCameraFrame();
+ }catch(err){
+  stopCameraTracking();
+  status.textContent=err&&err.name==="NotAllowedError"
+   ?"Camera permission was denied. Allow camera access in browser settings."
+   :"Could not start tracking. Check your connection and try again.";
+ }
+}
+function trackCameraFrame(){
+ if(!cameraStream||!poseLandmarker||cameraBusy)return;
+ const video=document.getElementById("fitnessVideo");
+ if(video.readyState>=2){
+  cameraBusy=true;
+  try{
+   const result=poseLandmarker.detectForVideo(video,performance.now());
+   const lm=result.landmarks&&result.landmarks[0];
+   if(lm){
+    const left=jointAngle(lm[23],lm[25],lm[27]);
+    const right=jointAngle(lm[24],lm[26],lm[28]);
+    const angle=(left+right)/2;
+    const visible=[lm[23],lm[24],lm[25],lm[26],lm[27],lm[28]]
+     .every(p=>(p.visibility??1)>.45);
+    if(visible){
+     if(angle<110)squatWasDown=true;
+     if(angle>155&&squatWasDown){
+      cameraSquats++;
+      squatWasDown=false;
+      document.getElementById("cameraReps").textContent=String(cameraSquats);
+     }
+    }
+   }
+  }catch(e){}
+  cameraBusy=false;
+ }
+ cameraFrame=requestAnimationFrame(trackCameraFrame);
+}
+function jointAngle(a,b,c){
+ const ab={x:a.x-b.x,y:a.y-b.y};
+ const cb={x:c.x-b.x,y:c.y-b.y};
+ const dot=ab.x*cb.x+ab.y*cb.y;
+ const mag=Math.hypot(ab.x,ab.y)*Math.hypot(cb.x,cb.y);
+ if(!mag)return 180;
+ return Math.acos(Math.max(-1,Math.min(1,dot/mag)))*180/Math.PI;
+}
+function stopCameraTracking(){
+ if(cameraFrame)cancelAnimationFrame(cameraFrame);
+ cameraFrame=null;
+ if(cameraStream){
+  cameraStream.getTracks().forEach(t=>t.stop());
+  cameraStream=null;
+ }
+ const video=document.getElementById("fitnessVideo");
+ if(video)video.srcObject=null;
+ const status=document.getElementById("poseStatus");
+ if(status&&currentWorkout)status.textContent="Camera stopped. Detected squats: "+cameraSquats+".";
+ const startBtn=document.getElementById("startCameraBtn");
+ if(startBtn)startBtn.textContent="Start camera";
+ cameraBusy=false;
+}
+window.addEventListener("pagehide",stopCameraTracking);
+ function finishWorkout(){
  if(!currentWorkout)return;
  const entries=sessions[currentWorkout.name].map((e,i)=>({
-  exercise:e[0],sets:Math.max(0,Math.min(99,Number(document.getElementById("sets"+i).value)||0))
+  exercise:e[0],
+  sets:Math.max(0,Math.min(99,Number(document.getElementById("sets"+i).value)||0))
  }));
- if(!entries.some(e=>e.sets>0)){toast("Record at least one completed set.");return}
+ if(!entries.some(e=>e.sets>0)){
+  toast("Record at least one completed set.");
+  return;
+ }
+ stopCameraTracking();
+ const verified=cameraSquats>=5;
+ const earnedXP=verified?25:15;
  const record={
-  type:"workout",name:currentWorkout.name,session:currentWorkout.session,
-  date:new Date().toLocaleDateString(),feeling:document.getElementById("workoutFeeling").value,
-  exercises:entries
+  type:"workout",
+  name:currentWorkout.name,
+  session:currentWorkout.session,
+  date:new Date().toLocaleDateString(),
+  feeling:document.getElementById("workoutFeeling").value,
+  exercises:entries,
+  cameraVerified:verified,
+  cameraSquats:cameraSquats,
+  xpEarned:earnedXP
  };
  game.workouts.unshift(record);
- game.fitnessXP+=25;addXP(25);
+ game.fitnessXP+=earnedXP;
+ addXP(earnedXP);
  game.stats.Fitness=Math.min(10,game.stats.Fitness+1);
  game.stats.Strength=Math.min(10,game.stats.Strength+1);
  const completed=game.workouts.filter(w=>w.type==="workout").length;
@@ -596,39 +554,74 @@ function finishWorkout(){
  if(q&&!q.done)completeQuest("q2",false);
  currentWorkout=null;
  document.getElementById("activeWorkout").classList.add("hidden");
- save();render();toast("Workout logged! +25 XP. Great work.");
+ save();
+ render();
+ toast("Workout logged! +"+earnedXP+" XP.");
 }
 function logRecovery(){
- game.workouts.unshift({type:"recovery",name:"Recovery day",date:new Date().toLocaleDateString(),feeling:"Recovery"});
- addXP(5);save();render();toast("Recovery logged. +5 XP. Rest matters.");
+ game.workouts.unshift({
+  type:"recovery",
+  name:"Recovery day",
+  date:new Date().toLocaleDateString(),
+  feeling:"Recovery"
+ });
+ addXP(5);
+ save();
+ render();
+ toast("Recovery logged. +5 XP. Rest matters.");
 }
 function renderWorkoutHistory(){
  const el=document.getElementById("workoutHistory");
- if(!game.workouts.length){el.innerHTML='<div class="empty">Your completed sessions will appear here.</div>';return}
+ if(!game.workouts.length){
+  el.innerHTML='<div class="empty">Your completed sessions will appear here.</div>';
+  return;
+ }
  el.innerHTML=game.workouts.slice(0,15).map(w=>`
- <div class="item"><div class="row"><div class="item-title">${escapeHTML(w.name)}</div><span class="pill">${w.type==="recovery"?"RECOVERY":"WORKOUT"}</span></div>
- <div class="item-sub">${w.date} · ${escapeHTML(w.feeling||"")}</div>
- ${w.exercises?w.exercises.map(e=>`<div class="small muted" style="margin-top:6px">${escapeHTML(e.exercise)} · ${e.sets} sets</div>`).join(""):""}
+ <div class="item">
+  <div class="row">
+   <div class="item-title">${escapeHTML(w.name)}</div>
+   <span class="pill">${w.type==="recovery"?"RECOVERY":"WORKOUT"}</span>
+  </div>
+  <div class="item-sub">${w.date} · ${escapeHTML(w.feeling||"")}</div>
+  ${w.exercises?w.exercises.map(e=>`
+   <div class="small muted" style="margin-top:6px">${escapeHTML(e.exercise)} · ${e.sets} sets</div>
+  `).join(""):""}
+  ${w.type==="workout"?`
+   <div class="small" style="margin-top:7px;color:${w.cameraVerified?"var(--green)":"var(--muted)"}">
+    ${w.cameraVerified?"✓ Camera detected "+(w.cameraSquats||0)+" squats":"Camera verification not completed"}
+    · ${w.xpEarned||0} XP
+   </div>
+  `:""}
  </div>`).join("");
 }
 function exportSave(){
  const blob=new Blob([JSON.stringify(game,null,2)],{type:"application/json"});
  const url=URL.createObjectURL(blob);
- const a=document.createElement("a");a.href=url;a.download="life-rpg-backup.json";a.click();
- URL.revokeObjectURL(url);toast("Backup exported.");
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="life-rpg-backup.json";
+ a.click();
+ URL.revokeObjectURL(url);
+ toast("Backup exported.");
 }
 function importSave(event){
- const file=event.target.files&&event.target.files[0];if(!file)return;
+ const file=event.target.files&&event.target.files[0];
+ if(!file)return;
  const reader=new FileReader();
  reader.onload=()=>{
   try{
    const data=JSON.parse(reader.result);
    if(!data||typeof data!=="object"||!data.stats)throw new Error("Invalid backup");
    game={...clone(fresh),...data,stats:{...fresh.stats,...data.stats}};
-   save();render();toast("Backup imported.");
-  }catch(e){toast("That backup file could not be imported.");}
+   save();
+   render();
+   toast("Backup imported.");
+  }catch(e){
+   toast("That backup file could not be imported.");
+  }
  };
- reader.readAsText(file);event.target.value="";
+ reader.readAsText(file);
+ event.target.value="";
 }
 
 render();
