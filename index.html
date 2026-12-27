@@ -3,413 +3,638 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#090b12">
-<title>Life-RPG | Roseville</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#090a10">
+<title>Life-RPG</title>
 <style>
 :root{
---bg:#090b12;--panel:#151c29;--panel2:#202b3b;
---line:#303e52;--orange:#ff803d;--gold:#ffb36d;
---green:#4dd6a0;--red:#ff7777;--muted:#9eabc0;
+ --bg:#090a10;--panel:#12141e;--panel2:#191c28;--line:#292d3c;
+ --orange:#ff783e;--orange2:#ff9b62;--text:#f4f4f7;--muted:#9296a8;
+ --green:#51d6a0;--red:#ff6969;--blue:#6d9cff;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#f5f6fa;font-family:system-ui,-apple-system,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif}
 button,input,select{font:inherit}
-button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:white;padding:12px;border-radius:13px;font-weight:700}
-button:active{transform:scale(.98)}
-button:disabled{opacity:.4}
-input,select{width:100%;padding:13px;background:#0c111b;border:1px solid var(--line);border-radius:12px;color:white;margin:6px 0}
-a{color:var(--gold)}
-.app{max-width:950px;margin:auto;padding:12px 14px 105px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.logo{font-size:25px;font-weight:950;letter-spacing:-1px}
-.logo span{color:var(--orange)}
-.muted{color:var(--muted);font-size:13px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:17px;margin-bottom:13px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-h2{font-size:20px;margin:0 0 12px}
-h3{font-size:15px;margin:0 0 6px}
-.primary{background:linear-gradient(100deg,var(--orange),var(--gold));color:#1b110b;border:0;font-weight:900}
-.good{color:var(--green)}.bad{color:var(--red)}
+button{cursor:pointer}
+.app{max-width:1100px;margin:auto;padding:14px 14px 100px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 2px 18px}
+.brand{font-weight:950;font-size:21px;letter-spacing:-1px}
+.brand span{color:var(--orange)}
+.level-pill{background:#211b1a;border:1px solid #573326;color:var(--orange2);padding:8px 12px;border-radius:30px;font-size:12px;font-weight:800}
+.page{display:none}.page.active{display:block}
+h1{font-size:27px;letter-spacing:-1px;margin:5px 0}
+h2{font-size:19px;margin:0 0 12px}
+h3{font-size:15px;margin:0 0 8px}
+p{color:var(--muted);line-height:1.5}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:13px}
+.hero{position:relative;overflow:hidden;min-height:360px;border-radius:24px;border:1px solid #34303a;background:linear-gradient(130deg,#25202a,#141827 55%,#302018);padding:20px;display:flex;flex-direction:column;justify-content:space-between;margin-bottom:14px}
+.hero:before{content:"";position:absolute;width:270px;height:270px;border-radius:50%;background:#ff783e20;filter:blur(45px);right:-70px;top:-70px}
+.hero-top,.hero-bottom{position:relative;z-index:1}
+.hero-label{color:var(--orange2);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.hero h1{font-size:29px;max-width:340px;margin-top:8px}
+.scene{display:flex;align-items:center;gap:16px;position:relative;z-index:1;margin:10px 0}
+.character-frame{width:142px;height:190px;flex-shrink:0;border-radius:17px;overflow:hidden;background:linear-gradient(150deg,#282d3d,#10121a);border:1px solid #ffffff30;display:flex;align-items:center;justify-content:center;position:relative}
+.character-frame img{width:100%;height:100%;object-fit:cover}
+.silhouette{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.silhouette svg{width:100%;height:100%}
+.scene-info{min-width:0}
+.scene-info strong{font-size:17px;display:block}
+.scene-info span{font-size:12px;color:#c3c4ce}
+.photo-action{margin-top:10px;border:1px solid #ffffff35;background:#ffffff12;color:white;padding:9px 11px;border-radius:10px;font-size:12px;font-weight:800}
+.hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:10px}
+.location-tag{font-size:12px;color:#dedee5}
+.primary{background:var(--orange);color:#17100c;border:0;border-radius:12px;padding:12px 15px;font-weight:900}
+.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-weight:750}
+.danger{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:15px}
+.stat-head{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
+.stat strong{font-size:22px;display:block;margin:7px 0}
+.bar{height:6px;background:#292d3b;border-radius:20px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--orange2));border-radius:20px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 0 11px}
+.section-head h2{margin:0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.row-wrap{display:flex;gap:8px;flex-wrap:wrap}
+.item{background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:14px;margin-bottom:9px}
+.item-title{font-weight:850}
+.item-sub{font-size:12px;color:var(--muted);margin-top:4px}
+.location{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.location button{white-space:nowrap}
+input,select{width:100%;background:#0d0f17;border:1px solid var(--line);color:white;padding:12px;border-radius:11px;outline:none}
+input:focus,select:focus{border-color:var(--orange)}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
+.bottom-nav{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#0d0e16f2;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 4px calc(8px + env(safe-area-inset-bottom));}
+.nav-inner{display:flex;max-width:700px;width:100%;justify-content:space-around;gap:3px}
+.nav-btn{border:0;background:transparent;color:#8e92a3;padding:8px 5px;border-radius:12px;min-width:53px;font-size:10px;font-weight:800}
+.nav-btn .ico{display:block;font-size:19px;margin-bottom:3px}
+.nav-btn.active{color:var(--orange2);background:#ff783e15}
+.workout-card{background:linear-gradient(135deg,#1d242b,#171b27);border:1px solid #354039;border-radius:17px;padding:16px;margin-bottom:10px}
+.exercise{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:11px 0;gap:12px}
+.exercise:last-child{border:0}
+.exercise input{width:76px;padding:9px}
+.exercise-name{font-weight:750;font-size:13px}
+.exercise-detail{font-size:11px;color:var(--muted);margin-top:3px}
+.pill{border:1px solid var(--line);border-radius:30px;padding:6px 9px;font-size:11px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:85px;transform:translateX(-50%);background:#242735;border:1px solid #45495a;color:white;padding:11px 16px;border-radius:12px;z-index:20;display:none;font-size:13px;max-width:90%;text-align:center}
+.empty{color:var(--muted);text-align:center;padding:20px;font-size:13px}
+.photo-preview{width:100px;height:120px;border-radius:13px;object-fit:cover;border:1px solid var(--line)}
 .hidden{display:none!important}
-.tag{font-size:10px;color:var(--gold);font-weight:900;letter-spacing:1.4px}
-.hero{background:linear-gradient(120deg,#211c27,#172031 65%,#35251d);border-color:#65452f}
-.big{font-size:32px;font-weight:950;letter-spacing:-1px}
-.bar{height:8px;background:#354255;border-radius:20px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--gold))}
-.scene{height:450px;position:relative;overflow:hidden;border-radius:22px;border:1px solid #45566c;margin-bottom:12px;background:#34495b}
-.scene svg{position:absolute;width:100%;height:100%;inset:0}
-.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#070a11c9)}
-.sceneLabel{position:absolute;top:13px;left:13px;background:#0a111bdc;padding:9px 12px;border-radius:12px;z-index:2;font-weight:800}
-.sceneTime{position:absolute;right:13px;top:13px;background:#0a111bdc;padding:9px 12px;border-radius:12px;z-index:2}
-.person{position:absolute;z-index:2;bottom:17%;left:50%;transform:translateX(-50%);display:flex;align-items:center;flex-direction:column;filter:drop-shadow(0 12px 10px #0008)}
-.head{height:76px;width:76px;border:4px solid #e6c0a0;border-radius:50%;background:#bd8667;display:grid;place-items:center;font-size:42px;overflow:hidden}
-.head img{width:100%;height:100%;object-fit:cover}
-.body{height:100px;width:95px;background:linear-gradient(130deg,#344d70,#17243b);border:2px solid #667b9a;border-radius:28px 28px 12px 12px;margin-top:5px}
-.legs{display:flex;gap:12px}.legs i{height:45px;width:25px;background:#202d43;border-radius:5px}
-.caption{position:absolute;bottom:12px;left:12px;right:12px;z-index:3;text-align:center;background:#080e19e8;padding:12px;border-radius:13px;font-size:13px}
-.quick{display:flex;gap:8px;overflow:auto;padding:0 0 13px}
-.quick button{white-space:nowrap;font-size:12px}
-.place{min-height:100px;text-align:left;display:flex;flex-direction:column;justify-content:space-between}
-.place b{font-size:13px}.place small{font-size:10px;color:var(--muted)}
-.place.active{border-color:var(--orange);background:#39291f}
-.stat{background:var(--panel2);border-radius:12px;padding:11px}
-.stathead{display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px}
-.money{font-size:38px;color:var(--green);font-weight:950}
-.notice{font-size:12px;margin-top:8px;min-height:18px;color:var(--green)}
-.notice.error{color:var(--red)}
-.entry{border-bottom:1px solid var(--line);padding:11px 0}
-.entry:last-child{border:0}
-.product{padding:13px 0;border-bottom:1px solid var(--line)}
-.product:last-child{border:0}
-.product b{font-size:14px}
-.product a{font-size:12px}
-.tabs{position:fixed;z-index:10;bottom:0;left:0;right:0;display:flex;background:#101722f2;backdrop-filter:blur(15px);border-top:1px solid var(--line);padding:7px 3px calc(7px + env(safe-area-inset-bottom))}
-.tabs button{flex:1;border:0;background:transparent;color:var(--muted);font-size:10px;padding:7px 2px}
-.tabs button span{display:block;font-size:19px}
-.tabs button.active{color:var(--gold);background:#38291f;border-radius:12px}
-@media(min-width:650px){.app{padding:20px 22px 110px}.scene{height:540px}.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:700px){
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .hero{min-height:400px;padding:28px}
+ .character-frame{width:180px;height:235px}
+ .hero h1{font-size:36px}
+}
 </style>
 </head>
 <body>
 <div class="app">
-<header>
- <div class="logo">LIFE<span>-RPG</span><div class="muted">ROSEVILLE, CALIFORNIA</div></div>
- <div class="tag" id="dayLabel">DAY 1</div>
-</header>
+ <header class="top">
+  <div class="brand">LIFE<span>•</span>RPG</div>
+  <div class="level-pill" id="levelPill">LEVEL 1</div>
+ </header>
 
-<section class="card hero">
- <div class="row">
-  <div><div class="tag" id="levelLabel">LEVEL 1 · BEGINNER</div><h2 id="playerName">Player</h2><div class="muted" id="locationLabel">At Home</div></div>
-  <div style="text-align:right"><div class="big" id="coins">0</div><div class="muted">XP COINS</div></div>
- </div>
- <div class="row" style="margin-top:15px;font-size:12px"><b>Experience</b><span id="xpLabel">0 / 100 XP</span></div>
- <div class="bar" style="margin-top:7px"><i id="xpBar" style="width:0%"></i></div>
-</section>
+ <!-- HOME / WORLD -->
+ <section class="page active" id="world">
+  <div class="hero">
+   <div class="hero-top">
+    <div class="hero-label">YOUR WORLD · <span id="dayLabel">DAY 1</span></div>
+    <h1 id="greeting">Build your life.</h1>
+    <div class="location-tag" id="weatherLabel">Your story starts here.</div>
+   </div>
+   <div class="scene">
+    <div class="character-frame" id="heroCharacter">
+     <div class="silhouette">
+      <svg viewBox="0 0 140 190" aria-label="Character placeholder">
+       <circle cx="70" cy="47" r="27" fill="#777d8c"/>
+       <path d="M35 180 Q37 105 70 103 Q103 105 105 180Z" fill="#555c6d"/>
+       <path d="M43 28 Q47 8 70 10 Q95 10 98 35 Q85 23 70 25 Q55 25 43 38Z" fill="#353b49"/>
+      </svg>
+     </div>
+    </div>
+    <div class="scene-info">
+     <strong id="characterName">Your Character</strong>
+     <span id="sceneDescription">Ready to start the day.</span>
+     <br>
+     <button class="photo-action" onclick="openPhoto()">＋ ADD YOUR PHOTO</button>
+    </div>
+   </div>
+   <div class="hero-bottom">
+    <div>
+     <div class="hero-label">CURRENT LOCATION</div>
+     <div class="location-tag" id="currentLocation">Home · Roseville</div>
+    </div>
+    <button class="secondary" onclick="showPage('locations')">Explore world →</button>
+   </div>
+  </div>
 
-<section id="world">
- <div class="scene">
-  <svg id="environment" viewBox="0 0 900 560" preserveAspectRatio="xMidYMid slice"></svg>
-  <div class="sceneLabel" id="sceneName">🏠 Home</div>
-  <div class="sceneTime" id="clock">Morning</div>
-  <div class="person"><div class="head" id="avatar">🧑</div><div class="body"></div><div class="legs"><i></i><i></i></div></div>
-  <div class="caption" id="sceneCaption">Welcome to your Roseville life.</div>
- </div>
- <div class="quick" id="quick"></div>
- <div class="card"><div class="row"><h2>Your character</h2><span class="tag">STATS / 10</span></div><div class="grid" id="stats"></div></div>
- <div class="card"><div class="row"><h2>Roseville world</h2><span class="muted">Real places</span></div><div class="grid" id="map"></div></div>
- <div class="card"><h2>Recent event</h2><div class="muted" id="event">Your story begins.</div></div>
-</section>
+  <div class="grid">
+   <div class="stat"><div class="stat-head"><span>LEVEL</span><span>PROGRESS</span></div><strong id="homeLevel">1</strong><div class="bar"><i id="xpBar" style="width:0%"></i></div><div class="small muted" id="xpText">0 / 100 XP</div></div>
+   <div class="stat"><div class="stat-head"><span>WALLET</span><span>YOUR MONEY</span></div><strong id="homeMoney">$0.00</strong><div class="small muted">Manually updated balance</div></div>
+  </div>
 
-<section id="play" class="hidden">
- <div class="card"><h2 id="playTitle">Current location</h2><p class="muted" id="playDescription"></p><div class="grid" id="activities"></div><div class="notice" id="activityNotice"></div></div>
- <div class="card"><h2>Location information</h2><div id="locationInfo" class="muted"></div></div>
-</section>
+  <div class="section-head"><h2>Your stats</h2><button class="secondary" onclick="showPage('profile')">All stats</button></div>
+  <div class="grid" id="homeStats"></div>
 
-<section id="quests" class="hidden">
- <div class="card"><h2>Quest journal</h2><p class="muted">Make progress at your own pace. Rest is allowed.</p><div id="questList"></div></div>
- <div class="card"><h2>Create a quest</h2><input id="newQuest" placeholder="Example: Finish my homework"><button class="primary" style="width:100%" onclick="addQuest()">Add quest</button></div>
-</section>
+  <div class="section-head"><h2>Today's focus</h2><span class="pill" id="focusDate">YOUR JOURNEY</span></div>
+  <div class="panel">
+   <div class="row"><div><strong>Keep building.</strong><div class="small muted">Small real-life actions add up.</div></div><span style="font-size:25px">✦</span></div>
+   <div class="row-wrap" style="margin-top:13px">
+    <button class="primary" onclick="showPage('fitness')">Fitness Center</button>
+    <button class="secondary" onclick="showPage('quests')">View quests</button>
+   </div>
+  </div>
+ </section>
 
-<section id="wallet" class="hidden">
- <div class="card"><div class="tag">REAL-LIFE MONEY</div><h2>My wallet</h2><div class="money" id="balance">$0.00</div><div class="muted">Your manually entered available balance</div>
- <div class="grid" style="margin-top:14px"><div class="stat"><div class="muted">Money received</div><b id="income">$0.00</b></div><div class="stat"><div class="muted">Money spent</div><b id="spent">$0.00</b></div></div></div>
- <div class="card"><h2>Update your balance</h2><p class="muted">Enter the money you currently have. This replaces the wallet total.</p><input id="balanceInput" type="number" min="0" step=".01" inputmode="decimal" placeholder="Example: 85.50"><button class="primary" style="width:100%" onclick="setBalance()">Save balance</button><div class="notice" id="walletNotice"></div></div>
- <div class="card"><h2>Record money received or spent</h2><select id="transactionType"><option value="in">Money received</option><option value="out">Money spent</option></select><input id="transactionAmount" type="number" min=".01" step=".01" placeholder="Amount in dollars"><input id="transactionReason" placeholder="What was it for?"><button class="primary" style="width:100%" onclick="transaction()">Record transaction</button></div>
- <div class="card"><h2>Transaction history</h2><div id="history" class="muted">No transactions yet.</div></div>
-</section>
+ <!-- FITNESS -->
+ <section class="page" id="fitness">
+  <div class="section-head"><div><div class="hero-label">TRAINING & RECOVERY</div><h1>Fitness Center</h1></div><span class="pill">YOUR PROGRESS</span></div>
+  <div class="panel">
+   <div class="row"><div><div class="muted small">WORKOUTS COMPLETED</div><strong style="font-size:30px" id="workoutCount">0</strong></div><div><div class="muted small">FITNESS XP</div><strong style="font-size:30px;color:var(--orange2)" id="fitnessXP">0</strong></div></div>
+   <div class="bar" style="margin-top:12px"><i id="fitnessBar" style="width:0%"></i></div>
+   <p class="small">Build consistency, learn good technique, and give your body time to recover. Rest days count as part of training.</p>
+  </div>
+  <div class="section-head"><h2>Choose a session</h2><span class="pill">HOME EQUIPMENT</span></div>
+  <div class="workout-card">
+   <div class="hero-label">SESSION A · FULL BODY</div>
+   <h2 style="margin-top:8px">Strength foundations</h2>
+   <p class="small">A balanced introduction to strength training. Use comfortable resistance and focus on controlled movement.</p>
+   <div class="exercise"><div><div class="exercise-name">Dumbbell goblet squat</div><div class="exercise-detail">2 sets · 8–10 reps</div></div><span class="pill">LEGS</span></div>
+   <div class="exercise"><div><div class="exercise-name">Dumbbell floor or bench press</div><div class="exercise-detail">2 sets · 8–10 reps</div></div><span class="pill">PUSH</span></div>
+   <div class="exercise"><div><div class="exercise-name">One-arm dumbbell row</div><div class="exercise-detail">2 sets · 8–10 each side</div></div><span class="pill">PULL</span></div>
+   <div class="exercise"><div><div class="exercise-name">Dead bug</div><div class="exercise-detail">2 sets · 6–8 each side</div></div><span class="pill">CORE</span></div>
+   <button class="primary" style="width:100%;margin-top:13px" onclick="startWorkout('Strength foundations','Session A')">Start session</button>
+  </div>
+  <div class="workout-card">
+   <div class="hero-label">SESSION B · FULL BODY</div>
+   <h2 style="margin-top:8px">Movement & stability</h2>
+   <p class="small">A different balanced session. Move smoothly and stop if anything hurts.</p>
+   <div class="exercise"><div><div class="exercise-name">Dumbbell Romanian deadlift</div><div class="exercise-detail">2 sets · 8–10 reps</div></div><span class="pill">LEGS</span></div>
+   <div class="exercise"><div><div class="exercise-name">Incline push-up</div><div class="exercise-detail">2 sets · 6–10 reps</div></div><span class="pill">PUSH</span></div>
+   <div class="exercise"><div><div class="exercise-name">Dumbbell row</div><div class="exercise-detail">2 sets · 8–10 reps</div></div><span class="pill">PULL</span></div>
+   <div class="exercise"><div><div class="exercise-name">Ab roller alternative: plank</div><div class="exercise-detail">2 sets · 15–25 seconds</div></div><span class="pill">CORE</span></div>
+   <button class="primary" style="width:100%;margin-top:13px" onclick="startWorkout('Movement & stability','Session B')">Start session</button>
+  </div>
+  <div class="panel">
+   <div class="hero-label">RECOVERY DAY</div>
+   <h2 style="margin-top:8px">Recovery is training too.</h2>
+   <p class="small">Choose an easy walk, gentle mobility, or a full rest day. You do not lose XP for resting.</p>
+   <button class="secondary" onclick="logRecovery()">Log recovery day</button>
+  </div>
+  <div id="activeWorkout" class="panel hidden">
+   <div class="row"><h2 id="activeTitle">Workout</h2><button class="secondary" onclick="cancelWorkout()">Cancel</button></div>
+   <p class="small">Record what you completed. Use comfortable weights and leave room to maintain good form.</p>
+   <div id="exerciseInputs"></div>
+   <label>How did the session feel?</label>
+   <select id="workoutFeeling"><option>Good and controlled</option><option>Challenging but comfortable</option><option>Easy practice</option></select>
+   <button class="primary" style="width:100%;margin-top:14px" onclick="finishWorkout()">Complete workout</button>
+  </div>
+  <div class="section-head"><h2>Workout history</h2></div>
+  <div id="workoutHistory"></div>
+ </section>
 
-<section id="shop" class="hidden">
- <div class="card"><h2>Roseville shopping</h2><div class="money" id="shopBalance">$0.00</div><p class="muted">Search actual retailer listings. Their current prices and availability appear on the retailer's website.</p>
- <label>Filter by store</label><select id="storeFilter" onchange="renderShop()"><option value="all">All stores</option><option>Target</option><option>Walmart</option><option>Nike</option><option>Amazon</option></select>
- <label>What are you looking for?</label><input id="productSearch" placeholder="Shoes, clothes, headphones..." oninput="renderShop()">
- <div id="shoppingResults"></div></div>
- <div class="card"><h2>Real Roseville stores</h2><div id="storeList"></div></div>
- <div class="card"><h2>Savings goals</h2><div id="goals"></div><input id="goalName" placeholder="What are you saving for?"><input id="goalAmount" type="number" min=".01" step=".01" placeholder="Target amount"><button class="primary" style="width:100%" onclick="addGoal()">Create goal</button></div>
-</section>
+ <!-- LOCATIONS -->
+ <section class="page" id="locations">
+  <div class="hero-label">OPEN WORLD</div><h1>Explore Roseville</h1>
+  <p>Travel between real places. Your current location appears on your home screen.</p>
+  <div id="locationList"></div>
+ </section>
 
-<section id="profile" class="hidden">
- <div class="card"><h2>Character profile</h2><label>Character name</label><input id="nameInput" placeholder="Character name"><button class="primary" style="width:100%" onclick="saveName()">Save name</button><br><br><label>Character photo</label><input id="photoInput" type="file" accept="image/*" onchange="uploadPhoto(event)"><p class="muted">Your photo is resized and stored on this device.</p></div>
- <div class="card"><h2>Progress history</h2><div id="logs"></div></div>
- <div class="card"><h2>Game settings</h2><button style="width:100%" onclick="nextDay()">End day / Start next day</button><button style="width:100%;margin-top:8px" onclick="backup()">Export game backup</button><label style="display:block;margin-top:14px">Restore backup</label><input type="file" accept=".json,application/json" onchange="restoreBackup(event)"><div class="notice" id="saveStatus"></div></div>
-</section>
+ <!-- QUESTS -->
+ <section class="page" id="quests">
+  <div class="hero-label">MISSIONS & PROGRESSION</div><h1>Your quests</h1>
+  <p>Complete real-world activities to earn experience. You can make progress at your own pace.</p>
+  <div id="questList"></div>
+ </section>
+
+ <!-- WALLET -->
+ <section class="page" id="wallet">
+  <div class="hero-label">PERSONAL FINANCE</div><h1>Your wallet</h1>
+  <div class="panel">
+   <div class="small muted">CURRENT BALANCE</div>
+   <div style="font-size:35px;font-weight:950;margin:8px 0" id="walletBalance">$0.00</div>
+   <div class="grid">
+    <div><div class="small muted">INCOME LOGGED</div><strong id="incomeTotal">$0.00</strong></div>
+    <div><div class="small muted">SPENDING LOGGED</div><strong id="spentTotal">$0.00</strong></div>
+   </div>
+  </div>
+  <div class="panel">
+   <h2>Set your actual balance</h2>
+   <p class="small">Enter the amount you currently have. This does not connect to a bank account.</p>
+   <label>Current balance ($)</label><input id="balanceInput" type="number" min="0" step=".01" placeholder="0.00">
+   <button class="primary" style="width:100%;margin-top:10px" onclick="setBalance()">Save balance</button>
+  </div>
+  <div class="panel">
+   <h2>Record money</h2>
+   <label>Amount ($)</label><input id="transactionAmount" type="number" min=".01" step=".01" placeholder="0.00">
+   <label>Description</label><input id="transactionNote" placeholder="Example: allowance">
+   <div class="row-wrap" style="margin-top:12px">
+    <button class="primary" onclick="transaction('income')">＋ Income</button>
+    <button class="secondary" onclick="transaction('spent')">− Spending</button>
+   </div>
+  </div>
+  <div class="section-head"><h2>Money history</h2></div>
+  <div id="moneyHistory"></div>
+ </section>
+
+ <!-- SHOP -->
+ <section class="page" id="shop">
+  <div class="hero-label">REAL-WORLD SHOPPING</div><h1>Marketplace</h1>
+  <p>Explore real retailers. Product listings and prices are not live inside this app; these links open retailer searches.</p>
+  <div class="panel">
+   <h2>Find something</h2>
+   <input id="shopSearch" placeholder="Search products..." oninput="renderShop()">
+  </div>
+  <div id="shopList"></div>
+ </section>
+
+ <!-- PROFILE -->
+ <section class="page" id="profile">
+  <div class="hero-label">YOUR CHARACTER</div><h1>Profile & stats</h1>
+  <div class="panel">
+   <div class="row">
+    <div><h2 id="profileName">Your Character</h2><div class="small muted" id="profileLevel">Level 1</div></div>
+    <div class="character-frame" style="width:85px;height:105px" id="profileCharacter"></div>
+   </div>
+   <label>Character name</label><input id="nameInput" maxlength="24" placeholder="Your name">
+   <button class="secondary" style="margin-top:10px" onclick="saveName()">Save name</button>
+   <div class="row-wrap" style="margin-top:14px">
+    <button class="secondary" onclick="openPhoto()">Upload / change photo</button>
+    <button class="secondary danger" onclick="removePhoto()">Remove photo</button>
+   </div>
+   <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="handlePhoto(event)">
+   <p class="small">Your photo is saved in this browser on this device. It is not uploaded to a server.</p>
+  </div>
+  <div class="section-head"><h2>Life stats</h2></div>
+  <div id="allStats" class="grid"></div>
+  <div class="panel" style="margin-top:14px">
+   <h2>Save data & backups</h2>
+   <p class="small">Your game saves in this browser. Export a backup if you want to move it to another device.</p>
+   <div class="row-wrap">
+    <button class="secondary" onclick="exportSave()">Export backup</button>
+    <button class="secondary" onclick="document.getElementById('importInput').click()">Import backup</button>
+   </div>
+   <input type="file" id="importInput" accept=".json,application/json" class="hidden" onchange="importSave(event)">
+   <p class="small" id="saveStatus">Auto-save enabled</p>
+  </div>
+ </section>
 </div>
 
-<nav class="tabs">
-<button class="active" onclick="showPage('world',this)"><span>🌎</span>World</button>
-<button onclick="showPage('play',this)"><span>🎮</span>Play</button>
-<button onclick="showPage('quests',this)"><span>📜</span>Quests</button>
-<button onclick="showPage('wallet',this)"><span>💵</span>Wallet</button>
-<button onclick="showPage('shop',this)"><span>🛍️</span>Shop</button>
-<button onclick="showPage('profile',this)"><span>👤</span>Profile</button>
+<nav class="bottom-nav">
+ <div class="nav-inner">
+  <button class="nav-btn active" data-page="world" onclick="showPage('world')"><span class="ico">⌂</span>World</button>
+  <button class="nav-btn" data-page="fitness" onclick="showPage('fitness')"><span class="ico">✦</span>Fitness</button>
+  <button class="nav-btn" data-page="locations" onclick="showPage('locations')"><span class="ico">⌖</span>Explore</button>
+  <button class="nav-btn" data-page="quests" onclick="showPage('quests')"><span class="ico">⚑</span>Quests</button>
+  <button class="nav-btn" data-page="wallet" onclick="showPage('wallet')"><span class="ico">＄</span>Wallet</button>
+  <button class="nav-btn" data-page="shop" onclick="showPage('shop')"><span class="ico">▣</span>Shop</button>
+  <button class="nav-btn" data-page="profile" onclick="showPage('profile')"><span class="ico">◉</span>Profile</button>
+ </div>
 </nav>
+<div class="toast" id="toast"></div>
 
 <script>
 "use strict";
-const SAVE_KEY="lifeRPG3";
-const initial={
- name:"Zavior",day:1,weekday:0,hour:9,location:"Home",
- xp:0,level:1,coins:0,balance:0,income:0,spent:0,
- photo:"",history:[],logs:[],goals:[],
- stats:{Fitness:2,Strength:2,Endurance:2,Intelligence:3,Academics:5,Social:3,Discipline:3,Confidence:3,Style:3,Finance:1},
+
+const SAVE_KEY="lifeRPG4";
+const OLD_KEYS=["lifeRPG3","lifeRPG2save","lifeRPGsave"];
+
+const fresh={
+ name:"Your Character",photo:"",location:"Home",day:1,xp:0,level:1,
+ balance:0,income:0,spent:0,moneyHistory:[],workouts:[],fitnessXP:0,
+ stats:{
+  Fitness:1,Strength:1,Endurance:1,Intelligence:1,
+  Academics:1,Social:1,Discipline:1,Confidence:1,Style:1,Finance:1
+ },
  quests:[
- {name:"Explore a Roseville location",done:false,xp:20},
- {name:"Complete a learning session",done:false,xp:20},
- {name:"Help with something at home",done:false,xp:20}
- ],event:"Your Roseville story begins."
+  {id:"q1",name:"Start your journey",desc:"Explore your world and choose a location.",xp:20,done:false},
+  {id:"q2",name:"Move your body",desc:"Complete a workout or log a recovery day.",xp:30,done:false},
+  {id:"q3",name:"Know your numbers",desc:"Set your current wallet balance.",xp:15,done:false},
+  {id:"q4",name:"Build a routine",desc:"Complete two workout sessions.",xp:40,done:false},
+  {id:"q5",name:"Explore Roseville",desc:"Travel to a new location.",xp:20,done:false}
+ ]
 };
-const places={
- Home:{icon:"🏠",name:"Home",kind:"home",address:"Your private home location.",description:"Your starting point. Plan your day, study, relax and prepare.",actions:[["Plan your day","Discipline",10],["Study session","Intelligence",15],["Organize your space","Discipline",10],["Rest",null,0]]},
- Galleria:{icon:"🛍️",name:"Westfield Galleria at Roseville",kind:"mall",address:"1151 Galleria Blvd, Roseville, CA 95678",url:"https://www.westfield.com/en/united-states/galleriaatroseville/retailers",description:"A real shopping mall with fashion, electronics, food and entertainment.",actions:[["Explore the retailers",null,0],["Compare product prices","Finance",5]]},
- Target:{icon:"🎯",name:"Target — Douglas Boulevard",kind:"store",address:"1925 Douglas Blvd, Roseville, CA 95661",url:"https://www.target.com/sl/roseville/267",description:"A real Target store with clothing, home goods, school supplies and essentials.",actions:[["Browse products",null,0],["Make a shopping list","Finance",5]]},
- Walmart:{icon:"🛒",name:"Walmart — Lead Hill",kind:"store",address:"1400 Lead Hill Blvd, Roseville, CA 95678",url:"https://www.walmart.com/store/4202-roseville-ca",description:"A real Walmart Supercenter with groceries and general merchandise.",actions:[["Browse products",null,0],["Compare prices","Finance",5]]},
- Fountains:{icon:"⛲",name:"Fountains at Roseville",kind:"outdoor",address:"1013 Galleria Blvd, Roseville, CA 95678",url:"https://www.fountainsatroseville.com/",description:"A real outdoor shopping and dining destination.",actions:[["Explore the center",null,0],["Plan an outing","Social",5]]},
- Maidu:{icon:"🌳",name:"Maidu Regional Park",kind:"park",address:"1550 Maidu Drive, Roseville, CA 95661",url:"https://www.roseville.ca.us/",description:"A real Roseville park with recreation areas and trails.",actions:[["Take a walk","Endurance",10],["Enjoy the outdoors","Fitness",5],["Relax",null,0]]},
- Library:{icon:"📚",name:"Maidu Library",kind:"library",address:"1530 Maidu Drive, Roseville, CA 95661",url:"https://www.roseville.ca.us/government/departments/library",description:"A real public library where you can read, learn and study.",actions:[["Study","Academics",15],["Read a book","Intelligence",10],["Research a topic","Intelligence",10]]},
- Downtown:{icon:"🏙️",name:"Vernon Street",kind:"outdoor",address:"Vernon Street, Roseville, CA 95678",url:"https://www.roseville.ca.us/",description:"Historic downtown Roseville with local businesses and public spaces.",actions:[["Explore downtown","Social",5],["Plan an outing","Discipline",5]]}
-};
-function readSave(){
- let s=null;
- try{s=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");
- if(!s){for(const k of ["lifeRPG2save","lifeRPGsave"]){s=JSON.parse(localStorage.getItem(k)||"null");if(s)break;}}}catch(e){}
- const g={...structuredClone(initial),...(s||{})};
- g.stats={...initial.stats,...(g.stats||{})};
- g.history=Array.isArray(g.history)?g.history:[];
- g.logs=Array.isArray(g.logs)?g.logs:[];
- g.goals=Array.isArray(g.goals)?g.goals:[];
- g.quests=Array.isArray(g.quests)?g.quests:structuredClone(initial.quests);
- if(!places[g.location])g.location="Home";
- ["balance","income","spent"].forEach(k=>g[k]=cash(g[k]));
- return g;
-}
-let game=readSave();
-function cash(n){n=Number(n);return Number.isFinite(n)?Math.round(n*100)/100:0}
-function dollars(n){return "$"+cash(n).toFixed(2)}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function persist(){
+
+function clone(obj){return JSON.parse(JSON.stringify(obj))}
+function loadGame(){
  try{
-  const data=JSON.stringify(game);
-  localStorage.setItem(SAVE_KEY,data);
-  const check=JSON.parse(localStorage.getItem(SAVE_KEY));
-  if(!check||cash(check.balance)!==cash(game.balance))throw Error("Verification failed");
-  return true;
- }catch(e){return false}
+  let raw=localStorage.getItem(SAVE_KEY);
+  if(!raw){
+   for(const key of OLD_KEYS){
+    const old=localStorage.getItem(key);
+    if(old){raw=old;break}
+   }
+  }
+  if(!raw)return clone(fresh);
+  const old=JSON.parse(raw);
+  const g={...clone(fresh),...old};
+  g.stats={...fresh.stats,...(old.stats||{})};
+  g.quests=Array.isArray(old.quests)?old.quests:fresh.quests;
+  g.moneyHistory=Array.isArray(old.moneyHistory)?old.moneyHistory:[];
+  g.workouts=Array.isArray(old.workouts)?old.workouts:[];
+  if(!g.location)g.location="Home";
+  if(typeof g.balance!=="number")g.balance=Number(g.balance)||0;
+  return g;
+ }catch(e){return clone(fresh)}
 }
+let game=loadGame();
+let currentWorkout=null;
+
 function save(){
- const ok=persist();
- render();
- const status=document.getElementById("saveStatus");
- if(status)status.textContent=ok?"Game saved on this device.":"Storage failed. Export a backup and check browser storage settings.";
- return ok;
+ try{
+  localStorage.setItem(SAVE_KEY,JSON.stringify(game));
+  const check=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");
+  if(!check||check.name!==game.name)throw new Error("Save check failed");
+  document.getElementById("saveStatus").textContent="Saved successfully · "+new Date().toLocaleTimeString();
+  return true;
+ }catch(e){
+  document.getElementById("saveStatus").textContent="Save failed. Your browser storage may be full.";
+  toast("Could not save. Try exporting a backup.");
+  return false;
+ }
 }
-function levelXP(){return game.level*100}
+function money(n){return "$"+Number(n||0).toFixed(2)}
+function toast(msg){
+ const el=document.getElementById("toast");
+ el.textContent=msg;el.style.display="block";
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>el.style.display="none",2400);
+}
 function addXP(n){
  game.xp+=n;
- while(game.xp>=levelXP()){
-  game.xp-=levelXP();game.level++;game.coins+=25;
-  game.event="LEVEL UP! You reached level "+game.level+" and earned 25 XP coins.";
+ while(game.xp>=game.level*100){
+  game.xp-=game.level*100;game.level++;
+  toast("Level up! You reached level "+game.level+".");
  }
 }
-function showPage(id,button){
- ["world","play","quests","wallet","shop","profile"].forEach(p=>document.getElementById(p).classList.toggle("hidden",p!==id));
- document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
- if(button)button.classList.add("active");
- if(id==="play")renderPlay();
- if(id==="shop")renderShop();
+function statCard(name,value){
+ return `<div class="stat"><div class="stat-head"><span>${name.toUpperCase()}</span><span>${value}/10</span></div><strong>${value}<span class="muted" style="font-size:13px"> / 10</span></strong><div class="bar"><i style="width:${value*10}%"></i></div></div>`;
 }
-function sceneArt(kind){
- const sky='<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#456f8d"/><stop offset="1" stop-color="#d6b48e"/></linearGradient></defs><rect width="900" height="560" fill="url(#sky)"/>';
- const ground='<path d="M0 390H900V560H0Z" fill="#56534c"/>';
- const scenes={
- home:sky+'<circle cx="720" cy="110" r="55" fill="#ffe3a5"/>'+ground+'<path d="M100 220H530V440H100Z" fill="#c4b29a" stroke="#786d60" stroke-width="12"/><path d="M145 270h105v100H145zM355 270h105v100H355z" fill="#58798a" stroke="#71604f" stroke-width="10"/><path d="M275 330h65v110h-65z" fill="#503c33"/>',
- mall:sky+ground+'<path d="M55 180H845V420H55Z" fill="#c9d0d2" stroke="#65717c" stroke-width="12"/><path d="M95 235H805V390H95Z" fill="#28465c"/>'+[125,295,465,635].map(x=>`<rect x="${x}" y="260" width="135" height="105" fill="#e6a66b"/>`).join(""),
- store:sky+ground+'<path d="M85 180H815V420H85Z" fill="#d4d7d5" stroke="#69747d" stroke-width="12"/><path d="M120 245H780V390H120Z" fill="#29485e"/>'+[145,305,465,625].map(x=>`<rect x="${x}" y="265" width="120" height="100" fill="#e6aa70"/>`).join(""),
- park:sky+'<circle cx="730" cy="100" r="55" fill="#ffe3a5"/><path d="M0 360Q220 320 440 380T900 360V560H0Z" fill="#477250"/><path d="M0 455Q250 400 500 455T900 430V560H0Z" fill="#a99575"/><g fill="#28553b"><circle cx="130" cy="275" r="75"/><circle cx="780" cy="260" r="80"/></g><g fill="#669761"><circle cx="130" cy="260" r="55"/><circle cx="780" cy="250" r="58/></g>',
- library:sky+ground+'<path d="M105 180H795V425H105Z" fill="#c9c1ad" stroke="#756c60" stroke-width="12"/><path d="M150 245H750V400H150Z" fill="#31485a"/>'+[180,320,460,600].map(x=>`<rect x="${x}" y="265" width="100" height="120" fill="#c99b65"/>`).join(""),
- outdoor:sky+'<path d="M0 380H900V560H0Z" fill="#65785c"/><path d="M0 445Q300 390 500 450T900 430V560H0Z" fill="#b1a083"/><g fill="#27553b"><circle cx="120" cy="260" r="70"/><circle cx="780" cy="250" r="80"/></g><path d="M60 340H840" stroke="#e8ddc9" stroke-width="25"/>'
- };
- return scenes[kind]||scenes.home;
+function characterHTML(){
+ if(game.photo)return `<img src="${game.photo}" alt="Your character photo">`;
+ return `<div class="silhouette"><svg viewBox="0 0 140 190" aria-label="Character silhouette"><circle cx="70" cy="47" r="27" fill="#777d8c"/><path d="M35 180 Q37 105 70 103 Q103 105 105 180Z" fill="#555c6d"/><path d="M43 28 Q47 8 70 10 Q95 10 98 35 Q85 23 70 25 Q55 25 43 38Z" fill="#353b49"/></svg></div>`;
 }
 function render(){
- if(!places[game.location])game.location="Home";
- const p=places[game.location];
- document.getElementById("playerName").textContent=game.name;
- document.getElementById("coins").textContent=game.coins;
- document.getElementById("locationLabel").textContent="Currently at "+p.name;
- document.getElementById("levelLabel").textContent="LEVEL "+game.level+" · "+(game.level<3?"BEGINNER":game.level<6?"RISING":"ADVANCED");
- document.getElementById("xpLabel").textContent=game.xp+" / "+levelXP()+" XP";
- document.getElementById("xpBar").style.width=Math.min(100,game.xp/levelXP()*100)+"%";
- document.getElementById("dayLabel").textContent="DAY "+game.day+" · "+["MON","TUE","WED","THU","FRI","SAT","SUN"][game.weekday];
- document.getElementById("sceneName").textContent=p.icon+" "+p.name;
- document.getElementById("sceneCaption").textContent=p.description;
- document.getElementById("clock").textContent=game.hour<12?"Morning":game.hour<17?"Afternoon":"Evening";
- document.getElementById("environment").innerHTML=sceneArt(p.kind);
- document.getElementById("avatar").innerHTML=game.photo?'<img src="'+game.photo+'">':"🧑";
- document.getElementById("event").textContent=game.event;
- document.getElementById("stats").innerHTML=Object.entries(game.stats).map(([k,v])=>`<div class="stat"><div class="stathead"><b>${escapeHTML(k)}</b><span>${Number(v).toFixed(1)}/10</span></div><div class="bar"><i style="width:${Math.min(100,v*10)}%"></i></div></div>`).join("");
- document.getElementById("map").innerHTML=Object.entries(places).map(([k,v])=>`<button class="place ${game.location===k?"active":""}" onclick="travel('${k}')"><span>${v.icon}</span><b>${escapeHTML(v.name)}</b><small>${game.location===k?"CURRENT LOCATION":escapeHTML(v.address)}</small></button>`).join("");
- document.getElementById("quick").innerHTML=p.actions.slice(0,3).map((a,i)=>`<button onclick="doActivity(${i})">${escapeHTML(a[0])}</button>`).join("");
- renderPlay();renderQuests();renderWallet();renderShop();renderProfile();
+ document.getElementById("levelPill").textContent="LEVEL "+game.level;
+ document.getElementById("homeLevel").textContent=game.level;
+ document.getElementById("xpBar").style.width=(game.xp/(game.level*100)*100)+"%";
+ document.getElementById("xpText").textContent=game.xp+" / "+(game.level*100)+" XP";
+ document.getElementById("homeMoney").textContent=money(game.balance);
+ document.getElementById("walletBalance").textContent=money(game.balance);
+ document.getElementById("incomeTotal").textContent=money(game.income);
+ document.getElementById("spentTotal").textContent=money(game.spent);
+ document.getElementById("workoutCount").textContent=game.workouts.filter(w=>w.type==="workout").length;
+ document.getElementById("fitnessXP").textContent=game.fitnessXP;
+ document.getElementById("fitnessBar").style.width=Math.min(100,game.fitnessXP/5)+"%";
+ document.getElementById("dayLabel").textContent="DAY "+game.day;
+ document.getElementById("currentLocation").textContent=game.location+" · Roseville";
+ document.getElementById("characterName").textContent=game.name;
+ document.getElementById("profileName").textContent=game.name;
+ document.getElementById("profileLevel").textContent="Level "+game.level+" · "+game.xp+" XP";
+ document.getElementById("nameInput").value=game.name;
+ document.getElementById("heroCharacter").innerHTML=characterHTML();
+ document.getElementById("profileCharacter").innerHTML=characterHTML();
+ document.getElementById("sceneDescription").textContent=sceneText(game.location);
+ document.getElementById("greeting").textContent=greeting();
+ document.getElementById("homeStats").innerHTML=["Fitness","Strength","Endurance"].map(k=>statCard(k,game.stats[k])).join("");
+ document.getElementById("allStats").innerHTML=Object.entries(game.stats).map(([k,v])=>statCard(k,v)).join("");
+ document.getElementById("focusDate").textContent="DAY "+game.day;
+ renderLocations();renderQuests();renderHistory();renderWorkoutHistory();renderShop();
 }
-function travel(k){
- if(!places[k])return;
- game.location=k;game.hour=Math.min(22,game.hour+1);
- game.event="You travelled to "+places[k].name+".";
- save();showPage("play",document.querySelectorAll(".tabs button")[1]);
+function greeting(){
+ const h=new Date().getHours();
+ return h<12?"Start your day strong.":h<18?"Make today count.":"Build your life, one day at a time.";
 }
-function renderPlay(){
- const p=places[game.location];
- document.getElementById("playTitle").textContent=p.icon+" "+p.name;
- document.getElementById("playDescription").textContent=p.description;
- document.getElementById("activities").innerHTML=p.actions.map((a,i)=>`<button onclick="doActivity(${i})"><b>${escapeHTML(a[0])}</b><br><small class="muted">${a[2]?"Earn "+a[2]+" XP": "Explore this location"}</small></button>`).join("");
- document.getElementById("locationInfo").innerHTML=escapeHTML(p.address)+(p.url?'<br><a target="_blank" rel="noopener" href="'+p.url+'">Official information ↗</a>':"");
+function sceneText(place){
+ const descriptions={
+  Home:"Your personal starting point.",
+  "Westfield Galleria":"Out exploring the mall.",
+  Target:"Browsing Target in Roseville.",
+  Walmart:"Visiting Walmart.",
+  "The Fountains":"Exploring the outdoor shopping center.",
+  "Maidu Regional Park":"Spending time outdoors.",
+  "Maidu Library":"Learning and studying.",
+  "Vernon Street":"Exploring downtown Roseville."
+ };
+ return descriptions[place]||"Exploring your world.";
 }
-function doActivity(i){
- const a=places[game.location].actions[i];if(!a)return;
- if(a[1])game.stats[a[1]]=Math.min(10,game.stats[a[1]]+.1);
- if(a[2])addXP(a[2]);
- game.hour=Math.min(23,game.hour+1);
- game.event=a[0]+" completed. "+(a[2]?"You earned "+a[2]+" XP.":"You took time for yourself.");
- game.logs.push({day:game.day,description:a[0]});
- document.getElementById("activityNotice").textContent=game.event;
- save();
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
+ document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+const places=[
+ ["Home","Your starting point","Your own space"],
+ ["Westfield Galleria","Shopping & entertainment","Mall"],
+ ["Target","Shopping","Douglas Boulevard, Roseville"],
+ ["Walmart","Shopping","Lead Hill Boulevard, Roseville"],
+ ["The Fountains","Outdoor shopping & dining","Roseville"],
+ ["Maidu Regional Park","Outdoor recreation","Roseville"],
+ ["Maidu Library","Learning & study","Roseville"],
+ ["Vernon Street","Downtown Roseville","Roseville"]
+];
+function renderLocations(){
+ document.getElementById("locationList").innerHTML=places.map(([name,desc,sub])=>`
+ <div class="item location">
+  <div><div class="item-title">${name}</div><div class="item-sub">${desc} · ${sub}</div></div>
+  <button class="${game.location===name?"secondary":"primary"}" ${game.location===name?"disabled":""} onclick="travel('${name.replace(/'/g,"\\'")}')">${game.location===name?"Here":"Travel"}</button>
+ </div>`).join("");
+}
+function travel(place){
+ if(game.location===place)return;
+ game.location=place;game.day++;
+ const q=game.quests.find(x=>x.id==="q1");
+ if(q&&!q.done)completeQuest("q1",false);
+ const explore=game.quests.find(x=>x.id==="q5");
+ if(explore&&!explore.done)completeQuest("q5",false);
+ addXP(5);save();render();toast("You travelled to "+place+". +5 XP");
 }
 function renderQuests(){
- document.getElementById("questList").innerHTML=game.quests.map((q,i)=>`<div class="row entry"><div><b>${escapeHTML(q.name)}</b><div class="muted">${q.done?"Completed":"Reward: "+q.xp+" XP"}</div></div><button ${q.done?"disabled":""} onclick="completeQuest(${i})">${q.done?"✓":"Complete"}</button></div>`).join("");
+ document.getElementById("questList").innerHTML=game.quests.map(q=>`
+ <div class="item">
+  <div class="row"><div class="item-title">${q.name}</div><span class="pill">${q.xp} XP</span></div>
+  <div class="item-sub">${q.desc}</div>
+  <div style="margin-top:11px">${q.done?'<span style="color:var(--green);font-size:12px;font-weight:800">✓ COMPLETED</span>':`<button class="secondary" onclick="completeQuest('${q.id}')">Complete quest</button>`}</div>
+ </div>`).join("");
 }
-function completeQuest(i){
- const q=game.quests[i];if(!q||q.done)return;
- q.done=true;addXP(q.xp);game.event="Quest completed: "+q.name;
- game.logs.push({day:game.day,description:"Quest: "+q.name});save();
+function completeQuest(id,show=true){
+ const q=game.quests.find(x=>x.id===id);
+ if(!q||q.done)return;
+ q.done=true;addXP(q.xp);save();render();
+ if(show)toast("Quest complete! +"+q.xp+" XP");
 }
-function addQuest(){
- const n=document.getElementById("newQuest").value.trim();if(!n)return;
- game.quests.push({name:n,done:false,xp:20});document.getElementById("newQuest").value="";save();
-}
-function renderWallet(){
- document.getElementById("balance").textContent=dollars(game.balance);
- document.getElementById("income").textContent=dollars(game.income);
- document.getElementById("spent").textContent=dollars(game.spent);
- document.getElementById("shopBalance").textContent=dollars(game.balance);
- document.getElementById("history").innerHTML=game.history.length?game.history.slice().reverse().map(t=>`<div class="row entry"><div><b>${escapeHTML(t.reason)}</b><div class="muted">${escapeHTML(t.date)}</div></div><b>${t.type==="out"?"−":t.type==="in"?"+":""}${dollars(t.amount)}</b></div>`).join(""):"No transactions yet.";
-}
-function setBalance(){
- const input=document.getElementById("balanceInput");
- const notice=document.getElementById("walletNotice");
- if(input.value.trim()===""){notice.textContent="Enter your balance first.";notice.classList.add("error");return}
- const n=Number(input.value);
- if(!Number.isFinite(n)||n<0){notice.textContent="Enter a valid amount.";notice.classList.add("error");return}
- const old=game.balance;
- game.balance=cash(n);
- game.history.push({type:"set",amount:game.balance,reason:"Balance updated (previously "+dollars(old)+")",date:"Day "+game.day});
- if(!persist()){
-  game.balance=old;game.history.pop();
-  notice.textContent="SAVE FAILED. Browser storage is unavailable. Your balance was not changed.";
-  notice.classList.add("error");return;
- }
- notice.classList.remove("error");
- notice.textContent="Saved and verified: "+dollars(game.balance);
- input.value="";render();
- document.getElementById("walletNotice").textContent="Saved and verified: "+dollars(game.balance);
-}
-function transaction(){
- const n=Number(document.getElementById("transactionAmount").value);
- const type=document.getElementById("transactionType").value;
- const reason=document.getElementById("transactionReason").value.trim()||(type==="in"?"Money received":"Money spent");
- if(!Number.isFinite(n)||n<=0)return alert("Enter an amount greater than zero.");
- if(type==="out"&&n>game.balance)return alert("That is more than your available balance.");
- const old=JSON.stringify(game);
- if(type==="in"){game.balance=cash(game.balance+n);game.income=cash(game.income+n)}
- else{game.balance=cash(game.balance-n);game.spent=cash(game.spent+n)}
- game.history.push({type,amount:n,reason,date:"Day "+game.day});
- if(!save()){game=JSON.parse(old);render();return alert("Save failed. Your previous wallet was restored.")}
- document.getElementById("transactionAmount").value="";
- document.getElementById("transactionReason").value="";
-}
-const stores=[
- {name:"Target — Douglas Boulevard",address:"1925 Douglas Blvd, Roseville, CA 95661",url:"https://www.target.com/sl/roseville/267",type:"Target"},
- {name:"Walmart — Lead Hill",address:"1400 Lead Hill Blvd, Roseville, CA 95678",url:"https://www.walmart.com/store/4202-roseville-ca",type:"Walmart"},
- {name:"Westfield Galleria at Roseville",address:"1151 Galleria Blvd, Roseville, CA 95678",url:"https://www.westfield.com/en/united-states/galleriaatroseville/retailers",type:"Mall"},
- {name:"Fountains at Roseville",address:"1013 Galleria Blvd, Roseville, CA 95678",url:"https://www.fountainsatroseville.com/",type:"Mall"}
-];
-function searchURL(store,query){
- const q=encodeURIComponent(query||"popular products");
- if(store==="Target")return "https://www.target.com/s?searchTerm="+q;
- if(store==="Walmart")return "https://www.walmart.com/search?q="+q;
- if(store==="Nike")return "https://www.nike.com/w?q="+q;
- return "https://www.amazon.com/s?k="+q;
-}
-function renderShop(){
- const filter=document.getElementById("storeFilter").value;
- const query=document.getElementById("productSearch").value.trim();
- const list=filter==="all"?["Target","Walmart","Nike","Amazon"]:[filter];
- document.getElementById("shoppingResults").innerHTML=list.map(s=>`<div class="product"><b>${s}</b><p class="muted">Search current products and retailer prices. Your available balance is ${dollars(game.balance)}.</p><a target="_blank" rel="noopener" href="${searchURL(s,query)}">View real ${s} listings ↗</a></div>`).join("");
- document.getElementById("storeList").innerHTML=stores.map(s=>`<div class="entry"><b>${s.name}</b><div class="muted">${s.address}</div><a target="_blank" rel="noopener" href="${s.url}">Store information ↗</a> · <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address)}">Map ↗</a></div>`).join("");
- document.getElementById("goals").innerHTML=game.goals.map((g,i)=>`<div class="entry"><div class="row"><b>${escapeHTML(g.name)}</b><b>${dollars(g.saved)} / ${dollars(g.target)}</b></div><div class="bar" style="margin:8px 0"><i style="width:${Math.min(100,g.saved/g.target*100)}%"></i></div><button onclick="contribute(${i})">Set aside money</button></div>`).join("")||'<p class="muted">No savings goals yet.</p>';
-}
-function addGoal(){
- const name=document.getElementById("goalName").value.trim(),target=Number(document.getElementById("goalAmount").value);
- if(!name||!Number.isFinite(target)||target<=0)return alert("Enter a goal and target amount.");
- game.goals.push({name,target,saved:0});document.getElementById("goalName").value="";document.getElementById("goalAmount").value="";save();
-}
-function contribute(i){
- const g=game.goals[i],n=Number(prompt("How much money would you like to set aside?"));
- if(!g||!Number.isFinite(n)||n<=0||n>game.balance)return alert("Enter an amount within your balance.");
- const old=JSON.stringify(game);game.balance=cash(game.balance-n);g.saved=cash(g.saved+n);
- game.history.push({type:"out",amount:n,reason:"Saved toward "+g.name,date:"Day "+game.day});
- if(!save()){game=JSON.parse(old);render();alert("Save failed.");}
-}
-function saveName(){
- const n=document.getElementById("nameInput").value.trim();if(!n)return;
- game.name=n;save();
-}
-function uploadPhoto(e){
- const file=e.target.files[0];if(!file)return;
- if(!file.type.startsWith("image/"))return alert("Choose an image.");
+function openPhoto(){document.getElementById("photoInput").click()}
+function handlePhoto(event){
+ const file=event.target.files&&event.target.files[0];
+ if(!file)return;
+ if(!file.type.startsWith("image/")){toast("Please choose an image.");return}
+ if(file.size>12*1024*1024){toast("Choose an image smaller than 12 MB.");return}
  const reader=new FileReader();
  reader.onload=()=>{
   const img=new Image();
   img.onload=()=>{
-   const c=document.createElement("canvas"),scale=Math.min(1,500/Math.max(img.width,img.height));
-   c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
-   c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-   const old=game.photo;game.photo=c.toDataURL("image/jpeg",.7);
-   if(!save()){game.photo=old;render();alert("Photo could not be saved. Try a smaller image.");}
-  };img.src=reader.result;
- };reader.readAsDataURL(file);
+   const canvas=document.createElement("canvas");
+   const max=1000,scale=Math.min(1,max/Math.max(img.width,img.height));
+   canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
+   canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+   game.photo=canvas.toDataURL("image/jpeg",.78);
+   if(save()){render();toast("Your character photo has been saved.");}
+  };
+  img.onerror=()=>toast("Could not read that image.");
+  img.src=reader.result;
+ };
+ reader.readAsDataURL(file);
+ event.target.value="";
 }
-function renderProfile(){
- const el=document.getElementById("nameInput");
- if(document.activeElement!==el)el.value=game.name;
- document.getElementById("logs").innerHTML=game.logs.slice().reverse().slice(0,30).map(x=>`<div class="entry"><b>Day ${x.day}</b><div class="muted">${escapeHTML(x.description)}</div></div>`).join("")||'<p class="muted">No activity yet.</p>';
+function removePhoto(){
+ if(!game.photo){toast("There is no photo to remove.");return}
+ if(!confirm("Remove your character photo?"))return;
+ game.photo="";save();render();toast("Photo removed.");
 }
-function nextDay(){
- game.day++;game.weekday=(game.weekday+1)%7;game.hour=9;game.location="Home";
- game.quests.unshift({name:"Daily goal: Make progress on something important",done:false,xp:20});
- game.event="A new day begins. Decide what matters today.";save();
- showPage("world",document.querySelector(".tabs button"));
+function saveName(){
+ const n=document.getElementById("nameInput").value.trim();
+ if(!n){toast("Enter a character name.");return}
+ game.name=n.slice(0,24);save();render();toast("Character name saved.");
 }
-function backup(){
+function setBalance(){
+ const val=Number(document.getElementById("balanceInput").value);
+ if(!Number.isFinite(val)||val<0){toast("Enter a valid balance.");return}
+ game.balance=Math.round(val*100)/100;
+ const q=game.quests.find(x=>x.id==="q3");
+ if(q&&!q.done)completeQuest("q3",false);
+ save();render();toast("Balance saved.");
+}
+function transaction(type){
+ const amount=Number(document.getElementById("transactionAmount").value);
+ const note=document.getElementById("transactionNote").value.trim()|| (type==="income"?"Income":"Purchase");
+ if(!Number.isFinite(amount)||amount<=0){toast("Enter a valid amount.");return}
+ const cents=Math.round(amount*100)/100;
+ if(type==="spent"&&cents>game.balance){toast("That is more than your current balance.");return}
+ if(type==="income"){game.balance+=cents;game.income+=cents}
+ else{game.balance-=cents;game.spent+=cents}
+ game.moneyHistory.unshift({type,amount:cents,note,date:new Date().toLocaleDateString()});
+ document.getElementById("transactionAmount").value="";
+ document.getElementById("transactionNote").value="";
+ save();render();toast(type==="income"?"Income recorded.":"Spending recorded.");
+}
+function renderHistory(){
+ const el=document.getElementById("moneyHistory");
+ if(!game.moneyHistory.length){el.innerHTML='<div class="empty">No transactions yet.</div>';return}
+ el.innerHTML=game.moneyHistory.slice(0,30).map(t=>`
+ <div class="item row"><div><div class="item-title">${escapeHTML(t.note)}</div><div class="item-sub">${t.date}</div></div><strong style="color:${t.type==="income"?"var(--green)":"var(--red)"}">${t.type==="income"?"+":"−"}${money(t.amount)}</strong></div>`).join("");
+}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+const products=[
+ ["Clothing","https://www.target.com/s?searchTerm=clothing"],
+ ["Shoes","https://www.nike.com/w?q=shoes"],
+ ["Sports equipment","https://www.walmart.com/search?q=sports+equipment"],
+ ["Books","https://www.target.com/s?searchTerm=books"],
+ ["Technology","https://www.bestbuy.com/site/searchpage.jsp?st=technology"],
+ ["Fitness equipment","https://www.walmart.com/search?q=dumbbells"]
+];
+function renderShop(){
+ const term=(document.getElementById("shopSearch")?.value||"").toLowerCase();
+ const list=products.filter(p=>p[0].toLowerCase().includes(term));
+ document.getElementById("shopList").innerHTML=list.map(p=>`
+ <div class="item row"><div><div class="item-title">${p[0]}</div><div class="item-sub">Open retailer search · prices vary</div></div><button class="secondary" onclick="window.open('${p[1]}','_blank','noopener')">Browse ↗</button></div>`).join("")||'<div class="empty">No categories match.</div>';
+}
+
+/* FITNESS SYSTEM */
+const sessions={
+ "Strength foundations":[
+  ["Dumbbell goblet squat","2 sets · 8–10 reps"],
+  ["Dumbbell bench press","2 sets · 8–10 reps"],
+  ["One-arm dumbbell row","2 sets · 8–10 each side"],
+  ["Dead bug","2 sets · 6–8 each side"]
+ ],
+ "Movement & stability":[
+  ["Dumbbell Romanian deadlift","2 sets · 8–10 reps"],
+  ["Incline push-up","2 sets · 6–10 reps"],
+  ["Dumbbell row","2 sets · 8–10 reps"],
+  ["Plank","2 sets · 15–25 seconds"]
+ ]
+};
+function startWorkout(name,session){
+ if(currentWorkout){toast("Finish or cancel your current session first.");return}
+ currentWorkout={name,session,started:Date.now()};
+ document.getElementById("activeTitle").textContent=name;
+ document.getElementById("exerciseInputs").innerHTML=sessions[name].map((e,i)=>`
+ <div class="exercise">
+  <div style="flex:1"><div class="exercise-name">${e[0]}</div><div class="exercise-detail">${e[1]}</div></div>
+  <div style="width:82px"><label>Completed</label><input type="number" min="0" max="99" value="2" id="sets${i}" aria-label="Sets completed"></div>
+ </div>`).join("");
+ document.getElementById("activeWorkout").classList.remove("hidden");
+ document.getElementById("activeWorkout").scrollIntoView({behavior:"smooth"});
+}
+function cancelWorkout(){
+ currentWorkout=null;document.getElementById("activeWorkout").classList.add("hidden");toast("Session cancelled.");
+}
+function finishWorkout(){
+ if(!currentWorkout)return;
+ const entries=sessions[currentWorkout.name].map((e,i)=>({
+  exercise:e[0],sets:Math.max(0,Math.min(99,Number(document.getElementById("sets"+i).value)||0))
+ }));
+ if(!entries.some(e=>e.sets>0)){toast("Record at least one completed set.");return}
+ const record={
+  type:"workout",name:currentWorkout.name,session:currentWorkout.session,
+  date:new Date().toLocaleDateString(),feeling:document.getElementById("workoutFeeling").value,
+  exercises:entries
+ };
+ game.workouts.unshift(record);
+ game.fitnessXP+=25;addXP(25);
+ game.stats.Fitness=Math.min(10,game.stats.Fitness+1);
+ game.stats.Strength=Math.min(10,game.stats.Strength+1);
+ const completed=game.workouts.filter(w=>w.type==="workout").length;
+ if(completed>=2){
+  const q=game.quests.find(x=>x.id==="q4");
+  if(q&&!q.done)completeQuest("q4",false);
+ }
+ const q=game.quests.find(x=>x.id==="q2");
+ if(q&&!q.done)completeQuest("q2",false);
+ currentWorkout=null;
+ document.getElementById("activeWorkout").classList.add("hidden");
+ save();render();toast("Workout logged! +25 XP. Great work.");
+}
+function logRecovery(){
+ game.workouts.unshift({type:"recovery",name:"Recovery day",date:new Date().toLocaleDateString(),feeling:"Recovery"});
+ addXP(5);save();render();toast("Recovery logged. +5 XP. Rest matters.");
+}
+function renderWorkoutHistory(){
+ const el=document.getElementById("workoutHistory");
+ if(!game.workouts.length){el.innerHTML='<div class="empty">Your completed sessions will appear here.</div>';return}
+ el.innerHTML=game.workouts.slice(0,15).map(w=>`
+ <div class="item"><div class="row"><div class="item-title">${escapeHTML(w.name)}</div><span class="pill">${w.type==="recovery"?"RECOVERY":"WORKOUT"}</span></div>
+ <div class="item-sub">${w.date} · ${escapeHTML(w.feeling||"")}</div>
+ ${w.exercises?w.exercises.map(e=>`<div class="small muted" style="margin-top:6px">${escapeHTML(e.exercise)} · ${e.sets} sets</div>`).join(""):""}
+ </div>`).join("");
+}
+function exportSave(){
  const blob=new Blob([JSON.stringify(game,null,2)],{type:"application/json"});
- const a=document.createElement("a"),url=URL.createObjectURL(blob);
- a.href=url;a.download="life-rpg-backup.json";a.click();URL.revokeObjectURL(url);
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download="life-rpg-backup.json";a.click();
+ URL.revokeObjectURL(url);toast("Backup exported.");
 }
-function restoreBackup(e){
- const f=e.target.files[0];if(!f)return;
- const r=new FileReader();
- r.onload=()=>{
+function importSave(event){
+ const file=event.target.files&&event.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
   try{
-   const s=JSON.parse(r.result);
-   if(!s||typeof s!=="object"||!s.stats)throw Error("Invalid backup");
-   game={...structuredClone(initial),...s};
-   if(!places[game.location])game.location="Home";
-   if(!save())throw Error("Storage failed");
-   alert("Backup restored.");
-  }catch(err){alert("That backup could not be restored.");}
- };r.readAsText(f);
+   const data=JSON.parse(reader.result);
+   if(!data||typeof data!=="object"||!data.stats)throw new Error("Invalid backup");
+   game={...clone(fresh),...data,stats:{...fresh.stats,...data.stats}};
+   save();render();toast("Backup imported.");
+  }catch(e){toast("That backup file could not be imported.");}
+ };
+ reader.readAsText(file);event.target.value="";
 }
+
 render();
+save();
 </script>
 </body>
 </html>
