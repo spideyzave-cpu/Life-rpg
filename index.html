@@ -4,52 +4,86 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Life-RPG</title>
+<title>Life-RPG 2.0</title>
 <style>
-:root{--bg:#090b11;--panel:#141923;--panel2:#1c2431;--orange:#ff813e;--muted:#9aa6b8;--line:#293344;--green:#56d6a0}
+:root{--bg:#090b11;--panel:#151b26;--panel2:#202a38;--line:#303b4d;--orange:#ff813e;--muted:#a4afc0;--green:#57d6a0}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:#f4f6fa;font-family:system-ui,-apple-system,sans-serif}
-button{font:inherit;cursor:pointer;border:0;color:white;border-radius:12px;padding:12px;background:var(--panel2)}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:12px;padding:12px;background:var(--panel2);color:white}
 button:active{transform:scale(.98)}
 button:disabled{opacity:.4}
-.app{max-width:850px;margin:auto;padding:16px 14px 95px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.logo{font-weight:900;font-size:22px;letter-spacing:-1px}.logo span{color:var(--orange)}
-.pill{font-size:12px;background:#252d3a;padding:7px 10px;border-radius:30px;color:#c5cfdd}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:13px}
-h2{font-size:19px;margin:0 0 10px}h3{font-size:15px;margin:0 0 6px}
+.app{max-width:950px;margin:auto;padding:12px 12px 100px}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 14px}
+.logo{font-size:23px;font-weight:950;letter-spacing:-1px}.logo span{color:var(--orange)}
+.pill{font-size:11px;padding:7px 10px;background:#222b39;border-radius:30px;color:#d6deea}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:12px}
+h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:0 0 7px}
 .muted{color:var(--muted);font-size:13px}
-.hero{background:linear-gradient(135deg,#25202a,#151c2a 60%,#39251c);border:1px solid #49352d}
-.heroTop{display:flex;justify-content:space-between;gap:10px}
-.level{font-size:12px;color:var(--orange);font-weight:800}
-.xpbar{height:9px;background:#303847;border-radius:10px;overflow:hidden;margin-top:8px}
-.xpfill{height:100%;background:linear-gradient(90deg,#ff7138,#ffb15e);width:0}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.stat{background:var(--panel2);padding:10px;border-radius:12px}
-.statrow{display:flex;justify-content:space-between;font-size:13px}
-.track{height:6px;background:#303847;border-radius:8px;margin-top:7px;overflow:hidden}
-.track i{display:block;height:100%;background:var(--orange)}
-.map{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.place{min-height:100px;text-align:left;background:linear-gradient(145deg,#202a39,#151b26);border:1px solid #344155;padding:13px;display:flex;flex-direction:column;justify-content:space-between}
-.place strong{font-size:15px}.place span{font-size:26px}.place small{color:var(--muted)}
-.place.current{border:1px solid var(--orange);background:linear-gradient(145deg,#39281f,#1b202b)}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.action{text-align:left;background:#202a38;border:1px solid #344155}
-.action strong{display:block;margin-bottom:4px}.action small{color:var(--muted)}
-.tabs{position:fixed;bottom:0;left:0;right:0;background:#10151e;border-top:1px solid var(--line);display:flex;justify-content:center;gap:4px;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}
-.tabs button{background:transparent;color:var(--muted);font-size:11px;padding:8px 10px;flex:1;max-width:110px}
-.tabs button.active{background:#30251f;color:#ff9b5c}
-.big{font-size:25px;font-weight:850}
-.reward{color:var(--green);font-size:12px}
-.quest{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--panel2);padding:12px;border-radius:12px;margin-top:8px}
-.quest button{background:#3a2a20;color:#ffb17a}
-.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
-input,select{background:#0d121a;color:white;border:1px solid var(--line);padding:11px;border-radius:10px;width:100%;margin:5px 0}
-.dialog{background:#1e2938;border:1px solid #43536a;border-radius:14px;padding:13px;margin-top:10px}
-.dialog button{margin:5px 5px 0 0;background:#35445a}
-.notice{font-size:13px;color:var(--green);min-height:20px;margin-top:8px}
 .hidden{display:none!important}
-@media(min-width:600px){.map{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:repeat(3,1fr)}}
+button.primary{background:var(--orange);color:#170e09;font-weight:800}
+button.good{background:#174d3b;color:#b8ffe0}
+button.danger{background:#512d32}
+input,select{width:100%;background:#0d121b;color:white;border:1px solid var(--line);padding:12px;border-radius:10px;margin:5px 0}
+label{font-size:12px;color:var(--muted)}
+.hero{border:1px solid #59402e;background:linear-gradient(120deg,#27202a,#171d2a 65%,#38271e)}
+.heroLine{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.level{font-size:11px;color:#ffad75;font-weight:900;letter-spacing:1px}
+.big{font-size:25px;font-weight:900}
+.xpbar,.track{height:8px;background:#343d4b;border-radius:20px;overflow:hidden}
+.xpfill{height:100%;background:linear-gradient(90deg,#ff7138,#ffc078);width:0}
+.track i{display:block;height:100%;background:var(--orange)}
+/* GAME WORLD */
+.scene{height:390px;position:relative;overflow:hidden;border-radius:19px;border:1px solid #475064;background:#283b50;margin-bottom:12px;isolation:isolate}
+.scene:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#7ca3b5 0%,#d5b38b 62%,#88755e 63%,#51463d 100%);z-index:-3}
+.scene:after{content:"";position:absolute;bottom:0;left:0;right:0;height:38%;background:linear-gradient(155deg,#806d57,#3d3b39);z-index:-2}
+.scene.school:before{background:linear-gradient(#8aafc5,#d7c49f 62%,#727b70 63%)}
+.scene.gym:before{background:linear-gradient(#222c3c,#475469 65%,#252c38 66%)}
+.scene.park:before{background:linear-gradient(#78a9bd,#c8d8b0 65%,#56774d 66%)}
+.scene.library:before{background:linear-gradient(#51443b,#a07c5a 65%,#48372e 66%)}
+.scene.shop:before{background:linear-gradient(#829aab,#d8c9b4 65%,#77716c 66%)}
+.scene .sun{position:absolute;width:65px;height:65px;border-radius:50%;background:#ffe2a4;top:34px;right:13%;box-shadow:0 0 45px #ffe3a4}
+.scene .building{position:absolute;bottom:28%;left:8%;width:43%;height:42%;background:linear-gradient(90deg,#b2a28e,#e0cdb0);border:5px solid #796d62;box-shadow:10px 8px 20px #20252a55}
+.scene .window{position:absolute;background:#718e9a;border:4px solid #6b5b50;width:25%;height:34%;top:18%;left:12%}
+.scene .window.two{left:60%}
+.scene .door{position:absolute;bottom:0;left:41%;width:20%;height:54%;background:#554239;border:4px solid #8b755e}
+.scene.gym .building{background:linear-gradient(90deg,#343e4c,#596879);border-color:#242e3a}
+.scene.school .building{background:#d5c5a8}
+.scene.park .building{display:none}
+.scene.park .tree{position:absolute;bottom:28%;left:10%;font-size:95px}
+.scene.park .tree.two{left:auto;right:9%;font-size:120px}
+.scene.gym .window{background:#283e54}
+.scene.library .building{background:#79583e}
+.scene.shop .building{background:#b5b8b4}
+.scene .floorline{position:absolute;bottom:25%;left:0;right:0;height:3px;background:#b8a18a66}
+.scene .character{position:absolute;bottom:18%;left:50%;transform:translateX(-50%);height:170px;width:95px;display:flex;flex-direction:column;align-items:center;z-index:2}
+.avatar{width:75px;height:75px;border-radius:50%;background:#c58c69;border:4px solid #e6c3a2;overflow:hidden;display:grid;place-items:center;font-size:48px}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.bodyshape{width:65px;height:80px;background:#202b40;border-radius:23px 23px 9px 9px;border:2px solid #46546c;margin-top:4px}
+.legs{display:flex;gap:9px;margin-top:-2px}
+.legs i{display:block;width:19px;height:34px;background:#293144;border-radius:4px}
+.scene .sceneName{position:absolute;top:13px;left:13px;background:#10151dcc;padding:8px 12px;border-radius:10px;font-weight:800;font-size:13px}
+.scene .sceneTime{position:absolute;top:13px;right:13px;background:#10151dcc;padding:8px 12px;border-radius:10px;font-size:12px}
+.scene .sceneCaption{position:absolute;bottom:12px;left:12px;right:12px;text-align:center;background:#10151dcc;padding:9px;border-radius:10px;font-size:12px}
+.sceneActions{display:flex;gap:8px;overflow:auto;padding:3px 0 10px}
+.sceneActions button{white-space:nowrap;background:#252f3d;border:1px solid #3b485a}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.stat{background:var(--panel2);padding:10px;border-radius:12px}
+.statrow{display:flex;justify-content:space-between;font-size:12px}
+.place{background:#202a38;border:1px solid #39475a;min-height:91px;text-align:left;display:flex;flex-direction:column;justify-content:space-between}
+.place.current{border-color:var(--orange);background:#39291f}
+.place span{font-size:25px}.place strong{font-size:14px}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#10151e;border-top:1px solid var(--line);display:flex;justify-content:center;gap:2px;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:10}
+.tabs button{background:transparent;color:var(--muted);font-size:10px;padding:7px 4px;flex:1;max-width:120px}
+.tabs button.active{background:#35271f;color:#ffad75}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.quest{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel2);padding:12px;border-radius:12px;margin-top:8px}
+.money{font-size:30px;font-weight:900;color:var(--green)}
+.notice{color:var(--green);font-size:12px;min-height:18px;margin-top:7px}
+.tag{font-size:11px;padding:5px 8px;border-radius:20px;background:#263346;color:#cbd8e9}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}.scene{height:470px}.scene .character{transform:translateX(-50%) scale(1.15);transform-origin:bottom}}
 </style>
 </head>
 <body>
@@ -57,156 +91,201 @@ input,select{background:#0d121a;color:white;border:1px solid var(--line);padding
 <header><div class="logo">LIFE<span>-RPG</span></div><div class="pill" id="dayLabel">DAY 1 · MONDAY</div></header>
 
 <section class="card hero">
- <div class="heroTop">
-  <div><div class="level" id="level">LEVEL 1 · BEGINNER</div><h2 id="playerName">Zavior</h2><div class="muted" id="locationLabel">Currently at Home</div></div>
-  <div style="text-align:right"><div class="big" id="coins">50</div><div class="muted">COINS</div></div>
+ <div class="heroLine">
+  <div><div class="level" id="level">LEVEL 1 · BEGINNER</div><h2 id="playerName">Zavior</h2><div class="muted" id="where">At Home</div></div>
+  <div style="text-align:right"><div class="big" id="coins">50 XP coins</div><div class="muted">GAME CURRENCY</div></div>
  </div>
- <div style="display:flex;justify-content:space-between;margin-top:15px;font-size:12px"><b>Experience</b><span id="xpText">0 / 100 XP</span></div>
- <div class="xpbar"><div class="xpfill" id="xpFill"></div></div>
+ <div class="row" style="margin-top:13px;font-size:12px"><b>Experience</b><span id="xpText">0 / 100 XP</span></div>
+ <div class="xpbar" style="margin-top:7px"><div class="xpfill" id="xpFill"></div></div>
 </section>
 
-<section id="homePage">
+<section id="worldPage">
+ <div class="scene home" id="scene">
+  <div class="sun"></div><div class="building"><div class="window"></div><div class="window two"></div><div class="door"></div></div>
+  <div class="tree hidden" id="tree">🌳</div>
+  <div class="tree two hidden" id="tree2">🌳</div>
+  <div class="sceneName" id="sceneName">🏠 Home</div>
+  <div class="sceneTime" id="sceneClock">Morning</div>
+  <div class="character"><div class="avatar" id="avatar">🧑</div><div class="bodyshape"></div><div class="legs"><i></i><i></i></div></div>
+  <div class="sceneCaption" id="caption">Welcome home. What will you do today?</div>
+ </div>
+ <div class="sceneActions" id="quickActions"></div>
  <div class="card">
-  <h2>Your Character</h2>
-  <div class="muted">Build your skills through choices and real-life progress.</div>
-  <div class="stats" id="stats" style="margin-top:12px"></div>
+  <div class="row"><h2>Your character</h2><span class="tag">STATS / 10</span></div>
+  <div class="grid" id="stats"></div>
  </div>
  <div class="card">
-  <h2>World Map</h2>
-  <div class="muted" style="margin-bottom:12px">Choose a destination to travel to.</div>
-  <div class="map" id="map"></div>
+  <div class="row"><h2>World map</h2><span class="muted">Tap to travel</span></div>
+  <div class="grid" id="map"></div>
  </div>
- <div class="card">
-  <h2>What's happening?</h2>
-  <div id="eventText" class="muted">A new day is beginning. Your story is yours to create.</div>
- </div>
+ <div class="card"><h2>Latest event</h2><div class="muted" id="event">Your story begins.</div></div>
 </section>
 
 <section id="activityPage" class="hidden">
- <div class="card"><h2 id="placeTitle">Home</h2><div class="muted" id="placeDescription"></div><div class="actions" id="actions" style="margin-top:13px"></div><div class="notice" id="actionNotice"></div></div>
+ <div class="card"><h2 id="placeTitle">Home</h2><div class="muted" id="placeDesc"></div><div id="actions" class="grid" style="margin-top:12px"></div><div class="notice" id="actionNotice"></div></div>
  <div class="card"><h2>People nearby</h2><div id="people"></div></div>
 </section>
 
 <section id="questsPage" class="hidden">
- <div class="card"><h2>Quest Journal</h2><div class="muted">Complete missions to earn experience and coins.</div><div id="quests"></div></div>
- <div class="card"><h2>Create a quest</h2><input id="questInput" placeholder="Example: Finish my homework"><button onclick="addQuest()" style="background:var(--orange);width:100%">Add quest</button></div>
+ <div class="card"><h2>Quest journal</h2><div class="muted">Complete missions to earn XP and game coins.</div><div id="quests"></div></div>
+ <div class="card"><h2>Create a quest</h2><input id="questInput" placeholder="Example: Finish my homework"><button class="primary" style="width:100%" onclick="addQuest()">Add quest</button></div>
 </section>
 
-<section id="inventoryPage" class="hidden">
- <div class="card"><h2>Inventory & Shop</h2><div class="muted">Spend coins on cosmetic rewards and upgrades.</div><div id="inventory"></div></div>
+<section id="moneyPage" class="hidden">
+ <div class="card">
+  <div class="level">REAL-LIFE MONEY</div><h2>My wallet</h2>
+  <div class="money" id="balance">$0.00</div><div class="muted">Your manually entered balance</div>
+  <div class="grid" style="margin-top:14px">
+   <div class="stat"><div class="muted">Money added</div><b id="income">$0.00</b></div>
+   <div class="stat"><div class="muted">Money spent</div><b id="spent">$0.00</b></div>
+  </div>
+ </div>
+ <div class="card"><h2>Update your balance</h2><div class="muted">Enter the amount of money you currently have. This replaces the wallet balance.</div><input id="balanceInput" type="number" min="0" step=".01" placeholder="Example: 85.50"><button class="primary" style="width:100%" onclick="setBalance()">Save balance</button><div class="notice" id="moneyNotice"></div></div>
+ <div class="card"><h2>Record money movement</h2><select id="moneyType"><option value="in">I received money</option><option value="out">I spent money</option></select><input id="moneyAmount" type="number" min=".01" step=".01" placeholder="Amount in dollars"><input id="moneyReason" placeholder="What was it for?"><button class="primary" style="width:100%" onclick="moveMoney()">Record</button></div>
+ <div class="card"><h2>Money history</h2><div id="moneyHistory" class="muted">No transactions yet.</div></div>
+</section>
+
+<section id="shopPage" class="hidden">
+ <div class="card"><div class="row"><h2>Real-world shop</h2><span class="tag">YOUR BUDGET</span></div><div class="money" id="shopBalance">$0.00</div><div class="muted">Prices are examples or prices you enter. Check current prices before buying anything.</div><div id="products"></div></div>
+ <div class="card"><h2>Add an item</h2><input id="productName" placeholder="Item name"><input id="productPrice" type="number" min=".01" step=".01" placeholder="Price in dollars"><input id="productNote" placeholder="Optional note or store"><button class="primary" style="width:100%" onclick="addProduct()">Add to shop</button></div>
+ <div class="card"><h2>Savings goals</h2><div id="goals"></div><input id="goalName" placeholder="What are you saving for?"><input id="goalPrice" type="number" min=".01" step=".01" placeholder="Target amount"><button class="primary" style="width:100%" onclick="addGoal()">Create savings goal</button></div>
 </section>
 
 <section id="profilePage" class="hidden">
- <div class="card"><h2>Character Profile</h2><label class="muted">Character name</label><input id="nameInput" placeholder="Your name"><button onclick="saveName()" style="background:var(--orange);width:100%">Save name</button></div>
- <div class="card"><h2>Real-life progress</h2><div class="muted">Log something you worked on today. Keep goals balanced and realistic.</div>
- <select id="logType"><option value="Fitness">Fitness / movement</option><option value="Intelligence">Learning something</option><option value="Academics">Schoolwork</option><option value="Social">Social activity</option><option value="Discipline">Personal responsibility</option><option value="Confidence">Trying something new</option></select>
- <input id="logText" placeholder="What did you accomplish?">
- <button onclick="logProgress()" style="background:var(--orange);width:100%">Log progress</button><div id="logNotice" class="notice"></div></div>
- <div class="card"><h2>Game settings</h2><button onclick="nextDay()" style="width:100%">End day / Start next day</button><button onclick="exportSave()" style="width:100%;margin-top:8px">Export save data</button><button onclick="resetGame()" style="width:100%;margin-top:8px;background:#512d30">Reset game</button></div>
+ <div class="card"><h2>Character profile</h2><label>Character name</label><input id="nameInput" placeholder="Your name"><button class="primary" style="width:100%" onclick="saveName()">Save name</button><div style="margin-top:15px"><label>Upload your character photo</label><input id="photoInput" type="file" accept="image/*" onchange="uploadPhoto(event)"><div class="muted">Your photo stays in this browser on this device.</div></div></div>
+ <div class="card"><h2>Progress history</h2><div id="logs"></div></div>
+ <div class="card"><h2>Game settings</h2><button style="width:100%" onclick="nextDay()">End day / Start next day</button><button style="width:100%;margin-top:8px" onclick="exportSave()">Export game save</button><button class="danger" style="width:100%;margin-top:8px" onclick="resetGame()">Reset game</button></div>
 </section>
 </div>
 
 <nav class="tabs">
-<button class="active" onclick="showPage('homePage',this)">🏠<br>World</button>
-<button onclick="showPage('activityPage',this)">🧭<br>Activity</button>
-<button onclick="showPage('questsPage',this)">📜<br>Quests</button>
-<button onclick="showPage('inventoryPage',this)">🎒<br>Shop</button>
-<button onclick="showPage('profilePage',this)">👤<br>Profile</button>
+<button class="active" onclick="page('worldPage',this)">🌎<br>World</button>
+<button onclick="page('activityPage',this)">🎮<br>Play</button>
+<button onclick="page('questsPage',this)">📜<br>Quests</button>
+<button onclick="page('moneyPage',this)">💵<br>Wallet</button>
+<button onclick="page('shopPage',this)">🛍️<br>Shop</button>
+<button onclick="page('profilePage',this)">👤<br>Profile</button>
 </nav>
 
 <script>
-const defaultGame={
- name:"Zavior",day:1,weekday:0,location:"Home",xp:0,level:1,coins:50,
+const fresh={
+ name:"Zavior",day:1,weekday:0,location:"Home",hour:9,xp:0,level:1,coins:50,
+ balance:0,income:0,spent:0,moneyHistory:[],photo:"",
  stats:{Fitness:2,Strength:2,Endurance:2,Intelligence:3,Academics:5,Social:3,Discipline:2,Confidence:3,Style:3,Finance:1},
  quests:[
  {name:"Explore your neighborhood",done:false,xp:20,coins:10},
  {name:"Complete a learning session",done:false,xp:25,coins:10},
- {name:"Do one helpful thing at home",done:false,xp:20,coins:10}
+ {name:"Do something helpful at home",done:false,xp:20,coins:10}
  ],
- inventory:[],logs:[],event:"A new day is beginning. Your story is yours to create."
+ products:[
+ {name:"Headphones",price:35,note:"Example price"},
+ {name:"Video game",price:50,note:"Example price"},
+ {name:"Backpack",price:30,note:"Example price"}
+ ],
+ goals:[],logs:[],inventory:[],event:"Your story begins. Explore your world."
 };
 let game;
-try{game=JSON.parse(localStorage.getItem("lifeRPGsave"))||structuredClone(defaultGame)}catch(e){game=JSON.parse(JSON.stringify(defaultGame))}
+try{
+ game=JSON.parse(localStorage.getItem("lifeRPG2save")||"null");
+ if(!game){let old=JSON.parse(localStorage.getItem("lifeRPGsave")||"null");game=old?{...structuredClone(fresh),...old}:structuredClone(fresh)}
+ game={...structuredClone(fresh),...game};
+ game.stats={...fresh.stats,...(game.stats||{})};
+}catch(e){game=structuredClone(fresh)}
 const places={
- "Home":{icon:"🏠",desc:"Your personal base. Rest, plan your day and build good habits.",actions:[
- ["Plan your day","Set a goal for today.", "Discipline",10,5],
- ["Study at your desk","Spend time learning.", "Intelligence",15,8],
- ["Organize your room","Take care of your space.", "Discipline",10,5],
+ Home:{icon:"🏠",desc:"Your home base. Plan, learn, relax and prepare for the day.",actions:[
+ ["Plan your day","Set a goal for today.","Discipline",10,5],
+ ["Study at your desk","Spend time learning.","Intelligence",15,5],
+ ["Organize your space","Take care of your surroundings.","Discipline",10,5],
  ["Rest","Take a break and recover.",null,0,0]
- ],people:[["Family member","How's your day going?",["I'm planning my day.","Pretty good!","I need some advice."]]]},
- "School":{icon:"🏫",desc:"Attend classes, work on assignments and talk to classmates.",actions:[
- ["Attend class","Learn something new.", "Academics",20,10],
- ["Work on assignment","Make progress on schoolwork.", "Academics",20,10],
- ["Visit the library","Read and research.", "Intelligence",15,8],
- ["Talk to a classmate","Practice social skills.", "Social",10,5]
+ ],people:[["Family member","How is your day going?",["I'm planning my day.","Pretty good!","I need some advice."]]]},
+ School:{icon:"🏫",desc:"Attend classes, work on assignments and meet classmates.",actions:[
+ ["Attend class","Learn something new.","Academics",20,8],
+ ["Work on an assignment","Make progress on schoolwork.","Academics",20,8],
+ ["Visit the library","Read and research.","Intelligence",15,6],
+ ["Talk to a classmate","Practice social skills.","Social",10,5]
  ],people:[["Classmate","Did you understand today's lesson?",["Yeah, mostly.","Not really.","Want to study together?"]],["Teacher","Keep putting effort into your work.",["I'll keep trying.","Can you explain something?"]]]},
- "Gym":{icon:"🏋️",desc:"A place to practice movement, strength and healthy fitness habits.",actions:[
- ["Strength session","A balanced, age-appropriate workout.", "Strength",15,8],
- ["Cardio session","Practice endurance at your own pace.", "Endurance",15,8],
- ["Mobility session","Work on movement and flexibility.", "Fitness",10,5],
+ Gym:{icon:"🏋️",desc:"Practice movement, strength and healthy fitness habits.",actions:[
+ ["Strength session","A balanced, age-appropriate workout.","Strength",15,5],
+ ["Cardio session","Practice endurance at your own pace.","Endurance",15,5],
+ ["Mobility session","Work on movement and flexibility.","Fitness",10,5],
  ["Recovery day","Rest is part of progress.",null,0,0]
- ],people:[["Gym member","Consistency matters more than perfection.",["Thanks for the advice.","I'm taking it one day at a time."]]]},
- "Park":{icon:"🌳",desc:"Get outside, explore and enjoy some fresh air.",actions:[
- ["Go for a walk","Enjoy a little movement.", "Endurance",10,5],
- ["Explore the park","Discover a new part of the area.", "Confidence",10,5],
- ["Meet someone","Start a friendly conversation.", "Social",15,8]
+ ],people:[["Gym member","Consistency matters more than perfection.",["Thanks for the advice.","One day at a time."]]]},
+ Park:{icon:"🌳",desc:"Explore outdoors, get fresh air and enjoy the neighborhood.",actions:[
+ ["Go for a walk","Enjoy some movement.","Endurance",10,5],
+ ["Explore the park","Discover a new area.","Confidence",10,5],
+ ["Meet someone","Start a friendly conversation.","Social",15,5]
  ],people:[["Local resident","Nice day outside, isn't it?",["Definitely.","Do you come here often?"]]]},
- "Library":{icon:"📚",desc:"A quiet place to read, learn and build knowledge.",actions:[
- ["Read a book","Spend time learning.", "Intelligence",20,10],
- ["Study a subject","Practice school skills.", "Academics",15,8],
- ["Research a topic","Explore something interesting.", "Intelligence",15,8]
+ Library:{icon:"📚",desc:"A quiet place to read, study and build knowledge.",actions:[
+ ["Read a book","Spend time learning.","Intelligence",20,8],
+ ["Study a subject","Practice school skills.","Academics",15,6],
+ ["Research a topic","Explore something interesting.","Intelligence",15,6]
  ],people:[["Librarian","Find something interesting to read.",["I'll look around.","Any recommendations?"]]]},
- "Shopping District":{icon:"🏬",desc:"Browse stores and spend your earned coins.",actions:[
- ["Browse clothing","Check out personal style options.", "Style",5,0],
- ["Look for opportunities","Think about useful skills and money.", "Finance",10,5]
- ],people:[["Shop assistant","Looking for anything today?",["Just browsing.","Show me what's new."]]]}
+ Shop:{icon:"🏬",desc:"Browse real-world items and compare prices with your wallet.",actions:[
+ ["Browse the shop","Check out items and prices.",null,0,0],
+ ["Review your budget","Check your available money.","Finance",5,0]
+ ],people:[["Shop assistant","Looking for anything today?",["Just browsing.","I'm comparing prices."]]]}
 };
-function save(){localStorage.setItem("lifeRPGsave",JSON.stringify(game));render()}
-function levelXP(){return game.level*100}
-function gainXP(n){game.xp+=n;while(game.xp>=levelXP()){game.xp-=levelXP();game.level++;game.coins+=25;game.event="LEVEL UP! You reached level "+game.level+" and earned 25 bonus coins."}}
+function save(){try{localStorage.setItem("lifeRPG2save",JSON.stringify(game))}catch(e){alert("Your browser storage is full. Export your save and remove some photos or data.")}render()}
+function fmt(n){return "$"+Number(n||0).toFixed(2)}
+function needed(){return game.level*100}
+function gainXP(n){game.xp+=n;while(game.xp>=needed()){game.xp-=needed();game.level++;game.coins+=25;game.event="LEVEL UP! You reached level "+game.level+" and earned 25 bonus game coins."}}
 function render(){
  document.getElementById("playerName").textContent=game.name;
- document.getElementById("coins").textContent=game.coins;
+ document.getElementById("coins").textContent=game.coins+" coins";
  document.getElementById("level").textContent="LEVEL "+game.level+" · "+(game.level<3?"BEGINNER":game.level<6?"RISING":game.level<10?"ADVANCED":"ELITE");
- document.getElementById("xpText").textContent=game.xp+" / "+levelXP()+" XP";
- document.getElementById("xpFill").style.width=(game.xp/levelXP()*100)+"%";
- document.getElementById("locationLabel").textContent="Currently at "+game.location;
+ document.getElementById("where").textContent="Currently at "+game.location;
+ document.getElementById("xpText").textContent=game.xp+" / "+needed()+" XP";
+ document.getElementById("xpFill").style.width=(game.xp/needed()*100)+"%";
  document.getElementById("dayLabel").textContent="DAY "+game.day+" · "+["MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY","SUNDAY"][game.weekday];
- document.getElementById("eventText").textContent=game.event;
- document.getElementById("stats").innerHTML=Object.entries(game.stats).map(([k,v])=>`<div class="stat"><div class="statrow"><b>${k}</b><span>${v}/10</span></div><div class="track"><i style="width:${v*10}%"></i></div></div>`).join("");
- document.getElementById("map").innerHTML=Object.entries(places).map(([name,p])=>`<button class="place ${game.location===name?'current':''}" onclick="travel('${name}')"><span>${p.icon}</span><strong>${name}</strong><small>${game.location===name?'Current location':'Travel here'}</small></button>`).join("");
- renderActivity();renderQuests();renderInventory();
+ document.getElementById("event").textContent=game.event;
+ document.getElementById("sceneName").textContent=places[game.location].icon+" "+game.location;
+ document.getElementById("sceneClock").textContent=game.hour<12?"Morning":game.hour<17?"Afternoon":"Evening";
+ document.getElementById("caption").textContent=places[game.location].desc;
+ const scene=document.getElementById("scene");
+ scene.className="scene "+({Home:"home",School:"school",Gym:"gym",Park:"park",Library:"library",Shop:"shop"}[game.location]||"home");
+ document.getElementById("tree").classList.toggle("hidden",game.location!=="Park");
+ document.getElementById("tree2").classList.toggle("hidden",game.location!=="Park");
+ document.getElementById("avatar").innerHTML=game.photo?'<img src="'+game.photo+'" alt="Your character">':"🧑";
+ document.getElementById("stats").innerHTML=Object.entries(game.stats).map(([k,v])=>`<div class="stat"><div class="statrow"><b>${k}</b><span>${Number(v).toFixed(1)}/10</span></div><div class="track" style="margin-top:7px"><i style="width:${v*10}%"></i></div></div>`).join("");
+ document.getElementById("map").innerHTML=Object.entries(places).map(([n,p])=>`<button class="place ${game.location===n?"current":""}" onclick="travel('${n}')"><span>${p.icon}</span><strong>${n}</strong><small class="muted">${game.location===n?"Your location":"Travel here"}</small></button>`).join("");
+ document.getElementById("quickActions").innerHTML=places[game.location].actions.slice(0,3).map((a,i)=>`<button onclick="doAction(${i})">${a[0]}</button>`).join("");
+ renderActivity();renderQuests();renderMoney();renderShop();renderProfile();
 }
-function travel(name){
- game.location=name;game.event="You traveled to "+name+". What will you do here?";
- showPage("activityPage",document.querySelectorAll(".tabs button")[1]);save()
+function page(id,btn){
+ document.querySelectorAll("#worldPage,#activityPage,#questsPage,#moneyPage,#shopPage,#profilePage").forEach(x=>x.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ if(id==="activityPage")renderActivity();
+}
+function travel(n){
+ game.location=n;game.hour=Math.min(22,game.hour+1);game.event="You traveled to "+n+". Explore and decide what to do.";
+ save();page("activityPage",document.querySelectorAll(".tabs button")[1]);
 }
 function renderActivity(){
- let p=places[game.location]||places.Home;
+ let p=places[game.location];
  document.getElementById("placeTitle").textContent=p.icon+" "+game.location;
- document.getElementById("placeDescription").textContent=p.desc;
- document.getElementById("actions").innerHTML=p.actions.map((a,i)=>`<button class="action" onclick="doAction(${i})"><strong>${a[0]}</strong><small>${a[1]}</small></button>`).join("");
- document.getElementById("people").innerHTML=p.people.map((person,i)=>`<div class="item"><div><b>${person[0]}</b><div class="muted">${person[1]}</div></div><button onclick="talk(${i})">Talk</button></div>`).join("");
+ document.getElementById("placeDesc").textContent=p.desc;
+ document.getElementById("actions").innerHTML=p.actions.map((a,i)=>`<button onclick="doAction(${i})"><b>${a[0]}</b><br><small class="muted">${a[1]}</small></button>`).join("");
+ document.getElementById("people").innerHTML=p.people.map((x,i)=>`<div class="item row"><div><b>${x[0]}</b><div class="muted">${x[1]}</div></div><button onclick="talk(${i})">Talk</button></div>`).join("");
 }
 function doAction(i){
  let a=places[game.location].actions[i];
- if(a[2]){game.stats[a[2]]=Math.min(10,game.stats[a[2]]+0.1)}
+ if(a[2])game.stats[a[2]]=Math.min(10,game.stats[a[2]]+.1);
  if(a[3])gainXP(a[3]);
- game.coins+=a[4];
- game.event=a[0]+" completed. "+(a[3]?"You earned "+a[3]+" XP.":"You took some time for yourself.");
- document.getElementById("actionNotice").textContent=game.event;
- save()
+ game.coins+=a[4];game.hour=Math.min(23,game.hour+1);
+ game.event=a[0]+" completed. "+(a[3]?"You earned "+a[3]+" XP.":"You took time for yourself.");
+ document.getElementById("actionNotice").textContent=game.event;save()
 }
 function talk(i){
  let p=places[game.location].people[i];
- let choice=prompt(p[0]+": "+p[1]+"\n\n"+p[2].map((x,j)=>(j+1)+". "+x).join("\n")+"\n\nChoose 1, 2 or 3:");
- if(!choice)return;
- game.event="You talked with "+p[0]+".";
- game.stats.Social=Math.min(10,game.stats.Social+0.1);
- gainXP(5);save()
+ let v=prompt(p[0]+": "+p[1]+"\n\n"+p[2].map((x,j)=>(j+1)+". "+x).join("\n")+"\n\nChoose 1, 2 or 3:");
+ if(!v||!p[2][Number(v)-1])return;
+ game.stats.Social=Math.min(10,game.stats.Social+.1);gainXP(5);
+ game.event="You talked with "+p[0]+". "+p[2][Number(v)-1];save()
 }
 function renderQuests(){
- document.getElementById("quests").innerHTML=game.quests.map((q,i)=>`<div class="quest"><div><b>${q.name}</b><div class="reward">${q.done?"Completed":"+"+q.xp+" XP · +"+q.coins+" coins"}</div></div><button ${q.done?"disabled":""} onclick="completeQuest(${i})">${q.done?"✓ Done":"Complete"}</button></div>`).join("");
+ document.getElementById("quests").innerHTML=game.quests.map((q,i)=>`<div class="quest"><div><b>${q.name}</b><div class="muted">${q.done?"Completed":"+"+q.xp+" XP · +"+q.coins+" game coins"}</div></div><button ${q.done?"disabled":""} onclick="completeQuest(${i})">${q.done?"✓ Done":"Complete"}</button></div>`).join("");
 }
 function completeQuest(i){
  let q=game.quests[i];if(q.done)return;
@@ -214,51 +293,85 @@ function completeQuest(i){
 }
 function addQuest(){
  let v=document.getElementById("questInput").value.trim();if(!v)return;
- game.quests.push({name:v,done:false,xp:20,coins:10});
- document.getElementById("questInput").value="";save()
+ game.quests.push({name:v,done:false,xp:20,coins:10});document.getElementById("questInput").value="";save()
 }
-const shop=[["Fresh outfit","A new look for your character.",30],["Room decoration","Personalize your home base.",40],["Cool profile frame","A cosmetic profile upgrade.",50],["Study desk upgrade","A more inspiring study space.",60],["Adventure badge","A special collection item.",75]];
-function renderInventory(){
- document.getElementById("inventory").innerHTML="<h3>Your items</h3>"+(game.inventory.length?game.inventory.map(x=>"<div class='item'>"+x+" <span class='reward'>Owned</span></div>").join(""):"<div class='muted'>You haven't collected anything yet.</div>")+"<h3 style='margin-top:20px'>Shop</h3>"+shop.map((x,i)=>`<div class="item"><div><b>${x[0]}</b><div class="muted">${x[1]}</div><small>${x[2]} coins</small></div><button onclick="buy(${i})" ${game.inventory.includes(x[0])?"disabled":""}>${game.inventory.includes(x[0])?"Owned":"Buy"}</button></div>`).join("");
+function renderMoney(){
+ document.getElementById("balance").textContent=fmt(game.balance);
+ document.getElementById("shopBalance").textContent=fmt(game.balance);
+ document.getElementById("income").textContent=fmt(game.income);
+ document.getElementById("spent").textContent=fmt(game.spent);
+ document.getElementById("moneyHistory").innerHTML=game.moneyHistory.length?game.moneyHistory.slice().reverse().map(t=>`<div class="item row"><div><b>${t.reason}</b><div class="muted">${t.date}</div></div><b style="color:${t.type==="in"?"var(--green)":"#ff9b83"}">${t.type==="in"?"+":"-"}${fmt(t.amount)}</b></div>`).join(""):"No transactions yet.";
 }
-function buy(i){
- let x=shop[i];if(game.coins<x[2]){alert("Not enough coins yet. Complete quests to earn more.");return}
- if(game.inventory.includes(x[0]))return;
- game.coins-=x[2];game.inventory.push(x[0]);game.event="You purchased "+x[0]+"!";save()
+function setBalance(){
+ let n=Number(document.getElementById("balanceInput").value);
+ if(!Number.isFinite(n)||n<0){alert("Enter a valid balance.");return}
+ game.balance=Number(n.toFixed(2));
+ game.moneyHistory.push({type:"set",amount:n,reason:"Balance updated manually",date:"Day "+game.day});
+ document.getElementById("moneyNotice").textContent="Your wallet balance was updated.";
+ document.getElementById("balanceInput").value="";save()
 }
-function showPage(id,btn){
- document.querySelectorAll("#homePage,#activityPage,#questsPage,#inventoryPage,#profilePage").forEach(x=>x.classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
- document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));
- if(btn)btn.classList.add("active");
- if(id==="activityPage")renderActivity()
+function moveMoney(){
+ let n=Number(document.getElementById("moneyAmount").value),type=document.getElementById("moneyType").value,reason=document.getElementById("moneyReason").value.trim()|| (type==="in"?"Money received":"Purchase");
+ if(!Number.isFinite(n)||n<=0){alert("Enter a valid amount.");return}
+ if(type==="out"&&n>game.balance){alert("That is more than your current wallet balance.");return}
+ if(type==="in"){game.balance+=n;game.income+=n}else{game.balance-=n;game.spent+=n}
+ game.balance=Number(game.balance.toFixed(2));
+ game.moneyHistory.push({type,amount:n,reason,date:"Day "+game.day});
+ document.getElementById("moneyAmount").value="";document.getElementById("moneyReason").value="";save()
+}
+function renderShop(){
+ document.getElementById("products").innerHTML=game.products.map((p,i)=>{
+ let affordable=game.balance>=p.price,owned=!!p.owned;
+ return `<div class="item"><div class="row"><div><b>${p.name}</b><div class="muted">${p.note||"Your item"}</div><b>${fmt(p.price)}</b></div><span class="tag">${owned?"Recorded":affordable?"Affordable":"Out of budget"}</span></div><button style="width:100%;margin-top:8px" ${!affordable||owned?"disabled":""} onclick="recordPurchase(${i})">${owned?"Recorded as purchased":affordable?"Record purchase":"Not enough money"}</button><button class="danger" style="margin-top:6px;width:100%" onclick="removeProduct(${i})">Remove item</button></div>`
+ }).join("")||'<div class="muted">No items yet. Add something you want to buy.</div>';
+ document.getElementById("goals").innerHTML=game.goals.map((g,i)=>`<div class="item"><div class="row"><b>${g.name}</b><b>${fmt(g.saved)} / ${fmt(g.target)}</b></div><div class="track" style="margin:8px 0"><i style="width:${Math.min(100,g.saved/g.target*100)}%"></i></div><button onclick="addToGoal(${i})">Add savings</button></div>`).join("")||'<div class="muted">No savings goals yet.</div>';
+}
+function addProduct(){
+ let name=document.getElementById("productName").value.trim(),price=Number(document.getElementById("productPrice").value),note=document.getElementById("productNote").value.trim();
+ if(!name||!Number.isFinite(price)||price<=0){alert("Enter an item name and valid price.");return}
+ game.products.push({name,price,note,owned:false});
+ document.getElementById("productName").value="";document.getElementById("productPrice").value="";document.getElementById("productNote").value="";save()
+}
+function removeProduct(i){game.products.splice(i,1);save()}
+function recordPurchase(i){
+ let p=game.products[i];if(p.owned||game.balance<p.price)return;
+ if(!confirm("Record that you bought "+p.name+" for "+fmt(p.price)+"? This only updates your Life-RPG wallet; it does not make a real purchase."))return;
+ game.balance=Number((game.balance-p.price).toFixed(2));game.spent+=p.price;p.owned=true;
+ game.moneyHistory.push({type:"out",amount:p.price,reason:"Bought "+p.name,date:"Day "+game.day});
+ game.event="Purchase recorded: "+p.name;save()
+}
+function addGoal(){
+ let name=document.getElementById("goalName").value.trim(),target=Number(document.getElementById("goalPrice").value);
+ if(!name||!Number.isFinite(target)||target<=0){alert("Enter a goal and target amount.");return}
+ game.goals.push({name,target,saved:0});document.getElementById("goalName").value="";document.getElementById("goalPrice").value="";save()
+}
+function addToGoal(i){
+ let g=game.goals[i],v=Number(prompt("How much of your existing money are you setting aside for "+g.name+"?"));
+ if(!Number.isFinite(v)||v<=0||v>game.balance)return alert("Enter an amount within your available balance.");
+ game.balance-=v;g.saved+=v;game.moneyHistory.push({type:"out",amount:v,reason:"Set aside for "+g.name,date:"Day "+game.day});save()
 }
 function saveName(){let n=document.getElementById("nameInput").value.trim();if(n){game.name=n;save()}}
-function logProgress(){
- let type=document.getElementById("logType").value;
- let description=document.getElementById("logText").value.trim();if(!description){alert("Describe what you worked on first.");return}
- game.logs.push({day:game.day,type,description});
- game.stats[type]=Math.min(10,game.stats[type]+0.1);
- gainXP(15);game.coins+=5;game.event="Progress logged: "+description;
- document.getElementById("logText").value="";
- document.getElementById("logNotice").textContent="Saved! +15 XP and 5 coins.";
- save()
+function uploadPhoto(e){
+ let f=e.target.files[0];if(!f)return;
+ if(f.size>1800000){alert("Choose a photo under 1.8 MB so it can fit in your browser save.");return}
+ let r=new FileReader();r.onload=()=>{game.photo=r.result;save()};r.readAsDataURL(f)
+}
+function renderProfile(){
+ document.getElementById("logs").innerHTML=game.logs.length?game.logs.slice().reverse().map(x=>`<div class="item"><b>${x.type}</b><div class="muted">Day ${x.day} · ${x.description}</div></div>`).join(""):'<div class="muted">No progress logged yet.</div>';
 }
 function nextDay(){
- game.day++;game.weekday=(game.weekday+1)%7;game.location="Home";
- game.quests.forEach(q=>{if(q.name.startsWith("Daily:"))q.done=false});
- game.event="A new day begins. New opportunities are waiting.";
+ game.day++;game.weekday=(game.weekday+1)%7;game.hour=9;game.location="Home";
  game.quests.unshift({name:"Daily: Make progress on one goal",done:false,xp:20,coins:10});
- save();showPage("homePage",document.querySelectorAll(".tabs button")[0])
+ game.event="A new day begins. New opportunities are waiting.";
+ save();page("worldPage",document.querySelectorAll(".tabs button")[0])
 }
 function exportSave(){
- let data=JSON.stringify(game,null,2);
- let blob=new Blob([data],{type:"application/json"});
+ let blob=new Blob([JSON.stringify(game,null,2)],{type:"application/json"});
  let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="life-rpg-save.json";a.click();URL.revokeObjectURL(a.href)
 }
 function resetGame(){
- if(confirm("Reset all your Life-RPG progress? This cannot be undone.")){
- localStorage.removeItem("lifeRPGsave");game=JSON.parse(JSON.stringify(defaultGame));save();showPage("homePage",document.querySelectorAll(".tabs button")[0])
+ if(confirm("Reset all Life-RPG progress? Export a backup first if you want to keep it.")){
+ localStorage.removeItem("lifeRPG2save");game=structuredClone(fresh);save();page("worldPage",document.querySelectorAll(".tabs button")[0])
  }
 }
 render();
