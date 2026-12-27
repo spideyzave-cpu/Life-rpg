@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a10">
+<title>LIFE RPG</title>
+<style>
+:root{--bg:#090a10;--panel:#141722;--line:#292e3b;--orange:#ff793d;--text:#f5f5f7;--muted:#9299aa;--green:#50dda0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,sans-serif}
+.app{max-width:900px;margin:auto;padding:20px 16px 90px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.brand{font-size:20px;font-weight:900;letter-spacing:2px}.brand span{color:var(--orange)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:13px}
+h1{font-size:34px;margin:4px 0}h2{font-size:19px;margin:0 0 15px}
+small,.muted{color:var(--muted)}
+.level{font-size:35px;font-weight:900;color:var(--orange)}
+.progress{height:9px;background:#292e3b;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress div{height:100%;background:var(--orange);width:0}
+button{background:var(--orange);color:#160d08;border:0;padding:11px 14px;border-radius:11px;font-weight:800;cursor:pointer}
+button.secondary{background:#252b38;color:white;border:1px solid #3a4252}
+input,select{background:#0b0e15;color:white;border:1px solid var(--line);padding:11px;border-radius:10px;max-width:100%}
+input[type=range]{padding:0;accent-color:var(--orange);width:100%}
+.tabs{display:flex;gap:7px;overflow-x:auto;margin:15px 0}
+.tabs button{background:#171c27;color:#aaa;white-space:nowrap}
+.tabs button.active{background:#422719;color:#ffb18a;border:1px solid var(--orange)}
+.page{display:none}.page.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#0d111a;border:1px solid var(--line);padding:13px;border-radius:13px}
+.stat strong{display:block;margin-bottom:8px}
+.stat b{float:right;color:var(--orange)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.quest input{width:20px;height:20px;accent-color:var(--orange)}
+.field{display:flex;flex-direction:column;gap:7px;margin:12px 0}
+.field input,.field select{width:100%}
+.avatar{width:90px;height:110px;object-fit:cover;border-radius:13px;background:#252b38}
+.hero{display:flex;gap:16px;align-items:center}
+.xp{color:var(--orange);font-weight:bold}
+.notice{background:#2a2018;padding:12px;border-radius:12px;color:#eac3a7;font-size:12px;margin-top:12px}
+@media(max-width:450px){.grid{grid-template-columns:1fr}.hero{align-items:flex-start}.avatar{width:75px;height:95px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<div class="brand">LIFE<span> RPG</span></div>
+<small id="date">DAY 1</small>
+</header>
+
+<div class="card">
+<div class="hero">
+<img id="portrait" class="avatar" alt="Character portrait">
+<div>
+<small>YOUR CHARACTER</small>
+<h1 id="player">Zavior</h1>
+<div class="level">LEVEL <span id="level">1</span></div>
+<div><span id="xp">0</span> / <span id="needed">100</span> XP</div>
+<div class="progress"><div id="bar"></div></div>
+<label><small>Change character photo</small><br>
+<input type="file" accept="image/*" onchange="photo(event)">
+</label>
+</div>
+</div>
+</div>
+
+<div class="grid">
+<div class="card"><small>AVERAGE STATS</small><h1 id="average">0.0</h1><small>OUT OF 10</small></div>
+<div class="card"><small>QUESTS COMPLETED</small><h1 id="completed">0</h1><small>ACHIEVEMENTS EARNED</small></div>
+</div>
+
+<nav class="tabs">
+<button class="active" onclick="page('home',this)">Overview</button>
+<button onclick="page('stats',this)">Stats</button>
+<button onclick="page('school',this)">Academics</button>
+<button onclick="page('fitness',this)">Fitness</button>
+<button onclick="page('quests',this)">Quests</button>
+<button onclick="page('settings',this)">Settings</button>
+</nav>
+
+<section id="home" class="page active">
+<div class="card">
+<h2>Character attributes</h2>
+<div id="summary" class="grid"></div>
+</div>
+<div class="card">
+<h2>Current quests</h2>
+<div id="preview"></div>
+</div>
+<div class="card">
+<h2>Recent activity</h2>
+<div id="recent" class="muted">No activity yet.</div>
+</div>
+</section>
+
+<section id="stats" class="page">
+<div class="card">
+<h2>Character stats · /10</h2>
+<p class="muted">Update ratings using real evidence and progress.</p>
+<div id="stats"></div>
+</div>
+</section>
+
+<section id="school" class="page">
+<div class="card">
+<h2>Academic tracker</h2>
+<p class="muted">Track your actual school grades.</p>
+<div id="subjects"></div>
+<div class="field"><label>Subject</label><input id="subject" placeholder="e.g. Mathematics"></div>
+<div class="field"><label>Grade</label><select id="grade"><option>A</option><option>B</option><option>C</option><option>D</option><option>F</option></select></div>
+<button onclick="addSubject()">Add subject</button>
+<h2 style="margin-top:22px">Overall grade average</h2>
+<h1 id="gradeAverage">—</h1>
+</div>
+</section>
+
+<section id="fitness" class="page">
+<div class="grid">
+<div class="card"><small>WORKOUTS</small><h1 id="workouts">0</h1></div>
+<div class="card"><small>ACTIVE MINUTES</small><h1 id="minutes">0</h1></div>
+</div>
+<div class="card">
+<h2>Log an activity</h2>
+<div class="field"><label>Activity</label><input id="activity" placeholder="Workout, basketball, walking..."></div>
+<div class="field"><label>Duration in minutes</label><input id="duration" type="number" min="1" placeholder="30"></div>
+<button onclick="logWorkout()">Save activity · +20 XP</button>
+</div>
+<div class="card"><h2>Activity history</h2><div id="workoutHistory"></div></div>
+<p class="muted">Remember that rest and recovery are part of fitness progress. Never train through pain.</p>
+</section>
+
+<section id="quests" class="page">
+<div class="card">
+<h2>Quest board</h2>
+<div id="questList"></div>
+</div>
+<div class="card">
+<h2>Create a quest</h2>
+<div class="field"><label>Quest name</label><input id="questName" placeholder="Complete homework"></div>
+<div class="field"><label>Category</label>
+<select id="category"><option>Academics</option><option>Fitness</option><option>Intelligence</option><option>Discipline</option><option>Social</option><option>Personal</option></select></div>
+<div class="field"><label>XP reward</label><input id="reward" type="number" min="5" max="50" value="15"></div>
+<button onclick="addQuest()">Create quest</button>
+</div>
+</section>
+
+<section id="settings" class="page">
+<div class="card">
+<h2>Character settings</h2>
+<div class="field"><label>Player name</label><input id="newName" placeholder="Character name"></div>
+<button onclick="changeName()">Save name</button>
+</div>
+<div class="card">
+<h2>Save data</h2>
+<p class="muted">Your progress saves in this browser on this device.</p>
+<button class="secondary" onclick="backup()">Export backup</button>
+<button class="secondary" onclick="document.getElementById('restore').click()">Import backup</button>
+<input hidden type="file" id="restore" accept=".json" onchange="restore(event)">
+</div>
+<div class="card">
+<h2>Reset game</h2>
+<button onclick="reset()" style="background:#6c2933;color:white">Reset all progress</button>
+</div>
+</section>
+
+<div class="notice">LIFE RPG · Your progress is earned through real-life actions. Stats are self-assessments, not measures of personal worth.</div>
+</div>
+
+<script>
+const defaults={
+name:"Zavior",level:1,xp:0,photo:"",
+stats:{
+Fitness:0,Strength:0,Endurance:0,
+Intelligence:0,Academics:0,Social:0,
+Discipline:0,Confidence:0,Style:0,
+"Financial skills":0
+},
+subjects:[{name:"Overall school performance",grade:"A"}],
+quests:[
+{name:"Complete a school task",xp:15,category:"Academics",done:false},
+{name:"Do something active",xp:15,category:"Fitness",done:false},
+{name:"Learn something new",xp:15,category:"Intelligence",done:false},
+{name:"Prepare for tomorrow",xp:10,category:"Discipline",done:false}
+],
+history:[],workouts:[]
+};
+let d;
+try{d={...defaults,...JSON.parse(localStorage.getItem("lifeRPG")||"{}")}}
+catch(e){d={...defaults}}
+function save(){localStorage.setItem("lifeRPG",JSON.stringify(d));render()}
+function page(id,btn){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");render();
+}
+function xp(n,reason){
+d.xp+=n;
+while(d.xp>=d.level*100){
+d.xp-=d.level*100;d.level++;
+d.history.unshift("Reached level "+d.level);
+}
+d.history.unshift(reason+" (+"+n+" XP)");
+}
+function changeStat(name,value){d.stats[name]=Number(value);save()}
+function addQuest(){
+let name=document.getElementById("questName").value.trim();
+if(!name)return alert("Enter a quest name.");
+let reward=Math.max(5,Math.min(50,Number(document.getElementById("reward").value)||15));
+d.quests.push({name,xp:reward,category:document.getElementById("category").value,done:false});
+document.getElementById("questName").value="";save();
+}
+function completeQuest(i,checked){
+let q=d.quests[i];
+if(checked&&!q.done){q.done=true;xp(q.xp,"Completed "+q.name)}
+else if(!checked&&q.done){q.done=false}
+save();
+}
+function addSubject(){
+let name=document.getElementById("subject").value.trim();
+if(!name)return;
+d.subjects.push({name,grade:document.getElementById("grade").value});
+document.getElementById("subject").value="";save();
+}
+function updateGrade(i,g){d.subjects[i].grade=g;save()}
+function logWorkout(){
+let name=document.getElementById("activity").value.trim();
+let minutes=Number(document.getElementById("duration").value);
+if(!name||minutes<1)return alert("Enter an activity and duration.");
+d.workouts.push({name,minutes,date:new Date().toLocaleDateString()});
+xp(20,"Logged "+name);
+document.getElementById("activity").value="";
+document.getElementById("duration").value="";save();
+}
+function photo(e){
+let f=e.target.files[0];if(!f)return;
+if(f.size>2500000)return alert("Choose a photo under 2.5 MB.");
+let r=new FileReader();r.onload=()=>{d.photo=r.result;save()};r.readAsDataURL(f);
+}
+function changeName(){
+let n=document.getElementById("newName").value.trim();
+if(n){d.name=n;save()}
+}
+function backup(){
+let a=document.createElement("a");
+a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:"application/json"}));
+a.download="life-rpg-backup.json";a.click();
+}
+function restore(e){
+let f=e.target.files[0];if(!f)return;
+let r=new FileReader();r.onload=()=>{
+try{let x=JSON.parse(r.result);if(!x.stats||!x.quests)throw Error();d={...defaults,...x};save();alert("Backup restored")}
+catch(err){alert("Invalid backup file")}
+};r.readAsText(f);
+}
+function reset(){
+if(confirm("Delete all saved progress?")){
+localStorage.removeItem("lifeRPG");d=JSON.parse(JSON.stringify(defaults));save();
+}
+}
+function render(){
+document.getElementById("player").textContent=d.name;
+document.getElementById("level").textContent=d.level;
+document.getElementById("xp").textContent=d.xp;
+document.getElementById("needed").textContent=d.level*100;
+document.getElementById("bar").style.width=(d.xp/(d.level*100)*100)+"%";
+document.getElementById("portrait").src=d.photo||"";
+let values=Object.values(d.stats);
+let avg=values.reduce((a,b)=>a+b,0)/values.length;
+document.getElementById("average").textContent=avg.toFixed(1);
+document.getElementById("completed").textContent=d.quests.filter(q=>q.done).length;
+document.getElementById("date").textContent="DAY "+(Math.max(1,Math.floor((Date.now()-new Date("2026-12-26").getTime())/86400000)+1));
+document.getElementById("stats").innerHTML=Object.entries(d.stats).map(([n,v])=>`
+<div class="stat"><strong>${n}<b>${v}/10</b></strong>
+<input type="range" min="0" max="10" value="${v}" oninput="changeStat('${n}',this.value)"></div>`).join("");
+document.getElementById("summary").innerHTML=Object.entries(d.stats).slice(0,6).map(([n,v])=>`
+<div class="stat"><strong>${n}</strong><b>${v}/10</b><div class="progress"><div style="width:${v*10}%"></div></div></div>`).join("");
+document.getElementById("subjects").innerHTML=d.subjects.map((s,i)=>`
+<div class="row"><span>${s.name}</span>
+<select onchange="updateGrade(${i},this.value)">
+${["A","B","C","D","F"].map(g=>`<option ${g===s.grade?"selected":""}>${g}</option>`).join("")}
+</select></div>`).join("");
+let points={A:4,B:3,C:2,D:1,F:0};
+let ga=d.subjects.length?d.subjects.reduce((a,s)=>a+points[s.grade],0)/d.subjects.length:0;
+document.getElementById("gradeAverage").textContent=d.subjects.length?ga.toFixed(2)+"/4":"—";
+document.getElementById("questList").innerHTML=d.quests.map((q,i)=>`
+<div class="row quest"><input type="checkbox" ${q.done?"checked":""} onchange="completeQuest(${i},this.checked)">
+<span style="flex:1">${q.name}<br><small>${q.category}</small></span>
+<strong class="xp">${q.done?"DONE":"+"+q.xp+" XP"}</strong></div>`).join("");
+document.getElementById("preview").innerHTML=d.quests.filter(q=>!q.done).slice(0,3).map(q=>`<div class="row"><span>${q.name}</span><b class="xp">+${q.xp} XP</b></div>`).join("")||"All quests completed!";
+document.getElementById("recent").innerHTML=d.history.slice(0,5).map(x=>"<div class='row'>"+x+"</div>").join("")||"No activity yet.";
+document.getElementById("workouts").textContent=d.workouts.length;
+document.getElementById("minutes").textContent=d.workouts.reduce((a,w)=>a+w.minutes,0);
+document.getElementById("workoutHistory").innerHTML=d.workouts.slice().reverse().map(w=>`<div class="row">${w.name}<small>${w.minutes} min · ${w.date}</small></div>`).join("")||"No activities logged yet.";
+}
+render();
+</script>
+</body>
+</html>
