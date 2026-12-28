@@ -3,630 +3,538 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090a10">
-<title>Life RPG</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080a10">
+<title>Life-RPG 6.0</title>
 <style>
 :root{
- --bg:#090a10;--panel:#12151e;--panel2:#191d29;--line:#292e3c;
- --orange:#ff7138;--orange2:#ff9b56;--text:#f5f6fa;
- --muted:#9299aa;--green:#49d69b;--red:#ff6474;
+ --bg:#080a10;--panel:#111722;--panel2:#192231;--line:#303b4d;
+ --orange:#ff783d;--gold:#ffbd76;--green:#50dda0;
+ --red:#ff6474;--text:#f5f6fa;--muted:#929bad;
 }
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- padding-bottom:100px;
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:100px}
 button,input,select{font:inherit}
 button{cursor:pointer}
 button:disabled{opacity:.45;cursor:default}
-.topbar{
- height:65px;padding:0 20px;display:flex;align-items:center;
- justify-content:space-between;border-bottom:1px solid var(--line);
- position:sticky;top:0;background:#090a10ed;backdrop-filter:blur(14px);
- z-index:10;
+.top-hud{
+ position:sticky;top:0;z-index:20;background:#090c13f2;
+ border-bottom:1px solid var(--line);backdrop-filter:blur(18px);
+ padding:10px 14px;
 }
-.logo{font-size:20px;font-weight:950;letter-spacing:1px}
+.hud-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-weight:1000;letter-spacing:1.5px;font-size:19px}
 .logo span{color:var(--orange)}
-.level-pill,.pill{
- background:#25202a;border:1px solid #573b31;color:var(--orange2);
- border-radius:30px;padding:7px 12px;font-size:11px;font-weight:900;
- letter-spacing:.7px;
-}
-main{max-width:1050px;margin:auto;padding:22px 16px}
-.page{display:none;animation:fade .2s ease}
+.hud-level{font-size:11px;font-weight:900;color:var(--gold);letter-spacing:1px}
+.hud-stats{display:flex;gap:8px;margin-top:10px}
+.hud-chip{flex:1;background:#151c28;border:1px solid #30394a;border-radius:9px;padding:7px 9px;min-width:0}
+.hud-chip small{display:block;color:var(--muted);font-size:9px;letter-spacing:1px;font-weight:900}
+.hud-chip strong{display:block;font-size:14px;margin-top:3px;white-space:nowrap}
+.xp-track{height:5px;background:#2a3240;border-radius:20px;margin-top:9px;overflow:hidden}
+.xp-track i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--gold));width:0%}
+main{max-width:1100px;margin:auto;padding:15px}
+.page{display:none;animation:enter .2s ease}
 .page.active{display:block}
-@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
-h1{font-size:clamp(29px,6vw,43px);margin:7px 0 10px;letter-spacing:-1.5px}
-h2{font-size:20px;margin:0 0 12px}
-h3{font-size:16px;margin:0 0 8px}
-p{color:var(--muted);line-height:1.55}
-.small{font-size:12px;color:var(--muted);line-height:1.5}
-.muted{color:var(--muted)}
-.hero-label{font-size:10px;font-weight:950;letter-spacing:2px;color:var(--orange)}
-.panel{
- background:linear-gradient(145deg,#171b26,#10131b);
- border:1px solid var(--line);border-radius:18px;padding:17px;margin:13px 0;
-}
-.hero{
- min-height:365px;position:relative;overflow:hidden;border-radius:23px;
- border:1px solid #34303a;
+@keyframes enter{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(27px,6vw,42px);line-height:1.04;margin:8px 0}
+h2{font-size:19px;margin:0 0 12px}
+h3{font-size:15px;margin:0 0 7px}
+p{color:var(--muted);line-height:1.5}
+.small{font-size:11px;color:var(--muted);line-height:1.5}
+.eyebrow{font-size:10px;font-weight:950;letter-spacing:2px;color:var(--orange)}
+.panel{background:linear-gradient(145deg,#17202e,#10151f);border:1px solid var(--line);border-radius:15px;padding:15px;margin:12px 0}
+.game-scene{
+ min-height:410px;position:relative;overflow:hidden;border-radius:20px;
+ border:1px solid #414453;
  background:
- radial-gradient(ellipse at 75% 10%,#713c2b66,transparent 40%),
- linear-gradient(130deg,#25212b,#10141f 55%,#251b1b);
- display:flex;align-items:stretch;
+ radial-gradient(ellipse at 78% 25%,#d16b3d30,transparent 34%),
+ linear-gradient(180deg,#182b3a 0%,#29333b 48%,#171b23 49%,#0b1018 100%);
 }
-.hero:before{
- content:"";position:absolute;inset:0;opacity:.16;
- background-image:linear-gradient(90deg,transparent 49%,#fff 50%,transparent 51%),
- linear-gradient(transparent 49%,#fff 50%,transparent 51%);
- background-size:55px 55px;mask-image:linear-gradient(90deg,transparent,#000);
+.scene-sky{position:absolute;inset:0 0 34%}
+.city{
+ position:absolute;bottom:0;left:0;right:0;height:47%;
+ display:flex;align-items:flex-end;gap:4px;opacity:.75;
 }
-.hero-copy{position:relative;z-index:2;padding:27px;max-width:58%;display:flex;flex-direction:column;justify-content:center}
-.hero-copy h1{font-size:clamp(28px,6vw,48px);line-height:1.03}
-.hero-copy p{max-width:340px}
-.character-stage{
- position:absolute;right:0;bottom:0;width:45%;height:100%;
+.building{flex:1;background:linear-gradient(180deg,#222b38,#111722);border-top:2px solid #566070;position:relative}
+.building:after{
+ content:"";position:absolute;inset:10px 7px;
+ background:repeating-linear-gradient(90deg,transparent 0 12px,#d49b5b55 13px 17px);
+ background-size:100% 24px;
+}
+.ground{
+ position:absolute;bottom:0;left:0;right:0;height:36%;
+ background:linear-gradient(170deg,#323640,#111722 65%);
+ clip-path:polygon(0 12%,100% 0,100% 100%,0 100%);
+}
+.ground:after{
+ content:"";position:absolute;inset:0;
+ background:repeating-linear-gradient(170deg,transparent 0 45px,#6e758455 46px 48px);
+}
+.scene-glow{position:absolute;width:200px;height:200px;border-radius:50%;background:#ff9b5530;filter:blur(55px);right:10%;top:5%}
+.scene-character{
+ position:absolute;z-index:3;bottom:12%;right:8%;height:70%;width:47%;
  display:flex;align-items:flex-end;justify-content:center;
- background:linear-gradient(90deg,transparent,#0b0d1470);
 }
-.character-stage img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
-.silhouette{height:85%;width:100%;display:flex;align-items:flex-end;justify-content:center}
-.silhouette svg{height:90%;max-width:100%}
-.hero-bottom{
- position:absolute;left:0;right:0;bottom:0;height:75px;
- background:linear-gradient(transparent,#080a10dd);
- z-index:1;
+.scene-character img{height:100%;width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 18px #0008)}
+.silhouette{height:100%;display:flex;align-items:flex-end;justify-content:center}
+.silhouette svg{height:95%;max-width:100%}
+.scene-info{position:absolute;z-index:4;left:17px;right:17px;top:17px}
+.scene-info .eyebrow{color:var(--gold)}
+.scene-info h1{max-width:58%;font-size:clamp(27px,6vw,44px);text-shadow:0 2px 12px #0009}
+.scene-info p{max-width:55%;font-size:11px;color:#d4d8e1}
+.scene-bottom{
+ position:absolute;z-index:5;bottom:0;left:0;right:0;
+ padding:36px 16px 14px;background:linear-gradient(transparent,#080b12f5);
+ display:flex;justify-content:space-between;align-items:end;gap:10px;
 }
-.hero-location{position:absolute;left:20px;bottom:17px;z-index:3;font-size:11px;color:#d8dbe4}
-.hero-location strong{color:white}
-.xp-panel{margin-top:16px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.row-wrap{display:flex;gap:9px;flex-wrap:wrap}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.stat{
- background:#171b26;border:1px solid var(--line);border-radius:14px;padding:13px;
- min-width:0;
+.location-label{font-size:10px;color:#c3c9d4;letter-spacing:1px}
+.location-label strong{display:block;color:white;font-size:14px;margin-top:4px}
+.scene-time{text-align:right;font-size:11px;color:var(--gold);font-weight:900}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
+.menu-tile{
+ min-height:88px;border:1px solid #343e50;border-radius:13px;
+ background:linear-gradient(145deg,#1b2534,#10151e);
+ color:white;padding:12px 7px;text-align:left;
 }
-.stat-head{display:flex;justify-content:space-between;gap:5px;font-size:10px;color:var(--muted);font-weight:850;letter-spacing:.6px}
-.stat strong{display:block;font-size:25px;margin:8px 0}
-.bar{height:6px;background:#292e3c;border-radius:20px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--orange2));border-radius:20px}
-.primary,.secondary{
- border:0;border-radius:11px;padding:11px 15px;font-size:12px;font-weight:850;
-}
-.primary{background:linear-gradient(110deg,var(--orange),var(--orange2));color:#171016}
-.secondary{background:#252a38;color:#f3f4f8;border:1px solid #363c4d}
-.danger{color:#ff8390}
-.item{
- background:#151923;border:1px solid var(--line);border-radius:14px;
- padding:14px;margin:9px 0;
-}
-.item-title{font-weight:850;font-size:14px}
-.item-sub{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.5}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin:24px 0 10px}
+.menu-tile:active{transform:scale(.98)}
+.menu-icon{font-size:22px;display:block;margin-bottom:7px}
+.menu-title{font-size:11px;font-weight:950;letter-spacing:.5px}
+.menu-sub{font-size:9px;color:var(--muted);margin-top:3px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px}
 .section-head h2{margin:0}
-input,select{
- width:100%;background:#0d1018;border:1px solid #343a49;border-radius:10px;
- color:white;padding:12px;margin:6px 0 12px;outline:none;
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:#151d29;border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat-head{display:flex;justify-content:space-between;gap:5px;color:var(--muted);font-size:9px;font-weight:900;letter-spacing:.6px}
+.stat strong{display:block;font-size:24px;margin:7px 0}
+.bar{height:5px;background:#30394a;border-radius:20px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--gold))}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wrap{display:flex;gap:8px;flex-wrap:wrap}
+.primary,.secondary{
+ border:0;border-radius:9px;padding:11px 14px;font-size:11px;font-weight:950;
 }
+.primary{background:linear-gradient(110deg,var(--orange),var(--gold));color:#171016}
+.secondary{background:#252f40;color:white;border:1px solid #3c485d}
+.danger{color:#ff8491}
+.item{background:#151d29;border:1px solid var(--line);border-radius:12px;padding:13px;margin:9px 0}
+.item-title{font-size:13px;font-weight:900}
+.item-sub{font-size:10px;color:var(--muted);margin-top:5px;line-height:1.5}
+.pill{font-size:9px;font-weight:950;letter-spacing:1px;color:var(--gold);border:1px solid #74543b;background:#32271f;border-radius:20px;padding:6px 9px}
+label{display:block;font-size:10px;font-weight:850;color:#c5ccda;margin:10px 0 4px}
+input,select{width:100%;padding:12px;background:#0c111a;border:1px solid #354155;border-radius:9px;color:white;margin:5px 0 10px;outline:none}
 input:focus,select:focus{border-color:var(--orange)}
-label{font-size:11px;color:#c3c8d4;font-weight:800;display:block;margin-top:10px}
-.empty{border:1px dashed #343a49;border-radius:13px;padding:22px;text-align:center;color:var(--muted);font-size:12px}
+.empty{border:1px dashed #354155;border-radius:12px;padding:20px;text-align:center;color:var(--muted);font-size:11px}
+.character-frame{width:100%;max-width:260px;height:260px;margin:0 auto;background:#090e16;border:1px solid #3a4558;border-radius:14px;overflow:hidden;display:flex;justify-content:center;align-items:center}
+.character-frame img{width:100%;height:100%;object-fit:contain}
+.money-big{font-size:34px;font-weight:1000;margin:8px 0}
+.camera-panel{background:#0b1019;border:1px solid #364256;border-radius:13px;padding:13px;margin-top:14px}
+.camera-screen{aspect-ratio:4/3;background:#030508;border-radius:10px;overflow:hidden;margin:10px 0}
+.camera-screen video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.camera-count{font-size:32px;font-weight:1000;color:var(--gold)}
+.camera-status{font-size:10px;color:var(--muted);text-align:right}
+.camera-actions{display:flex;gap:8px}.camera-actions button{flex:1}
 .bottom-nav{
- position:fixed;bottom:0;left:0;right:0;z-index:20;
- background:#0c0e16f5;border-top:1px solid var(--line);
- padding:7px 5px calc(7px + env(safe-area-inset-bottom));
+ position:fixed;z-index:30;bottom:0;left:0;right:0;
+ background:#090d15f5;border-top:1px solid #30394a;
+ padding:7px 4px calc(7px + env(safe-area-inset-bottom));
  backdrop-filter:blur(15px);
 }
 .nav-inner{max-width:850px;margin:auto;display:flex;justify-content:space-around;gap:2px}
-.nav-btn{
- background:none;border:0;color:#858c9c;font-size:9px;font-weight:800;
- padding:5px 3px;display:flex;flex-direction:column;align-items:center;gap:4px;
- flex:1;min-width:0;
-}
-.nav-btn .ico{font-size:19px}
-.nav-btn.active{color:var(--orange2)}
-.toast{
- display:none;position:fixed;top:75px;left:50%;transform:translateX(-50%);
- background:#242936;border:1px solid #454b5b;color:white;
- padding:12px 17px;border-radius:12px;z-index:50;font-size:12px;
- box-shadow:0 8px 30px #0008;max-width:90%;text-align:center;
-}
+.nav-btn{flex:1;min-width:0;background:none;border:0;color:#7f8a9c;padding:5px 1px;font-size:8px;font-weight:900;display:flex;flex-direction:column;align-items:center;gap:4px}
+.nav-btn span{font-size:19px}
+.nav-btn.active{color:var(--gold)}
+.toast{display:none;position:fixed;z-index:50;top:90px;left:50%;transform:translateX(-50%);background:#202b3a;border:1px solid #536177;border-radius:11px;padding:12px 17px;color:white;font-size:11px;max-width:90%;text-align:center;box-shadow:0 8px 25px #0009}
 .hidden{display:none!important}
-.exercise{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.exercise:last-child{border:0}
-.exercise-name{font-weight:800;font-size:13px}
-.exercise-detail{font-size:11px;color:var(--muted);margin-top:4px}
-.exercise input{margin:0;padding:9px}
-.camera-panel{background:#0d111a;border:1px solid #343b4c;border-radius:15px;padding:14px;margin-top:16px}
-.camera-screen{width:100%;aspect-ratio:4/3;background:#05070b;border-radius:12px;overflow:hidden;margin-top:10px;position:relative}
-.camera-screen video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
-.camera-readout{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
-.camera-count{font-size:34px;font-weight:950;color:var(--orange2)}
-.camera-status{font-size:11px;color:var(--muted);text-align:right;max-width:65%}
-.camera-note{font-size:10px;color:var(--muted);line-height:1.5}
-.camera-actions{display:flex;gap:8px}
-.camera-actions button{flex:1}
-.character-frame{
- width:100%;max-width:260px;height:260px;margin:auto;
- border-radius:17px;overflow:hidden;background:#0b0e16;
- border:1px solid #343b4c;display:flex;align-items:center;justify-content:center;
-}
-.character-frame img{width:100%;height:100%;object-fit:contain}
-.character-frame .silhouette{height:100%}
-.money-big{font-size:36px;font-weight:950;margin:8px 0}
-.location-card{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.location-card>div{min-width:0}
+.exercise{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.exercise-name{font-size:12px;font-weight:850}
+.exercise-detail{font-size:10px;color:var(--muted);margin-top:4px}
+.exercise input{width:70px;margin:0}
 @media(min-width:700px){
+ main{padding:25px}
+ .game-scene{min-height:510px}
+ .scene-character{width:40%;height:78%}
  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .hero{min-height:440px}
- .hero-copy{padding:40px}
+ .menu-grid{grid-template-columns:repeat(6,1fr)}
 }
-@media(max-width:420px){
- main{padding:17px 12px}
- .hero{min-height:330px}
- .hero-copy{padding:19px;max-width:65%}
- .character-stage{width:48%}
- .hero-copy h1{font-size:29px}
- .nav-btn{font-size:8px}
- .nav-btn .ico{font-size:17px}
+@media(max-width:400px){
+ main{padding:11px}
+ .game-scene{min-height:375px}
+ .scene-character{width:48%;right:0}
+ .scene-info h1{font-size:27px}
+ .menu-grid{gap:6px}
+ .menu-tile{padding:9px 6px;min-height:82px}
+ .menu-title{font-size:10px}
 }
 </style>
 </head>
 <body>
-<header class="topbar">
- <div class="logo">LIFE<span>RPG</span></div>
- <div class="level-pill" id="levelPill">LEVEL 1</div>
+
+<header class="top-hud">
+ <div class="hud-top">
+  <div class="logo">LIFE<span>RPG</span> <span style="font-size:9px;color:#8793a5">6.0</span></div>
+  <div class="hud-level" id="levelPill">LVL 1</div>
+ </div>
+ <div class="hud-stats">
+  <div class="hud-chip"><small>PLAYER LEVEL</small><strong id="hudLevel">1</strong></div>
+  <div class="hud-chip"><small>EXPERIENCE</small><strong id="xpText">0 / 100</strong></div>
+  <div class="hud-chip"><small>CASH</small><strong id="hudMoney">$0.00</strong></div>
+ </div>
+ <div class="xp-track"><i id="xpBar"></i></div>
 </header>
 
 <main>
 <section class="page active" id="world">
- <div class="hero">
-  <div class="hero-copy">
-   <div class="hero-label" id="dayLabel">DAY 1 · ROSEVILLE</div>
-   <h1 id="greeting">Build your life.</h1>
-   <p id="sceneDescription">Your journey starts here.</p>
-   <div class="row-wrap">
-    <button class="primary" onclick="showPage('fitness')">Fitness center</button>
-    <button class="secondary" onclick="showPage('locations')">Explore world</button>
-   </div>
+ <div class="game-scene">
+  <div class="scene-sky"></div><div class="scene-glow"></div>
+  <div class="city">
+   <div class="building" style="height:58%"></div><div class="building" style="height:83%"></div>
+   <div class="building" style="height:67%"></div><div class="building" style="height:95%"></div>
+   <div class="building" style="height:53%"></div><div class="building" style="height:76%"></div>
+   <div class="building" style="height:63%"></div>
   </div>
-  <div class="character-stage" id="heroCharacter"></div>
-  <div class="hero-bottom"></div>
-  <div class="hero-location"><strong id="characterName">Your Character</strong><br><span id="currentLocation">Home · Roseville</span></div>
- </div>
-
- <div class="panel xp-panel">
-  <div class="row"><strong>Level <span id="homeLevel">1</span></strong><span class="small" id="xpText">0 / 100 XP</span></div>
-  <div class="bar" style="height:9px;margin-top:10px"><i id="xpBar" style="width:0%"></i></div>
- </div>
-
- <div class="grid">
-  <div class="stat"><div class="small">WALLET BALANCE</div><strong id="homeMoney">$0.00</strong><button class="secondary" onclick="showPage('wallet')">Open wallet</button></div>
-  <div class="stat"><div class="small">WORKOUTS COMPLETED</div><strong id="workoutCount">0</strong><button class="secondary" onclick="showPage('fitness')">Fitness center</button></div>
-  <div class="stat"><div class="small">FITNESS XP</div><strong id="fitnessXP">0</strong><div class="bar"><i id="fitnessBar" style="width:0%"></i></div></div>
- </div>
-
- <div class="section-head"><h2>Core attributes</h2><button class="secondary" onclick="showPage('profile')">All stats</button></div>
- <div id="homeStats" class="grid"></div>
-
- <div class="section-head"><h2>Daily focus</h2><span class="pill" id="focusDate">DAY 1</span></div>
- <div class="panel">
-  <h3>Build consistency</h3>
-  <p class="small">Choose one useful thing to work on today. Progress is about learning and consistency, not being perfect every day.</p>
-  <button class="primary" onclick="showPage('quests')">View quests</button>
- </div>
-</section>
-
-<section class="page" id="fitness">
- <div class="hero-label">TRAINING & RECOVERY</div>
- <h1>Fitness center</h1>
- <p>Build strength, movement skills, and healthy habits at a comfortable pace. Warm up first, use controlled technique, and stop if something hurts.</p>
-
- <div class="panel">
-  <div class="row"><h2>Training sessions</h2><span class="pill">HOME SETUP</span></div>
-  <div class="item">
-   <div class="item-title">Strength foundations</div>
-   <div class="item-sub">A balanced full-body session with controlled movements.</div>
-   <button class="primary" style="margin-top:12px" onclick="startWorkout('Strength foundations')">Start session</button>
+  <div class="ground"></div>
+  <div class="scene-info">
+   <div class="eyebrow" id="dayLabel">OPEN WORLD · DAY 1</div>
+   <h1 id="greeting">Your story starts here.</h1>
+   <p id="sceneDescription">Welcome to your world.</p>
   </div>
-  <div class="item">
-   <div class="item-title">Movement & stability</div>
-   <div class="item-sub">Practice basic movement patterns and stability.</div>
-   <button class="primary" style="margin-top:12px" onclick="startWorkout('Movement & stability')">Start session</button>
+  <div class="scene-character" id="heroCharacter"></div>
+  <div class="scene-bottom">
+   <div class="location-label">CURRENT LOCATION<strong id="currentLocation">Home · Roseville</strong></div>
+   <div class="scene-time" id="clock">LOCAL TIME</div>
   </div>
  </div>
 
- <div class="panel">
-  <h2>Recovery matters</h2>
-  <p class="small">Choose an easy walk, gentle mobility, or a full rest day. You do not lose XP for resting.</p>
-  <button class="secondary" onclick="logRecovery()">Log recovery day</button>
+ <div class="menu-grid">
+  <button class="menu-tile" onclick="showPage('character')"><span class="menu-icon">◉</span><div class="menu-title">CHARACTER</div><div class="menu-sub">Stats & profile</div></button>
+  <button class="menu-tile" onclick="showPage('inventory')"><span class="menu-icon">▣</span><div class="menu-title">INVENTORY</div><div class="menu-sub">Your items</div></button>
+  <button class="menu-tile" onclick="showPage('missions')"><span class="menu-icon">⚑</span><div class="menu-title">MISSIONS</div><div class="menu-sub">Objectives</div></button>
+  <button class="menu-tile" onclick="showPage('map')"><span class="menu-icon">⌖</span><div class="menu-title">WORLD MAP</div><div class="menu-sub">Explore places</div></button>
+  <button class="menu-tile" onclick="showPage('training')"><span class="menu-icon">✦</span><div class="menu-title">TRAINING</div><div class="menu-sub">Fitness center</div></button>
+  <button class="menu-tile" onclick="showPage('wallet')"><span class="menu-icon">＄</span><div class="menu-title">WALLET</div><div class="menu-sub">Personal money</div></button>
  </div>
 
- <div id="activeWorkout" class="panel hidden">
-  <div class="row"><h2 id="activeTitle">Workout</h2><button class="secondary" onclick="cancelWorkout()">Cancel</button></div>
-  <p class="small">Record the sets you completed. Use comfortable resistance and leave room to maintain good form.</p>
-  <div id="exerciseInputs"></div>
+ <div class="section-head"><h2>PLAYER STATUS</h2><span class="pill">LIVE PROFILE</span></div>
+ <div class="grid" id="homeStats"></div>
 
-  <div class="camera-panel">
-   <div class="hero-label">OPTIONAL CAMERA TRACKER</div>
-   <h3 style="margin-top:7px">Squat movement counter</h3>
-   <p class="camera-note">This detects basic squat-like movement only. It does not verify form or track other exercises. Do not do extra repetitions just to increase the counter.</p>
-   <div class="camera-screen"><video id="fitnessVideo" autoplay playsinline muted></video></div>
-   <div class="camera-readout">
-    <div><div class="small muted">DETECTED SQUATS</div><div class="camera-count" id="cameraReps">0</div></div>
-    <div class="camera-status" id="poseStatus">Camera is off. Start it when you're ready.</div>
-   </div>
-   <div class="camera-actions" style="margin-top:10px">
-    <button class="secondary" id="startCameraBtn" onclick="startCameraTracking()">Start camera</button>
-    <button class="secondary" onclick="stopCameraTracking()">Stop camera</button>
-   </div>
-   <p class="camera-note">Video is processed in your browser and is not saved or uploaded by this app. The tracking model loads from online services. Camera access requires HTTPS and your permission.</p>
-  </div>
-
-  <label>How did the session feel?</label>
-  <select id="workoutFeeling">
-   <option>Good and controlled</option>
-   <option>Challenging but comfortable</option>
-   <option>Easy practice</option>
-  </select>
-  <button class="primary" style="width:100%;margin-top:14px" onclick="finishWorkout()">Complete workout</button>
- </div>
-
- <div class="section-head"><h2>Workout history</h2></div>
- <div id="workoutHistory"></div>
+ <div class="section-head"><h2>ACTIVE OBJECTIVES</h2><button class="secondary" onclick="showPage('missions')">VIEW ALL</button></div>
+ <div id="homeQuests"></div>
 </section>
 
-<section class="page" id="locations">
- <div class="hero-label">OPEN WORLD</div>
- <h1>Explore Roseville</h1>
- <p>Travel between real places. Your selected location appears on your home screen.</p>
- <div id="locationList"></div>
-</section>
-
-<section class="page" id="quests">
- <div class="hero-label">MISSIONS & PROGRESSION</div>
- <h1>Your quests</h1>
- <p>Complete real-world activities to earn experience. You can make progress at your own pace.</p>
- <div id="questList"></div>
-</section>
-
-<section class="page" id="wallet">
- <div class="hero-label">PERSONAL FINANCE</div>
- <h1>Your wallet</h1>
- <div class="panel">
-  <div class="small muted">CURRENT BALANCE</div>
-  <div class="money-big" id="walletBalance">$0.00</div>
-  <div class="grid">
-   <div><div class="small muted">INCOME LOGGED</div><strong id="incomeTotal">$0.00</strong></div>
-   <div><div class="small muted">SPENDING LOGGED</div><strong id="spentTotal">$0.00</strong></div>
-  </div>
- </div>
- <div class="panel">
-  <h2>Set your actual balance</h2>
-  <p class="small">Enter the amount you currently have. This does not connect to a bank account.</p>
-  <label>Current balance ($)</label>
-  <input id="balanceInput" type="number" min="0" step=".01" placeholder="0.00">
-  <button class="primary" style="width:100%" onclick="setBalance()">Save balance</button>
- </div>
- <div class="panel">
-  <h2>Record money</h2>
-  <label>Amount ($)</label><input id="transactionAmount" type="number" min=".01" step=".01" placeholder="0.00">
-  <label>Description</label><input id="transactionNote" placeholder="Example: allowance">
-  <div class="row-wrap">
-   <button class="primary" onclick="transaction('income')">＋ Income</button>
-   <button class="secondary" onclick="transaction('spent')">− Spending</button>
-  </div>
- </div>
- <div class="section-head"><h2>Money history</h2></div>
- <div id="moneyHistory"></div>
-</section>
-
-<section class="page" id="shop">
- <div class="hero-label">REAL-WORLD SHOPPING</div>
- <h1>Marketplace</h1>
- <p>Explore retailer searches. Product listings and prices are not live inside this app. These links open retailer websites.</p>
- <div class="panel">
-  <h2>Find something</h2>
-  <input id="shopSearch" placeholder="Search categories..." oninput="renderShop()">
- </div>
- <div id="shopList"></div>
-</section>
-
-<section class="page" id="profile">
- <div class="hero-label">YOUR CHARACTER</div>
- <h1>Profile & stats</h1>
+<section class="page" id="character">
+ <div class="eyebrow">PLAYER MENU / CHARACTER</div><h1>Character</h1>
  <div class="panel">
   <div class="character-frame" id="profileCharacter"></div>
   <h2 id="profileName" style="text-align:center;margin-top:14px">Your Character</h2>
-  <div class="small muted" id="profileLevel" style="text-align:center">Level 1</div>
-  <label>Character name</label>
-  <input id="nameInput" maxlength="24" placeholder="Your name">
-  <button class="secondary" style="margin-top:5px" onclick="saveName()">Save name</button>
-  <div class="row-wrap" style="margin-top:14px">
+  <div class="small" id="profileLevel" style="text-align:center">Level 1</div>
+  <label>Character name</label><input id="nameInput" maxlength="24">
+  <button class="secondary" onclick="saveName()">Save name</button>
+  <div class="wrap" style="margin-top:12px">
    <button class="secondary" onclick="openPhoto()">Upload / change photo</button>
    <button class="secondary danger" onclick="removePhoto()">Remove photo</button>
   </div>
   <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="handlePhoto(event)">
-  <p class="small">Your photo is saved in this browser on this device. It is not uploaded to a server.</p>
+  <p class="small">Your character photo stays in this browser on this device.</p>
  </div>
- <div class="section-head"><h2>Life stats</h2></div>
- <div id="allStats" class="grid"></div>
- <div class="panel" style="margin-top:14px">
-  <h2>Save data & backups</h2>
-  <p class="small">Your game saves in this browser. Export a backup to move it to another device.</p>
-  <div class="row-wrap">
-   <button class="secondary" onclick="exportSave()">Export backup</button>
-   <button class="secondary" onclick="document.getElementById('importInput').click()">Import backup</button>
+ <div class="section-head"><h2>ATTRIBUTES</h2><span class="pill">OUT OF 10</span></div>
+ <div class="grid" id="allStats"></div>
+ <div class="panel">
+  <h2>Save game</h2>
+  <p class="small">Your progress saves in this browser. Export a backup to transfer your game.</p>
+  <div class="wrap">
+   <button class="secondary" onclick="exportSave()">Export save</button>
+   <button class="secondary" onclick="document.getElementById('importInput').click()">Import save</button>
   </div>
   <input type="file" id="importInput" accept=".json,application/json" class="hidden" onchange="importSave(event)">
   <p class="small" id="saveStatus">Auto-save enabled</p>
  </div>
 </section>
+
+<section class="page" id="inventory">
+ <div class="eyebrow">PLAYER MENU / INVENTORY</div><h1>Inventory</h1>
+ <p>Your personal collection and equipment.</p>
+ <div id="inventoryList"></div>
+ <div class="panel">
+  <h3>Inventory system</h3>
+  <p class="small">Your inventory is ready for future equipment, collectibles, and unlockable items. No purchases are made from this screen.</p>
+ </div>
+</section>
+
+<section class="page" id="missions">
+ <div class="eyebrow">PLAYER MENU / QUEST LOG</div><h1>Mission board</h1>
+ <p>Real-life objectives. Complete them at your own pace.</p>
+ <div id="questList"></div>
+</section>
+
+<section class="page" id="map">
+ <div class="eyebrow">OPEN WORLD / ROSEVILLE</div><h1>World map</h1>
+ <div class="panel">
+  <div class="row"><div><div class="small">CURRENT LOCATION</div><h2 id="mapLocation">Home</h2></div><span class="pill">ROSEVILLE, CA</span></div>
+  <p class="small">Choose a destination to travel there in your world.</p>
+ </div>
+ <div id="locationList"></div>
+</section>
+
+<section class="page" id="training">
+ <div class="eyebrow">PLAYER MENU / TRAINING</div><h1>Training center</h1>
+ <p>Build skills through balanced movement, practice, and recovery. Warm up first, use comfortable resistance, and stop if something hurts.</p>
+ <div class="panel">
+  <h2>Training sessions</h2>
+  <div class="item">
+   <div class="item-title">Strength foundations</div>
+   <div class="item-sub">Goblet squat · dumbbell bench press · one-arm row · dead bug</div>
+   <button class="primary" style="margin-top:10px" onclick="startWorkout('Strength foundations')">Start session</button>
+  </div>
+  <div class="item">
+   <div class="item-title">Movement & stability</div>
+   <div class="item-sub">Romanian deadlift · incline push-up · dumbbell row · plank</div>
+   <button class="primary" style="margin-top:10px" onclick="startWorkout('Movement & stability')">Start session</button>
+  </div>
+ </div>
+ <div class="panel">
+  <h2>Recovery</h2>
+  <p class="small">Rest is part of training. Log an easy walk, gentle mobility, or a full rest day.</p>
+  <button class="secondary" onclick="logRecovery()">Log recovery day</button>
+ </div>
+ <div class="panel hidden" id="activeWorkout">
+  <div class="row"><h2 id="activeTitle">Workout</h2><button class="secondary" onclick="cancelWorkout()">Cancel</button></div>
+  <div id="exerciseInputs"></div>
+  <div class="camera-panel">
+   <div class="eyebrow">OPTIONAL CAMERA TRACKER</div>
+   <h3>Squat movement counter</h3>
+   <p class="small">Counts basic squat-like movement only. It does not verify form or track other exercises.</p>
+   <div class="camera-screen"><video id="fitnessVideo" autoplay playsinline muted></video></div>
+   <div class="row">
+    <div><div class="small">DETECTED MOVEMENTS</div><div class="camera-count" id="cameraReps">0</div></div>
+    <div class="camera-status" id="poseStatus">Camera is off.</div>
+   </div>
+   <div class="camera-actions" style="margin-top:10px">
+    <button class="secondary" id="startCameraBtn" onclick="startCameraTracking()">Start camera</button>
+    <button class="secondary" onclick="stopCameraTracking()">Stop camera</button>
+   </div>
+   <p class="small">Video is processed in this browser and is not saved or uploaded by this app. The model loads from online services. Camera requires HTTPS and permission.</p>
+  </div>
+  <label>How did the session feel?</label>
+  <select id="workoutFeeling"><option>Good and controlled</option><option>Challenging but comfortable</option><option>Easy practice</option></select>
+  <button class="primary" style="width:100%;margin-top:12px" onclick="finishWorkout()">Complete workout</button>
+ </div>
+ <div class="section-head"><h2>TRAINING HISTORY</h2></div>
+ <div id="workoutHistory"></div>
+</section>
+
+<section class="page" id="wallet">
+ <div class="eyebrow">PLAYER MENU / PERSONAL FINANCE</div><h1>Wallet</h1>
+ <div class="panel">
+  <div class="small">CURRENT BALANCE</div><div class="money-big" id="walletBalance">$0.00</div>
+  <div class="grid">
+   <div><div class="small">INCOME</div><strong id="incomeTotal">$0.00</strong></div>
+   <div><div class="small">SPENDING</div><strong id="spentTotal">$0.00</strong></div>
+  </div>
+ </div>
+ <div class="panel">
+  <h2>Set your balance</h2>
+  <p class="small">Manually enter your actual balance. No bank connection.</p>
+  <label>Current balance ($)</label><input id="balanceInput" type="number" min="0" step=".01">
+  <button class="primary" style="width:100%" onclick="setBalance()">Save balance</button>
+ </div>
+ <div class="panel">
+  <h2>Record transaction</h2>
+  <label>Amount ($)</label><input id="transactionAmount" type="number" min=".01" step=".01">
+  <label>Description</label><input id="transactionNote" placeholder="Example: allowance">
+  <div class="wrap"><button class="primary" onclick="transaction('income')">＋ Income</button><button class="secondary" onclick="transaction('spent')">− Spending</button></div>
+ </div>
+ <div class="section-head"><h2>TRANSACTION HISTORY</h2></div>
+ <div id="moneyHistory"></div>
+</section>
+
+<section class="page" id="shop">
+ <div class="eyebrow">PLAYER MENU / MARKETPLACE</div><h1>Marketplace</h1>
+ <p>Browse retailer searches. Prices and listings are not live inside this game.</p>
+ <input id="shopSearch" placeholder="Search categories..." oninput="renderShop()">
+ <div id="shopList"></div>
+</section>
 </main>
 
 <nav class="bottom-nav">
  <div class="nav-inner">
-  <button class="nav-btn active" data-page="world" onclick="showPage('world')"><span class="ico">⌂</span>World</button>
-  <button class="nav-btn" data-page="fitness" onclick="showPage('fitness')"><span class="ico">✦</span>Fitness</button>
-  <button class="nav-btn" data-page="locations" onclick="showPage('locations')"><span class="ico">⌖</span>Explore</button>
-  <button class="nav-btn" data-page="quests" onclick="showPage('quests')"><span class="ico">⚑</span>Quests</button>
-  <button class="nav-btn" data-page="wallet" onclick="showPage('wallet')"><span class="ico">＄</span>Wallet</button>
-  <button class="nav-btn" data-page="shop" onclick="showPage('shop')"><span class="ico">▣</span>Shop</button>
-  <button class="nav-btn" data-page="profile" onclick="showPage('profile')"><span class="ico">◉</span>Profile</button>
+  <button class="nav-btn active" data-page="world" onclick="showPage('world')"><span>⌂</span>WORLD</button>
+  <button class="nav-btn" data-page="character" onclick="showPage('character')"><span>◉</span>PLAYER</button>
+  <button class="nav-btn" data-page="missions" onclick="showPage('missions')"><span>⚑</span>MISSIONS</button>
+  <button class="nav-btn" data-page="map" onclick="showPage('map')"><span>⌖</span>MAP</button>
+  <button class="nav-btn" data-page="training" onclick="showPage('training')"><span>✦</span>TRAIN</button>
+  <button class="nav-btn" data-page="shop" onclick="showPage('shop')"><span>▣</span>SHOP</button>
  </div>
 </nav>
 <div class="toast" id="toast"></div>
 
 <script>
 "use strict";
-
-const SAVE_KEY="lifeRPG5";
-const OLD_KEYS=["lifeRPG4","lifeRPG3","lifeRPG2save","lifeRPGsave"];
-
+const SAVE_KEY="lifeRPG6";
+const OLD_KEYS=["lifeRPG5","lifeRPG4","lifeRPG3","lifeRPG2save","lifeRPGsave"];
 const fresh={
  name:"Your Character",photo:"",location:"Home",day:1,xp:0,level:1,
  balance:0,income:0,spent:0,moneyHistory:[],workouts:[],fitnessXP:0,
- stats:{
-  Fitness:1,Strength:1,Endurance:1,Intelligence:1,
-  Academics:1,Social:1,Discipline:1,Confidence:1,Style:1,Finance:1
- },
+ stats:{Fitness:1,Strength:1,Endurance:1,Intelligence:1,Academics:1,Social:1,Discipline:1,Confidence:1,Style:1,Finance:1},
  quests:[
-  {id:"q1",name:"Start your journey",desc:"Explore your world and choose a location.",xp:20,done:false},
-  {id:"q2",name:"Move your body",desc:"Complete a workout or log a recovery day.",xp:30,done:false},
-  {id:"q3",name:"Know your numbers",desc:"Set your current wallet balance.",xp:15,done:false},
-  {id:"q4",name:"Build a routine",desc:"Complete two workout sessions.",xp:40,done:false},
-  {id:"q5",name:"Explore Roseville",desc:"Travel to a new location.",xp:20,done:false}
- ]
+  {id:"q1",name:"Enter the world",desc:"Travel to a new location.",xp:20,done:false},
+  {id:"q2",name:"Move your body",desc:"Complete a workout or log recovery.",xp:30,done:false},
+  {id:"q3",name:"Know your numbers",desc:"Set your wallet balance.",xp:15,done:false},
+  {id:"q4",name:"Build a routine",desc:"Complete two training sessions.",xp:40,done:false},
+  {id:"q5",name:"Explore Roseville",desc:"Visit somewhere new.",xp:20,done:false}
+ ],
+ inventory:[]
 };
-
-function clone(o){return JSON.parse(JSON.stringify(o))}
+function clone(x){return JSON.parse(JSON.stringify(x))}
 function loadGame(){
  try{
   let raw=localStorage.getItem(SAVE_KEY);
-  if(!raw){
-   for(const key of OLD_KEYS){
-    const old=localStorage.getItem(key);
-    if(old){raw=old;break}
-   }
-  }
+  if(!raw)for(const k of OLD_KEYS){if(localStorage.getItem(k)){raw=localStorage.getItem(k);break}}
   if(!raw)return clone(fresh);
-  const old=JSON.parse(raw);
-  const g={...clone(fresh),...old};
+  const old=JSON.parse(raw),g={...clone(fresh),...old};
   g.stats={...fresh.stats,...(old.stats||{})};
   g.quests=Array.isArray(old.quests)?old.quests:clone(fresh.quests);
-  g.moneyHistory=Array.isArray(old.moneyHistory)?old.moneyHistory:[];
   g.workouts=Array.isArray(old.workouts)?old.workouts:[];
-  g.balance=Number(g.balance)||0;
-  g.xp=Math.max(0,Number(g.xp)||0);
-  g.level=Math.max(1,Number(g.level)||1);
-  g.day=Math.max(1,Number(g.day)||1);
+  g.moneyHistory=Array.isArray(old.moneyHistory)?old.moneyHistory:[];
+  g.inventory=Array.isArray(old.inventory)?old.inventory:[];
   return g;
  }catch(e){return clone(fresh)}
 }
-
-let game=loadGame();
-let currentWorkout=null;
-let cameraStream=null;
-let poseLandmarker=null;
-let cameraFrame=null;
-let cameraBusy=false;
-let cameraSquats=0;
-let squatWasDown=false;
-let lastVideoTime=-1;
-
+let game=loadGame(),currentWorkout=null,cameraStream=null,poseLandmarker=null,cameraFrame=null,cameraBusy=false,cameraSquats=0,squatWasDown=false,lastVideoTime=-1;
 function save(){
  try{
   localStorage.setItem(SAVE_KEY,JSON.stringify(game));
-  const check=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");
-  if(!check)throw new Error("Save check failed");
-  const el=document.getElementById("saveStatus");
-  if(el)el.textContent="Saved successfully · "+new Date().toLocaleTimeString();
+  const s=document.getElementById("saveStatus");if(s)s.textContent="Saved · "+new Date().toLocaleTimeString();
   return true;
- }catch(e){
-  const el=document.getElementById("saveStatus");
-  if(el)el.textContent="Save failed. Browser storage may be full.";
-  toast("Could not save. Try exporting a backup.");
-  return false;
- }
+ }catch(e){toast("Save failed. Export a backup.");return false}
 }
 function money(n){return "$"+Number(n||0).toFixed(2)}
-function toast(msg){
- const el=document.getElementById("toast");
- el.textContent=msg;el.style.display="block";
- clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>el.style.display="none",2500);
+function toast(t){
+ const el=document.getElementById("toast");el.textContent=t;el.style.display="block";
+ clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display="none",2400);
 }
 function addXP(n){
  game.xp+=n;
- while(game.xp>=game.level*100){
-  game.xp-=game.level*100;
-  game.level++;
-  toast("Level up! You reached level "+game.level+".");
- }
+ while(game.xp>=game.level*100){game.xp-=game.level*100;game.level++;toast("LEVEL UP · Level "+game.level)}
 }
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function statCard(name,value){
- value=Math.max(0,Math.min(10,Number(value)||0));
- return `<div class="stat"><div class="stat-head"><span>${escapeHTML(name.toUpperCase())}</span><span>${value}/10</span></div><strong>${value}<span class="muted" style="font-size:13px"> / 10</span></strong><div class="bar"><i style="width:${value*10}%"></i></div></div>`;
-}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function characterHTML(){
- if(game.photo)return `<img src="${game.photo}" alt="Your character photo">`;
- return `<div class="silhouette"><svg viewBox="0 0 140 190" aria-label="Character silhouette"><circle cx="70" cy="47" r="27" fill="#777d8c"/><path d="M35 180 Q37 105 70 103 Q103 105 105 180Z" fill="#555c6d"/><path d="M43 28 Q47 8 70 10 Q95 10 98 35 Q85 23 70 25 Q55 25 43 38Z" fill="#353b49"/></svg></div>`;
+ if(game.photo)return `<img src="${game.photo}" alt="Character photo">`;
+ return `<div class="silhouette"><svg viewBox="0 0 140 190"><circle cx="70" cy="47" r="27" fill="#777d8c"/><path d="M35 180 Q37 105 70 103 Q103 105 105 180Z" fill="#555c6d"/><path d="M43 28 Q47 8 70 10 Q95 10 98 35 Q85 23 70 25 Q55 25 43 38Z" fill="#353b49"/></svg></div>`;
 }
-function greeting(){
- const h=new Date().getHours();
- return h<12?"Start your day strong.":h<18?"Make today count.":"Build your life.";
-}
-function sceneText(place){
- const descriptions={
-  Home:"Your personal starting point.",
-  "Westfield Galleria":"Out exploring the mall.",
-  Target:"Browsing Target in Roseville.",
-  Walmart:"Visiting Walmart.",
-  "The Fountains":"Exploring the outdoor shopping center.",
-  "Maidu Regional Park":"Spending time outdoors.",
-  "Maidu Library":"Learning and studying.",
-  "Vernon Street":"Exploring downtown Roseville."
- };
- return descriptions[place]||"Exploring your world.";
+function statCard(k,v){
+ v=Math.max(0,Math.min(10,Number(v)||0));
+ return `<div class="stat"><div class="stat-head"><span>${esc(k.toUpperCase())}</span><span>${v}/10</span></div><strong>${v}<span class="small"> / 10</span></strong><div class="bar"><i style="width:${v*10}%"></i></div></div>`;
 }
 function render(){
- document.getElementById("levelPill").textContent="LEVEL "+game.level;
- document.getElementById("homeLevel").textContent=game.level;
- document.getElementById("xpBar").style.width=(game.xp/(game.level*100)*100)+"%";
- document.getElementById("xpText").textContent=game.xp+" / "+(game.level*100)+" XP";
- document.getElementById("homeMoney").textContent=money(game.balance);
+ document.getElementById("levelPill").textContent="LVL "+game.level;
+ document.getElementById("hudLevel").textContent=game.level;
+ document.getElementById("xpText").textContent=game.xp+" / "+game.level*100;
+ document.getElementById("xpBar").style.width=game.xp/(game.level*100)*100+"%";
+ document.getElementById("hudMoney").textContent=money(game.balance);
  document.getElementById("walletBalance").textContent=money(game.balance);
  document.getElementById("incomeTotal").textContent=money(game.income);
  document.getElementById("spentTotal").textContent=money(game.spent);
- document.getElementById("workoutCount").textContent=game.workouts.filter(w=>w.type==="workout").length;
- document.getElementById("fitnessXP").textContent=game.fitnessXP;
- document.getElementById("fitnessBar").style.width=Math.min(100,game.fitnessXP/5)+"%";
- document.getElementById("dayLabel").textContent="DAY "+game.day+" · ROSEVILLE";
+ document.getElementById("dayLabel").textContent="OPEN WORLD · DAY "+game.day;
  document.getElementById("currentLocation").textContent=game.location+" · Roseville";
- document.getElementById("characterName").textContent=game.name;
- document.getElementById("profileName").textContent=game.name;
- document.getElementById("profileLevel").textContent="Level "+game.level+" · "+game.xp+" XP";
- document.getElementById("nameInput").value=game.name;
+ document.getElementById("mapLocation").textContent=game.location;
  document.getElementById("heroCharacter").innerHTML=characterHTML();
  document.getElementById("profileCharacter").innerHTML=characterHTML();
+ document.getElementById("profileName").textContent=game.name;
+ document.getElementById("profileLevel").textContent="LEVEL "+game.level+" · "+game.xp+" XP";
+ document.getElementById("nameInput").value=game.name;
+ document.getElementById("greeting").textContent=game.location==="Home"?"Your story starts here.":"You're exploring.";
  document.getElementById("sceneDescription").textContent=sceneText(game.location);
- document.getElementById("greeting").textContent=greeting();
  document.getElementById("homeStats").innerHTML=["Fitness","Strength","Endurance"].map(k=>statCard(k,game.stats[k])).join("");
  document.getElementById("allStats").innerHTML=Object.entries(game.stats).map(([k,v])=>statCard(k,v)).join("");
- document.getElementById("focusDate").textContent="DAY "+game.day;
- renderLocations();renderQuests();renderHistory();renderWorkoutHistory();renderShop();
+ document.getElementById("clock").textContent=new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+ document.getElementById("workoutCount")?.textContent;
+ renderQuests();renderLocations();renderHistory();renderWorkoutHistory();renderShop();renderInventory();
+}
+function sceneText(place){
+ const m={"Home":"Your home base. Get ready for the day.","Westfield Galleria":"You are exploring the mall.","Target":"You are visiting Target in Roseville.","Walmart":"You are visiting Walmart.","The Fountains":"You are exploring the outdoor shopping center.","Maidu Regional Park":"You are spending time outdoors.","Maidu Library":"A place to study and learn.","Vernon Street":"You are exploring downtown Roseville."};
+ return m[place]||"Exploring your world.";
 }
 function showPage(id){
- if(id!=="fitness"&&cameraStream)stopCameraTracking();
+ if(id!=="training"&&cameraStream)stopCameraTracking();
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
  window.scrollTo({top:0,behavior:"smooth"});
 }
 const places=[
- ["Home","Your starting point","Your own space"],
- ["Westfield Galleria","Shopping & entertainment","Roseville"],
- ["Target","Shopping","Douglas Boulevard, Roseville"],
- ["Walmart","Shopping","Lead Hill Boulevard, Roseville"],
- ["The Fountains","Outdoor shopping & dining","Roseville"],
- ["Maidu Regional Park","Outdoor recreation","Roseville"],
- ["Maidu Library","Learning & study","Roseville"],
- ["Vernon Street","Downtown Roseville","Roseville"]
+ ["Home","Your personal starting point"],
+ ["Westfield Galleria","Shopping & entertainment"],
+ ["Target","Shopping · Douglas Boulevard"],
+ ["Walmart","Shopping · Lead Hill Boulevard"],
+ ["The Fountains","Outdoor shopping & dining"],
+ ["Maidu Regional Park","Outdoor recreation"],
+ ["Maidu Library","Learning & study"],
+ ["Vernon Street","Downtown Roseville"]
 ];
 function renderLocations(){
- document.getElementById("locationList").innerHTML=places.map(([name,desc,sub])=>`
- <div class="item location-card">
-  <div><div class="item-title">${escapeHTML(name)}</div><div class="item-sub">${escapeHTML(desc)} · ${escapeHTML(sub)}</div></div>
-  <button class="${game.location===name?"secondary":"primary"}" ${game.location===name?"disabled":""} onclick="travel('${name.replace(/'/g,"\\'")}')">${game.location===name?"Here":"Travel"}</button>
- </div>`).join("");
+ document.getElementById("locationList").innerHTML=places.map(([n,d])=>`
+ <div class="item row"><div><div class="item-title">${esc(n)}</div><div class="item-sub">${esc(d)} · Roseville</div></div><button class="${game.location===n?"secondary":"primary"}" ${game.location===n?"disabled":""} onclick="travel('${n.replace(/'/g,"\\'")}')">${game.location===n?"HERE":"TRAVEL"}</button></div>`).join("");
 }
-function travel(place){
- if(game.location===place)return;
- game.location=place;game.day++;
- const q=game.quests.find(x=>x.id==="q1");
- if(q&&!q.done)completeQuest("q1",false);
- const explore=game.quests.find(x=>x.id==="q5");
- if(explore&&!explore.done)completeQuest("q5",false);
- addXP(5);save();render();toast("You travelled to "+place+". +5 XP");
+function travel(n){
+ if(game.location===n)return;
+ game.location=n;game.day++;addXP(5);
+ for(const id of ["q1","q5"]){const q=game.quests.find(x=>x.id===id);if(q&&!q.done)completeQuest(id,false)}
+ save();render();toast("DESTINATION REACHED · +5 XP");
 }
 function renderQuests(){
- document.getElementById("questList").innerHTML=game.quests.map(q=>`
- <div class="item">
-  <div class="row"><div class="item-title">${escapeHTML(q.name)}</div><span class="pill">${q.xp} XP</span></div>
-  <div class="item-sub">${escapeHTML(q.desc)}</div>
-  <div style="margin-top:11px">${q.done?'<span style="color:var(--green);font-size:12px;font-weight:800">✓ COMPLETED</span>':`<button class="secondary" onclick="completeQuest('${q.id}')">Complete quest</button>`}</div>
+ const html=game.quests.map(q=>`<div class="item">
+  <div class="row"><div class="item-title">${esc(q.name)}</div><span class="pill">${q.xp} XP</span></div>
+  <div class="item-sub">${esc(q.desc)}</div>
+  <div style="margin-top:10px">${q.done?'<span style="color:var(--green);font-size:10px;font-weight:900">✓ COMPLETED</span>':`<button class="secondary" onclick="completeQuest('${q.id}')">CLAIM MISSION</button>`}</div>
  </div>`).join("");
+ document.getElementById("questList").innerHTML=html;
+ document.getElementById("homeQuests").innerHTML=game.quests.filter(q=>!q.done).slice(0,2).map(q=>`<div class="item row"><div><div class="item-title">${esc(q.name)}</div><div class="item-sub">${esc(q.desc)}</div></div><span class="pill">${q.xp} XP</span></div>`).join("")||'<div class="empty">All current missions completed.</div>';
 }
 function completeQuest(id,show=true){
- const q=game.quests.find(x=>x.id===id);
- if(!q||q.done)return;
- q.done=true;addXP(q.xp);save();render();
- if(show)toast("Quest complete! +"+q.xp+" XP");
+ const q=game.quests.find(x=>x.id===id);if(!q||q.done)return;
+ q.done=true;addXP(q.xp);save();render();if(show)toast("MISSION COMPLETE · +"+q.xp+" XP");
 }
 function openPhoto(){document.getElementById("photoInput").click()}
-function handlePhoto(event){
- const file=event.target.files&&event.target.files[0];
- if(!file)return;
- if(!file.type.startsWith("image/")){toast("Please choose an image.");return}
- if(file.size>12*1024*1024){toast("Choose an image smaller than 12 MB.");return}
- const reader=new FileReader();
- reader.onload=()=>{
+function handlePhoto(e){
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ if(!file.type.startsWith("image/")){toast("Choose an image.");return}
+ if(file.size>12*1024*1024){toast("Choose an image under 12 MB.");return}
+ const r=new FileReader();
+ r.onload=()=>{
   const img=new Image();
   img.onload=()=>{
-   const canvas=document.createElement("canvas");
-   const max=1000,scale=Math.min(1,max/Math.max(img.width,img.height));
-   canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
-   canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
-   game.photo=canvas.toDataURL("image/jpeg",.78);
-   if(save()){render();toast("Character photo saved.");}
-  };
-  img.onerror=()=>toast("Could not read that image.");
-  img.src=reader.result;
- };
- reader.readAsDataURL(file);
- event.target.value="";
+   const c=document.createElement("canvas"),scale=Math.min(1,1000/Math.max(img.width,img.height));
+   c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+   c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+   game.photo=c.toDataURL("image/jpeg",.78);save();render();toast("Character updated.");
+  };img.onerror=()=>toast("Could not read that image.");img.src=r.result;
+ };r.readAsDataURL(file);e.target.value="";
 }
-function removePhoto(){
- if(!game.photo){toast("There is no photo to remove.");return}
- if(!confirm("Remove your character photo?"))return;
- game.photo="";save();render();toast("Photo removed.");
-}
+function removePhoto(){if(!game.photo)return toast("No photo to remove.");if(confirm("Remove character photo?")){game.photo="";save();render()}}
 function saveName(){
- const n=document.getElementById("nameInput").value.trim();
- if(!n){toast("Enter a character name.");return}
+ const n=document.getElementById("nameInput").value.trim();if(!n)return toast("Enter a name.");
  game.name=n.slice(0,24);save();render();toast("Character name saved.");
 }
 function setBalance(){
- const val=Number(document.getElementById("balanceInput").value);
- if(!Number.isFinite(val)||val<0){toast("Enter a valid balance.");return}
- game.balance=Math.round(val*100)/100;
- const q=game.quests.find(x=>x.id==="q3");
- if(q&&!q.done)completeQuest("q3",false);
- save();render();toast("Balance saved.");
+ const n=Number(document.getElementById("balanceInput").value);
+ if(!Number.isFinite(n)||n<0)return toast("Enter a valid balance.");
+ game.balance=Math.round(n*100)/100;
+ const q=game.quests.find(x=>x.id==="q3");if(q&&!q.done)completeQuest("q3",false);
+ save();render();toast("Wallet updated.");
 }
 function transaction(type){
- const amount=Number(document.getElementById("transactionAmount").value);
+ const n=Number(document.getElementById("transactionAmount").value);
  const note=document.getElementById("transactionNote").value.trim()||(type==="income"?"Income":"Purchase");
- if(!Number.isFinite(amount)||amount<=0){toast("Enter a valid amount.");return}
- const cents=Math.round(amount*100)/100;
- if(type==="spent"&&cents>game.balance){toast("That is more than your current balance.");return}
- if(type==="income"){game.balance+=cents;game.income+=cents}
- else{game.balance-=cents;game.spent+=cents}
- game.moneyHistory.unshift({type,amount:cents,note,date:new Date().toLocaleDateString()});
- document.getElementById("transactionAmount").value="";
- document.getElementById("transactionNote").value="";
- save();render();toast(type==="income"?"Income recorded.":"Spending recorded.");
+ if(!Number.isFinite(n)||n<=0)return toast("Enter a valid amount.");
+ const a=Math.round(n*100)/100;
+ if(type==="spent"&&a>game.balance)return toast("Insufficient balance.");
+ if(type==="income"){game.balance+=a;game.income+=a}else{game.balance-=a;game.spent+=a}
+ game.moneyHistory.unshift({type,amount:a,note,date:new Date().toLocaleDateString()});
+ document.getElementById("transactionAmount").value="";document.getElementById("transactionNote").value="";
+ save();render();toast("Transaction recorded.");
 }
 function renderHistory(){
  const el=document.getElementById("moneyHistory");
- if(!game.moneyHistory.length){el.innerHTML='<div class="empty">No transactions yet.</div>';return}
- el.innerHTML=game.moneyHistory.slice(0,30).map(t=>`
- <div class="item row"><div><div class="item-title">${escapeHTML(t.note)}</div><div class="item-sub">${escapeHTML(t.date)}</div></div><strong style="color:${t.type==="income"?"var(--green)":"var(--red)"}">${t.type==="income"?"+":"−"}${money(t.amount)}</strong></div>`).join("");
+ el.innerHTML=game.moneyHistory.length?game.moneyHistory.slice(0,30).map(t=>`<div class="item row"><div><div class="item-title">${esc(t.note)}</div><div class="item-sub">${esc(t.date)}</div></div><strong style="color:${t.type==="income"?"var(--green)":"var(--red)"}">${t.type==="income"?"+":"−"}${money(t.amount)}</strong></div>`).join(""):'<div class="empty">No transactions yet.</div>';
 }
 const products=[
  ["Clothing","https://www.target.com/s?searchTerm=clothing"],
@@ -635,110 +543,70 @@ const products=[
  ["Books","https://www.target.com/s?searchTerm=books"],
  ["Technology","https://www.bestbuy.com/site/searchpage.jsp?st=technology"],
  ["Fitness equipment","https://www.walmart.com/search?q=fitness+equipment"],
- ["Backpacks","https://www.target.com/s?searchTerm=backpacks"],
- ["Desk accessories","https://www.amazon.com/s?k=desk+accessories"]
+ ["Backpacks","https://www.target.com/s?searchTerm=backpacks"]
 ];
 function renderShop(){
  const term=(document.getElementById("shopSearch")?.value||"").toLowerCase();
- const list=products.filter(p=>p[0].toLowerCase().includes(term));
- document.getElementById("shopList").innerHTML=list.map(p=>`
- <div class="item row"><div><div class="item-title">${escapeHTML(p[0])}</div><div class="item-sub">Open retailer search · prices vary</div></div><button class="secondary" onclick="window.open('${p[1]}','_blank','noopener')">Browse ↗</button></div>`).join("")||'<div class="empty">No categories match.</div>';
+ const a=products.filter(p=>p[0].toLowerCase().includes(term));
+ document.getElementById("shopList").innerHTML=a.map(p=>`<div class="item row"><div><div class="item-title">${esc(p[0])}</div><div class="item-sub">Retailer search · prices vary</div></div><button class="secondary" onclick="window.open('${p[1]}','_blank','noopener')">BROWSE ↗</button></div>`).join("")||'<div class="empty">No categories found.</div>';
 }
-
+function renderInventory(){
+ const el=document.getElementById("inventoryList");
+ el.innerHTML=game.inventory.length?game.inventory.map(x=>`<div class="item">${esc(x.name)}</div>`).join(""):'<div class="empty">Your inventory is empty. Unlockable items can be added in a future update.</div>';
+}
 const sessions={
- "Strength foundations":[
-  ["Dumbbell goblet squat","2 sets · 8–10 reps"],
-  ["Dumbbell bench press","2 sets · 8–10 reps"],
-  ["One-arm dumbbell row","2 sets · 8–10 each side"],
-  ["Dead bug","2 sets · 6–8 each side"]
- ],
- "Movement & stability":[
-  ["Dumbbell Romanian deadlift","2 sets · 8–10 reps"],
-  ["Incline push-up","2 sets · 6–10 reps"],
-  ["Dumbbell row","2 sets · 8–10 reps"],
-  ["Plank","2 sets · 15–25 seconds"]
- ]
+ "Strength foundations":[["Dumbbell goblet squat","2 sets · 8–10 reps"],["Dumbbell bench press","2 sets · 8–10 reps"],["One-arm dumbbell row","2 sets · 8–10 each side"],["Dead bug","2 sets · 6–8 each side"]],
+ "Movement & stability":[["Dumbbell Romanian deadlift","2 sets · 8–10 reps"],["Incline push-up","2 sets · 6–10 reps"],["Dumbbell row","2 sets · 8–10 reps"],["Plank","2 sets · 15–25 seconds"]]
 };
 function startWorkout(name){
- if(currentWorkout){toast("Finish or cancel your current session first.");return}
- currentWorkout={name,started:Date.now()};
- cameraSquats=0;squatWasDown=false;lastVideoTime=-1;
+ if(currentWorkout)return toast("Finish or cancel your current session first.");
+ currentWorkout={name};cameraSquats=0;squatWasDown=false;lastVideoTime=-1;
  document.getElementById("cameraReps").textContent="0";
- document.getElementById("poseStatus").textContent="Camera is off. Start it when you're ready.";
+ document.getElementById("poseStatus").textContent="Camera is off.";
  document.getElementById("activeTitle").textContent=name;
- document.getElementById("exerciseInputs").innerHTML=sessions[name].map((e,i)=>`
- <div class="exercise">
-  <div style="flex:1"><div class="exercise-name">${escapeHTML(e[0])}</div><div class="exercise-detail">${escapeHTML(e[1])}</div></div>
-  <div style="width:82px"><label>Sets done</label><input type="number" min="0" max="99" value="2" id="sets${i}" aria-label="Sets completed"></div>
- </div>`).join("");
+ document.getElementById("exerciseInputs").innerHTML=sessions[name].map((e,i)=>`<div class="exercise"><div style="flex:1"><div class="exercise-name">${esc(e[0])}</div><div class="exercise-detail">${esc(e[1])}</div></div><div><label>Sets done</label><input type="number" id="sets${i}" min="0" max="99" value="2"></div></div>`).join("");
  document.getElementById("activeWorkout").classList.remove("hidden");
  document.getElementById("activeWorkout").scrollIntoView({behavior:"smooth"});
 }
-function cancelWorkout(){
- stopCameraTracking();currentWorkout=null;
- document.getElementById("activeWorkout").classList.add("hidden");
- toast("Session cancelled.");
-}
+function cancelWorkout(){stopCameraTracking();currentWorkout=null;document.getElementById("activeWorkout").classList.add("hidden");toast("Session cancelled.")}
 async function startCameraTracking(){
- if(!currentWorkout){toast("Start a workout first.");return}
- if(cameraStream){toast("Camera is already running.");return}
- const video=document.getElementById("fitnessVideo");
- const status=document.getElementById("poseStatus");
- const startBtn=document.getElementById("startCameraBtn");
- if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-  status.textContent="Camera unavailable. Open the app over HTTPS in a supported browser.";return;
- }
+ if(!currentWorkout)return toast("Start a session first.");
+ if(cameraStream)return toast("Camera already running.");
+ const video=document.getElementById("fitnessVideo"),status=document.getElementById("poseStatus");
+ if(!navigator.mediaDevices?.getUserMedia){status.textContent="Camera unavailable. Use HTTPS and a supported browser.";return}
  try{
   status.textContent="Requesting camera permission…";
-  cameraStream=await navigator.mediaDevices.getUserMedia({
-   video:{facingMode:"user",width:{ideal:640},height:{ideal:480}},audio:false
-  });
-  video.srcObject=cameraStream;
-  await video.play();
-  status.textContent="Loading movement tracker…";
+  cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:640},height:{ideal:480}},audio:false});
+  video.srcObject=cameraStream;await video.play();
+  status.textContent="Loading pose tracker…";
   if(!poseLandmarker){
    const vision=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs");
-   const fileset=await vision.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
-   poseLandmarker=await vision.PoseLandmarker.createFromOptions(fileset,{
-    baseOptions:{
-     modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
-     delegate:"CPU"
-    },
+   const files=await vision.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+   poseLandmarker=await vision.PoseLandmarker.createFromOptions(files,{
+    baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",delegate:"CPU"},
     runningMode:"VIDEO",numPoses:1
    });
   }
   if(!currentWorkout){stopCameraTracking();return}
-  status.textContent="Tracking. Keep your full body in view and move comfortably.";
-  startBtn.textContent="Camera running";
+  status.textContent="Tracking. Keep your full body visible.";
+  document.getElementById("startCameraBtn").textContent="Camera running";
   trackCameraFrame();
- }catch(err){
+ }catch(e){
   stopCameraTracking();
-  status.textContent=err&&err.name==="NotAllowedError"
-   ?"Camera permission denied. Allow camera access in browser settings."
-   :"Could not start tracking. Check your connection and try again.";
+  status.textContent=e?.name==="NotAllowedError"?"Camera permission denied. Allow access in browser settings.":"Could not start. Check your connection and try again.";
  }
 }
 function trackCameraFrame(){
  if(!cameraStream||!poseLandmarker)return;
- const video=document.getElementById("fitnessVideo");
- if(video.readyState>=2&&video.currentTime!==lastVideoTime&&!cameraBusy){
-  cameraBusy=true;lastVideoTime=video.currentTime;
+ const v=document.getElementById("fitnessVideo");
+ if(v.readyState>=2&&v.currentTime!==lastVideoTime&&!cameraBusy){
+  cameraBusy=true;lastVideoTime=v.currentTime;
   try{
-   const result=poseLandmarker.detectForVideo(video,performance.now());
-   const lm=result.landmarks&&result.landmarks[0];
+   const r=poseLandmarker.detectForVideo(v,performance.now()),lm=r.landmarks?.[0];
    if(lm){
-    const left=jointAngle(lm[23],lm[25],lm[27]);
-    const right=jointAngle(lm[24],lm[26],lm[28]);
-    const angle=(left+right)/2;
-    const visible=[lm[23],lm[24],lm[25],lm[26],lm[27],lm[28]]
-     .every(p=>(p.visibility??1)>.45);
-    if(visible){
-     if(angle<110)squatWasDown=true;
-     if(angle>155&&squatWasDown){
-      cameraSquats++;squatWasDown=false;
-      document.getElementById("cameraReps").textContent=String(cameraSquats);
-     }
-    }
+    const a=(jointAngle(lm[23],lm[25],lm[27])+jointAngle(lm[24],lm[26],lm[28]))/2;
+    const visible=[lm[23],lm[24],lm[25],lm[26],lm[27],lm[28]].every(p=>(p.visibility??1)>.45);
+    if(visible){if(a<110)squatWasDown=true;if(a>155&&squatWasDown){cameraSquats++;squatWasDown=false;document.getElementById("cameraReps").textContent=cameraSquats}}
    }
   }catch(e){}
   cameraBusy=false;
@@ -747,105 +615,63 @@ function trackCameraFrame(){
 }
 function jointAngle(a,b,c){
  const ab={x:a.x-b.x,y:a.y-b.y},cb={x:c.x-b.x,y:c.y-b.y};
- const dot=ab.x*cb.x+ab.y*cb.y;
- const mag=Math.hypot(ab.x,ab.y)*Math.hypot(cb.x,cb.y);
+ const dot=ab.x*cb.x+ab.y*cb.y,mag=Math.hypot(ab.x,ab.y)*Math.hypot(cb.x,cb.y);
  if(!mag)return 180;
  return Math.acos(Math.max(-1,Math.min(1,dot/mag)))*180/Math.PI;
 }
 function stopCameraTracking(){
- if(cameraFrame)cancelAnimationFrame(cameraFrame);
- cameraFrame=null;
- if(cameraStream){
-  cameraStream.getTracks().forEach(t=>t.stop());
-  cameraStream=null;
- }
- const video=document.getElementById("fitnessVideo");
- if(video)video.srcObject=null;
- const status=document.getElementById("poseStatus");
- if(status&&currentWorkout)status.textContent="Camera stopped. Detected squats: "+cameraSquats+".";
- const startBtn=document.getElementById("startCameraBtn");
- if(startBtn)startBtn.textContent="Start camera";
+ if(cameraFrame)cancelAnimationFrame(cameraFrame);cameraFrame=null;
+ if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}
+ const v=document.getElementById("fitnessVideo");if(v)v.srcObject=null;
+ const s=document.getElementById("poseStatus");if(s&&currentWorkout)s.textContent="Camera stopped · "+cameraSquats+" detected.";
+ const b=document.getElementById("startCameraBtn");if(b)b.textContent="Start camera";
  cameraBusy=false;
 }
 window.addEventListener("pagehide",stopCameraTracking);
-
 function finishWorkout(){
  if(!currentWorkout)return;
- const entries=sessions[currentWorkout.name].map((e,i)=>({
-  exercise:e[0],
-  sets:Math.max(0,Math.min(99,Number(document.getElementById("sets"+i).value)||0))
- }));
- if(!entries.some(e=>e.sets>0)){toast("Record at least one completed set.");return}
+ const entries=sessions[currentWorkout.name].map((e,i)=>({exercise:e[0],sets:Math.max(0,Math.min(99,Number(document.getElementById("sets"+i).value)||0))}));
+ if(!entries.some(e=>e.sets>0))return toast("Record at least one completed set.");
  stopCameraTracking();
- const earnedXP=15;
- const record={
-  type:"workout",name:currentWorkout.name,
-  date:new Date().toLocaleDateString(),
-  feeling:document.getElementById("workoutFeeling").value,
-  exercises:entries,cameraSquats:cameraSquats,
-  cameraUsed:cameraSquats>0,xpEarned:earnedXP
- };
- game.workouts.unshift(record);
- game.fitnessXP+=earnedXP;addXP(earnedXP);
+ const earned=15;
+ game.workouts.unshift({type:"workout",name:currentWorkout.name,date:new Date().toLocaleDateString(),feeling:document.getElementById("workoutFeeling").value,exercises:entries,cameraSquats,cameraUsed:cameraSquats>0,xpEarned:earned});
+ game.fitnessXP+=earned;addXP(earned);
  game.stats.Fitness=Math.min(10,game.stats.Fitness+1);
  game.stats.Strength=Math.min(10,game.stats.Strength+1);
- const completed=game.workouts.filter(w=>w.type==="workout").length;
- if(completed>=2){
-  const q=game.quests.find(x=>x.id==="q4");
-  if(q&&!q.done)completeQuest("q4",false);
- }
- const q=game.quests.find(x=>x.id==="q2");
- if(q&&!q.done)completeQuest("q2",false);
- currentWorkout=null;
- document.getElementById("activeWorkout").classList.add("hidden");
- save();render();toast("Workout logged! +"+earnedXP+" XP.");
+ if(game.workouts.filter(w=>w.type==="workout").length>=2){const q=game.quests.find(x=>x.id==="q4");if(q&&!q.done)completeQuest("q4",false)}
+ const q=game.quests.find(x=>x.id==="q2");if(q&&!q.done)completeQuest("q2",false);
+ currentWorkout=null;document.getElementById("activeWorkout").classList.add("hidden");
+ save();render();toast("TRAINING COMPLETE · +"+earned+" XP");
 }
 function logRecovery(){
- game.workouts.unshift({
-  type:"recovery",name:"Recovery day",
-  date:new Date().toLocaleDateString(),feeling:"Recovery"
- });
- addXP(5);
- const q=game.quests.find(x=>x.id==="q2");
- if(q&&!q.done)completeQuest("q2",false);
- save();render();toast("Recovery logged. Rest matters.");
+ game.workouts.unshift({type:"recovery",name:"Recovery day",date:new Date().toLocaleDateString(),feeling:"Recovery"});
+ addXP(5);const q=game.quests.find(x=>x.id==="q2");if(q&&!q.done)completeQuest("q2",false);
+ save();render();toast("RECOVERY LOGGED · +5 XP");
 }
 function renderWorkoutHistory(){
  const el=document.getElementById("workoutHistory");
- if(!game.workouts.length){el.innerHTML='<div class="empty">Your completed sessions will appear here.</div>';return}
- el.innerHTML=game.workouts.slice(0,20).map(w=>`
- <div class="item">
-  <div class="row"><div class="item-title">${escapeHTML(w.name)}</div><span class="pill">${w.type==="recovery"?"RECOVERY":"WORKOUT"}</span></div>
-  <div class="item-sub">${escapeHTML(w.date)} · ${escapeHTML(w.feeling||"")}</div>
-  ${w.exercises?w.exercises.map(e=>`<div class="small muted" style="margin-top:6px">${escapeHTML(e.exercise)} · ${e.sets} sets</div>`).join(""):""}
-  ${w.type==="workout"?`<div class="small" style="margin-top:7px">${w.cameraUsed?"Camera detected "+(w.cameraSquats||0)+" squat-like movements":"Camera not used"} · ${w.xpEarned||0} XP</div>`:""}
- </div>`).join("");
+ el.innerHTML=game.workouts.length?game.workouts.slice(0,20).map(w=>`<div class="item">
+ <div class="row"><div class="item-title">${esc(w.name)}</div><span class="pill">${w.type==="recovery"?"RECOVERY":"TRAINING"}</span></div>
+ <div class="item-sub">${esc(w.date)} · ${esc(w.feeling||"")}</div>
+ ${(w.exercises||[]).map(e=>`<div class="small" style="margin-top:5px">${esc(e.exercise)} · ${e.sets} sets</div>`).join("")}
+ ${w.type==="workout"?`<div class="small" style="margin-top:7px">${w.cameraUsed?"Camera detected "+w.cameraSquats+" squat-like movements":"Camera not used"} · ${w.xpEarned} XP</div>`:""}
+ </div>`).join(""):'<div class="empty">No training history yet.</div>';
 }
 function exportSave(){
- const blob=new Blob([JSON.stringify(game,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;a.download="life-rpg-backup.json";a.click();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
- toast("Backup exported.");
+ const blob=new Blob([JSON.stringify(game,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="life-rpg-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("Save exported.");
 }
-function importSave(event){
- const file=event.target.files&&event.target.files[0];
- if(!file)return;
- const reader=new FileReader();
- reader.onload=()=>{
-  try{
-   const data=JSON.parse(reader.result);
-   if(!data||typeof data!=="object"||!data.stats)throw new Error("Invalid backup");
-   game={...clone(fresh),...data,stats:{...fresh.stats,...data.stats}};
-   save();render();toast("Backup imported.");
-  }catch(e){toast("That backup file could not be imported.")}
- };
- reader.readAsText(file);event.target.value="";
+function importSave(e){
+ const f=e.target.files?.[0];if(!f)return;
+ const r=new FileReader();
+ r.onload=()=>{try{
+  const d=JSON.parse(r.result);if(!d||typeof d!=="object"||!d.stats)throw Error("Invalid");
+  game={...clone(fresh),...d,stats:{...fresh.stats,...d.stats}};
+  save();render();toast("Save imported.");
+ }catch(err){toast("Could not import that backup.")}};
+ r.readAsText(f);e.target.value="";
 }
-
-render();
-save();
+render();save();
 </script>
 </body>
 </html>
